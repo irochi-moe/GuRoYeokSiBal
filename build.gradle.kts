@@ -33,6 +33,11 @@ dependencies {
     compileOnly("com.github.LlmDl:Towny:0.100.4.0")
     compileOnly("com.github.TownyAdvanced:TownyChat:0.116")
     compileOnly("com.github.Zrips:CMI-API:9.8.6.4")
+
+    testImplementation(platform("org.junit:junit-bom:5.13.4"))
+    testImplementation("org.junit.jupiter:junit-jupiter")
+    testImplementation("io.papermc.paper:paper-api:1.20.1-R0.1-SNAPSHOT")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 tasks {
@@ -65,8 +70,13 @@ tasks {
         dependsOn(shadowJar)
     }
 
+    test {
+        useJUnitPlatform()
+    }
+
     withType<JavaCompile>().configureEach {
         options.encoding = "UTF-8"
         options.release.set(17)
+        options.compilerArgs.add("-Xlint:all")
     }
 }
