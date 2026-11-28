@@ -29,7 +29,17 @@ public class ChatFilterListener implements Listener {
     @EventHandler(priority = EventPriority.LOWEST)
     @SuppressWarnings("deprecation")
     public void onChat(AsyncPlayerChatEvent event) {
-        if (plugin.isAzuriteHooked()) return;
+        if (!plugin.isAzuriteHooked()) filterLegacyChat(event);
+    }
+
+    @EventHandler(priority = EventPriority.HIGH)
+    @SuppressWarnings("deprecation")
+    public void onLegacyChat(AsyncPlayerChatEvent event) {
+        if (plugin.isAzuriteHooked()) filterLegacyChat(event);
+    }
+
+    @SuppressWarnings("deprecation")
+    private void filterLegacyChat(AsyncPlayerChatEvent event) {
         // CMI는 자체 처리 채팅(채팅방/스태프/거리제한)을 같은 LOWEST에서 먼저 취소하므로 취소돼도 검사
         if (event.isCancelled() && !plugin.isCMIHooked()) return;
         if (processChat(event.getPlayer(), event.getMessage(), event::setMessage)) {
@@ -63,96 +73,62 @@ public class ChatFilterListener implements Listener {
         plugin.commitCooldown(event.getPlayer(), !event.isCancelled());
     }
 
-    @EventHandler(priority = EventPriority.HIGH)
-    @SuppressWarnings("deprecation")
-    public void onLegacyChat(AsyncPlayerChatEvent event) {
-        if (!plugin.isAzuriteHooked()) return;
-        if (event.isCancelled() && !plugin.isCMIHooked()) return;
-        if (processChat(event.getPlayer(), event.getMessage(), event::setMessage)) {
-            event.setCancelled(true);
-        }
-    }
-
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onCommand(PlayerCommandPreprocessEvent event) {
-        if (!plugin.isFilterCommands()) return;
+        if (!plugin.settings().filterCommands()) return;
 
         Player player = event.getPlayer();
         if (player.hasPermission(GuRoYeokSiBal.PERM_BYPASS)) return;
 
         ParsedCommand parsed = parseCommand(event.getMessage());
-        if (parsed == null || parsed.message().isEmpty()) return;
-
-        String message = parsed.message();
-        ProfanityResult verdict = evaluate(player, message, false);
-        if (verdict.isBlocked()) {
+        if (
+            parsed != null && evaluate(player, parsed.message(), false, msg -> event.setMessage(parsed.prefix() + msg))
+        ) {
             event.setCancelled(true);
-        } else if (verdict.isReplaced()) {
-            event.setMessage(parsed.prefix() + verdict.message());
         }
     }
 
     private boolean processChat(Player player, String original, Consumer<String> replacer) {
         GuRoYeokSiBal.ChatDecision decision = plugin.evaluateChat(player, original);
-        boolean cancellable = decision.cancellable();
         long remaining = plugin.checkCooldown(player, decision.cooldownKey());
-        if (remaining > 0 && cancellable) {
+        if (remaining > 0 && decision.cancellable()) {
             player.sendMessage(plugin.getCooldownMessage(player, remaining));
             fireBlocked(player, original, ChatBlockedEvent.Reason.COOLDOWN);
             plugin.clearTownyDirectedChat(player);
             return true;
         }
-
-        ProfanityResult profanity = handleProfanity(player, original, !cancellable, decision.filter());
-        if (profanity.isBlocked()) {
-            plugin.abortCooldown();
-            plugin.clearTownyDirectedChat(player);
-            return true;
-        }
-        if (profanity.isReplaced()) replacer.accept(profanity.message());
-        return false;
+        if (player.hasPermission(GuRoYeokSiBal.PERM_BYPASS) || !decision.filter()) return false;
+        if (!evaluate(player, original, !decision.cancellable(), replacer)) return false;
+        plugin.abortCooldown();
+        plugin.clearTownyDirectedChat(player);
+        return true;
     }
 
-    private ProfanityResult handleProfanity(Player player, String original, boolean replaceOnly, boolean shouldFilter) {
-        if (player.hasPermission(GuRoYeokSiBal.PERM_BYPASS)) {
-            return ProfanityResult.PASS;
-        }
-        if (!shouldFilter) {
-            return ProfanityResult.PASS;
-        }
-        return evaluate(player, original, replaceOnly);
-    }
-
-    private ProfanityResult evaluate(Player player, String message, boolean replaceOnly) {
-        MessageFilter.Result result = runFilter(message, replaceOnly);
+    // true면 차단. 욕설을 가렸으면 가린 메시지를 replacer에 넘김
+    private boolean evaluate(Player player, String message, boolean replaceOnly, Consumer<String> replacer) {
+        GuRoYeokSiBal.Settings settings = plugin.settings();
+        MessageFilter.Patterns patterns = plugin.getActiveMatcher();
+        boolean replaceMode = replaceOnly || settings.replace();
+        MessageFilter.Result result =
+            patterns == null ? null : MessageFilter.filter(message, patterns, replaceMode, settings.replaceChar());
 
         if (result != null && result.replacement() == null) {
             player.sendMessage(plugin.getBlockMessage(player));
-            notifyProfanity(player, message, result.matchedPattern());
+            notifyStaff(player, message, plugin.describePattern(result.matchedPattern()));
             fireBlocked(player, message, ChatBlockedEvent.Reason.PROFANITY);
-            return ProfanityResult.BLOCKED;
+            return true;
         }
-
-        if (!replaceOnly && isAllCaps(message)) {
+        if (!replaceOnly && settings.blockAllCaps() && MessageFilter.isAllCaps(message, settings.allCapsMinLetters())) {
             player.sendMessage(plugin.getCapsBlockMessage(player));
             notifyStaff(player, message, "ALL CAPS");
             fireBlocked(player, message, ChatBlockedEvent.Reason.ALL_CAPS);
-            return ProfanityResult.BLOCKED;
+            return true;
         }
-
         if (result != null) {
-            notifyProfanity(player, message, result.matchedPattern());
-            return ProfanityResult.replaced(result.replacement());
+            notifyStaff(player, message, plugin.describePattern(result.matchedPattern()));
+            replacer.accept(result.replacement());
         }
-
-        return ProfanityResult.PASS;
-    }
-
-    private MessageFilter.Result runFilter(String message, boolean replaceOnly) {
-        MessageFilter.Patterns matcher = plugin.getActiveMatcher();
-        if (matcher == null) return null;
-        boolean replaceMode = replaceOnly || "REPLACE".equals(plugin.getActionMode());
-        return MessageFilter.filter(message, matcher, replaceMode, plugin.getReplaceChar());
+        return false;
     }
 
     private ParsedCommand parseCommand(String raw) {
@@ -166,7 +142,7 @@ public class ChatFilterListener implements Listener {
         }
         String lower = matchRaw.toLowerCase(Locale.ROOT);
 
-        for (String prefix : plugin.getTargetCommandPrefixes()) {
+        for (String prefix : plugin.settings().targetCommandPrefixes()) {
             if (!lower.startsWith(prefix)) continue;
 
             int targetStart = skipSpaces(matchRaw, prefix.length());
@@ -177,7 +153,7 @@ public class ChatFilterListener implements Listener {
             return new ParsedCommand(raw.substring(0, msgStart + offset), raw.substring(msgStart + offset));
         }
 
-        for (String prefix : plugin.getFullCommandPrefixes()) {
+        for (String prefix : plugin.settings().fullCommandPrefixes()) {
             if (lower.startsWith(prefix)) {
                 int msgStart = skipSpaces(matchRaw, prefix.length());
                 if (msgStart >= matchRaw.length()) {
@@ -203,12 +179,8 @@ public class ChatFilterListener implements Listener {
             .callEvent(new ChatBlockedEvent(!Bukkit.isPrimaryThread(), player, message, reason));
     }
 
-    private void notifyProfanity(Player offender, String originalMessage, String matchedPattern) {
-        notifyStaff(offender, originalMessage, plugin.describePattern(matchedPattern));
-    }
-
     private void notifyStaff(Player offender, String originalMessage, String detail) {
-        if (!plugin.isNotifyStaff()) return;
+        if (!plugin.settings().notifyStaff()) return;
 
         plugin.getLogger().warning("[탐지] " + offender.getName() + ": " + originalMessage + " (" + detail + ")");
 
@@ -223,49 +195,6 @@ public class ChatFilterListener implements Listener {
                     }
                 }
             });
-    }
-
-    private boolean isAllCaps(String message) {
-        if (!plugin.isBlockAllCaps()) return false;
-
-        int minLetters = plugin.getBlockAllCapsMinLetters();
-        int upperCount = 0;
-        for (int i = 0; i < message.length(); i++) {
-            char c = message.charAt(i);
-            if (c == '§' && i + 1 < message.length() && MessageFilter.isLegacyCode(message.charAt(i + 1))) {
-                i++;
-                continue;
-            }
-            if (c >= 'A' && c <= 'Z') {
-                upperCount++;
-            } else if (Character.isLetter(c)) {
-                return false;
-            }
-        }
-        return upperCount >= minLetters;
-    }
-
-    private enum Verdict {
-        PASS,
-        BLOCKED,
-        REPLACED,
-    }
-
-    private record ProfanityResult(Verdict verdict, String message) {
-        static final ProfanityResult PASS = new ProfanityResult(Verdict.PASS, null);
-        static final ProfanityResult BLOCKED = new ProfanityResult(Verdict.BLOCKED, null);
-
-        static ProfanityResult replaced(String message) {
-            return new ProfanityResult(Verdict.REPLACED, message);
-        }
-
-        boolean isBlocked() {
-            return verdict == Verdict.BLOCKED;
-        }
-
-        boolean isReplaced() {
-            return verdict == Verdict.REPLACED;
-        }
     }
 
     private record ParsedCommand(String prefix, String message) {}

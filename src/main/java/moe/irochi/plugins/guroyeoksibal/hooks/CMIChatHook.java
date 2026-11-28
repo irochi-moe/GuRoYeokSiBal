@@ -26,17 +26,12 @@ public class CMIChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         // 예: "staff", "global", "chatroom:trade"
         String chatType = resolveChatType(player, message);
-        String baseType =
-            chatType == null
-                ? null
-                : chatType.indexOf(':') < 0
-                  ? chatType
-                  : chatType.substring(0, chatType.indexOf(':'));
+        String baseType = chatType == null ? null : chatType.split(":", 2)[0];
         return new Decision(
-            matches(baseType, chatType, filteredChats),
+            ChatHook.matches(filteredChats, baseType) || ChatHook.matches(filteredChats, chatType),
             true,
-            matches(baseType, chatType, cooldownChats),
-            chatType == null ? "cmi:default" : "cmi:" + chatType
+            ChatHook.matches(cooldownChats, baseType) || ChatHook.matches(cooldownChats, chatType),
+            ChatHook.cooldownKey("cmi", chatType)
         );
     }
 
@@ -48,11 +43,12 @@ public class CMIChatHook implements ChatHook {
             if (chat.getStaffChats().contains(uuid)) return "staff";
 
             CMIChatRoom room = chat.getChatRoom(uuid);
-            if (room != null && !startsWith(message, ChatFormatManager.ChatRoomShout)) {
+            String roomShout = ChatFormatManager.ChatRoomShout;
+            if (room != null && (roomShout == null || roomShout.isEmpty() || !message.startsWith(roomShout))) {
                 String name = room.getChatName();
                 return name == null ? "chatroom" : "chatroom:" + name.toLowerCase(Locale.ROOT);
             }
-            if (startsWith(message, "!") && chat.getChatShoutRange() >= 0) return "global";
+            if (message.startsWith("!") && chat.getChatShoutRange() >= 0) return "global";
             return chat.getChatGeneralRange(player.getWorld()) > 0 ? "local" : "global";
         } catch (RuntimeException | LinkageError e) {
             if (!resolveFailureLogged) {
@@ -61,15 +57,5 @@ public class CMIChatHook implements ChatHook {
             }
             return null;
         }
-    }
-
-    private static boolean startsWith(String message, String prefix) {
-        return message != null && prefix != null && !prefix.isEmpty() && message.startsWith(prefix);
-    }
-
-    private boolean matches(String baseType, String chatType, Set<String> configured) {
-        if (configured.contains("*")) return true;
-        if (baseType == null) return false;
-        return configured.contains(baseType) || configured.contains(chatType);
     }
 }

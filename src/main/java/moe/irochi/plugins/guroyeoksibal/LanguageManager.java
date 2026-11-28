@@ -18,7 +18,6 @@ public class LanguageManager {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private static final String[] BUNDLED = { "en", "ko", "ja" };
-    private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
 
     private final JavaPlugin plugin;
 
@@ -33,8 +32,6 @@ public class LanguageManager {
         Map<String, YamlConfiguration> loaded = new HashMap<>();
 
         File langDir = new File(plugin.getDataFolder(), "lang");
-        langDir.mkdirs();
-
         for (String code : BUNDLED) {
             File file = new File(langDir, code + ".yml");
             if (!file.exists()) {
@@ -57,28 +54,14 @@ public class LanguageManager {
             }
         }
 
-        Map<String, YamlConfiguration> bundled = new HashMap<>();
         for (String code : BUNDLED) {
-            try (InputStream in = plugin.getResource("lang/" + code + ".yml")) {
-                if (in != null) {
-                    bundled.put(
-                        code,
-                        YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8))
-                    );
-                }
-            } catch (IOException ignored) {}
-        }
-        for (Map.Entry<String, YamlConfiguration> entry : loaded.entrySet()) {
-            YamlConfiguration defaults = bundled.get(entry.getKey());
-            if (defaults != null) {
-                entry.getValue().setDefaults(defaults);
-            }
+            YamlConfiguration language = loaded.get(code);
+            if (language == null) continue;
+            Reader bundled = new InputStreamReader(plugin.getResource("lang/" + code + ".yml"), StandardCharsets.UTF_8);
+            language.setDefaults(YamlConfiguration.loadConfiguration(bundled));
         }
 
-        String code =
-            fallbackLanguage == null || fallbackLanguage.isBlank()
-                ? "en"
-                : fallbackLanguage.trim().toLowerCase(Locale.ROOT);
+        String code = fallbackLanguage.isBlank() ? "en" : fallbackLanguage.trim().toLowerCase(Locale.ROOT);
         YamlConfiguration fb = loaded.get(code);
         if (fb == null) {
             fb = loaded.get("en");
@@ -121,9 +104,9 @@ public class LanguageManager {
 
     // 한 번에 치환해야 채팅 내용에 들어 있는 "{player}"가 다시 치환되지 않음
     static String fill(String raw, Map<String, String> placeholders) {
-        return PLACEHOLDER.matcher(raw).replaceAll(m ->
-            Matcher.quoteReplacement(placeholders.getOrDefault(m.group(1), m.group()))
-        );
+        return Pattern.compile("\\{(\\w+)}")
+            .matcher(raw)
+            .replaceAll(m -> Matcher.quoteReplacement(placeholders.getOrDefault(m.group(1), m.group())));
     }
 
     private Component deserialize(String raw) {

@@ -52,13 +52,96 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         );
     }
 
+    // 채팅마다 읽는 설정. 리로드 때 통째로 바꿔 끼우므로 채팅 스레드가 반쯤 바뀐 설정을 읽지 않음
+    record Settings(
+        boolean replace,
+        char replaceChar,
+        boolean notifyStaff,
+        boolean blockAllCaps,
+        int allCapsMinLetters,
+        boolean filterCommands,
+        List<String> targetCommandPrefixes,
+        List<String> fullCommandPrefixes,
+        boolean cooldownEnabled,
+        int cooldownSeconds,
+        Map<String, Integer> cooldownTiers
+    ) {
+        static Settings read(ConfigurationSection config, Logger logger) {
+            String action = config.getString("action", "BLOCK").trim();
+            boolean replace = action.equalsIgnoreCase("REPLACE");
+            if (!replace && !action.equalsIgnoreCase("BLOCK")) {
+                logger.warning(
+                    "action 값이 올바르지 않습니다: '" + action + "', BLOCK으로 동작합니다. (BLOCK 또는 REPLACE)"
+                );
+            }
+            String replaceText = config.getString("replace-char", "*");
+            char replaceChar =
+                replaceText.isEmpty() || Character.isSurrogate(replaceText.charAt(0)) ? '*' : replaceText.charAt(0);
+            if (replaceText.length() != 1 || replaceText.charAt(0) != replaceChar) {
+                logger.warning(
+                    "replace-char는 1글자만 사용할 수 있습니다: '" +
+                        replaceText +
+                        "', '" +
+                        replaceChar +
+                        "'로 동작합니다."
+                );
+            }
+
+            int cooldownSeconds = config.getInt("chat-cooldown-seconds", 15);
+            Map<String, Integer> tiers = new LinkedHashMap<>();
+            ConfigurationSection section = config.getConfigurationSection("chat-cooldown-tiers");
+            if (section != null) {
+                for (String name : section.getKeys(false)) {
+                    String tier = name.trim().toLowerCase(Locale.ROOT);
+                    if (tier.isEmpty()) continue;
+                    if (tier.equals("bypass")) {
+                        logger.warning("chat-cooldown-tiers의 'bypass'는 쿨타임 우회 권한과 겹치므로 무시합니다.");
+                        continue;
+                    }
+                    tiers.put(tier, section.getInt(name, 0));
+                }
+            }
+            tiers.forEach((tier, seconds) -> {
+                if (cooldownSeconds > 0 && seconds > cooldownSeconds) {
+                    logger.warning(
+                        "chat-cooldown-tiers." +
+                            tier +
+                            "(" +
+                            seconds +
+                            ")가 chat-cooldown-seconds(" +
+                            cooldownSeconds +
+                            ")보다 깁니다. 설정을 확인하세요."
+                    );
+                }
+            });
+
+            return new Settings(
+                replace,
+                replaceChar,
+                config.getBoolean("notify-staff", true),
+                config.getBoolean("block-all-caps", false),
+                Math.max(1, config.getInt("block-all-caps-min-letters", 4)),
+                config.getBoolean("filter-commands", true),
+                commandPrefixes(config.getStringList("commands-with-target")),
+                commandPrefixes(config.getStringList("commands-full")),
+                config.getBoolean("chat-cooldown-enabled", true),
+                cooldownSeconds,
+                Map.copyOf(tiers)
+            );
+        }
+
+        private static List<String> commandPrefixes(List<String> commands) {
+            return commands
+                .stream()
+                .map(cmd -> "/" + cmd.trim().toLowerCase(Locale.ROOT) + " ")
+                .toList();
+        }
+    }
+
     private volatile WordData wordData = WordData.EMPTY;
-    private volatile List<String> targetCommandPrefixes = List.of();
-    private volatile List<String> fullCommandPrefixes = List.of();
-    private volatile Map<String, Integer> cooldownTiers = Map.of();
+    private volatile Settings settings;
     private volatile TownyChatHook townyChatHook;
     private volatile AzuriteChatHook azuriteChatHook;
-    private volatile EssentialsChatHook essentialsChatHook;
     private volatile CMIChatHook cmiChatHook;
     private volatile List<ChatHook> chatHooks = List.of();
     private LanguageManager languageManager;
@@ -79,7 +162,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         getServer().getPluginManager().registerEvents(new ChatFilterListener(this), this);
 
         AdminCommand handler = new AdminCommand(this);
-        PluginCommand command = Objects.requireNonNull(getCommand("guroyeoksibal"));
+        PluginCommand command = getCommand("guroyeoksibal");
         command.setExecutor(handler);
         command.setTabCompleter(handler);
 
@@ -112,6 +195,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     public record ChatDecision(boolean filter, boolean cancellable, String cooldownKey) {}
 
     public ChatDecision evaluateChat(Player player, String message) {
+        if (message == null) message = "";
         List<ChatHook> hooks = chatHooks;
         boolean filter = true;
         boolean cancellable = true;
@@ -138,13 +222,20 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         UUID uuid = player.getUniqueId();
         pendingCooldown.remove();
 
-        if (key == null) return 0;
-        if (!isChatCooldownEnabled()) return 0;
-        int seconds = getEffectiveCooldownSeconds(player);
+        Settings s = settings;
+        if (key == null || !s.cooldownEnabled() || player.hasPermission(PERM_COOLDOWN_BYPASS)) return 0;
+        int seconds = s
+            .cooldownTiers()
+            .entrySet()
+            .stream()
+            .filter(tier -> player.hasPermission(PERM_COOLDOWN_TIER_PREFIX + tier.getKey()))
+            .mapToInt(Map.Entry::getValue)
+            .min()
+            .orElse(s.cooldownSeconds());
         if (seconds <= 0) return 0;
 
         long now = System.nanoTime();
-        sweepCooldowns(now);
+        sweepCooldowns(now, s);
         long cooldownNanos = seconds * 1_000_000_000L;
         Map<String, Long> channels = lastChat.get(uuid);
         Long lastTime = channels != null ? channels.get(key) : null;
@@ -172,11 +263,12 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         });
     }
 
-    private void sweepCooldowns(long now) {
+    private void sweepCooldowns(long now, Settings s) {
         long last = lastCooldownSweep.get();
         if (now - last < 60L * 1_000_000_000L) return;
         if (!lastCooldownSweep.compareAndSet(last, now)) return;
-        long ttlNanos = Math.max(60, maxConfiguredCooldownSeconds()) * 1_000_000_000L;
+        int longest = s.cooldownTiers().values().stream().reduce(s.cooldownSeconds(), Math::max);
+        long ttlNanos = Math.max(60, longest) * 1_000_000_000L;
         for (UUID id : lastChat.keySet()) {
             lastChat.computeIfPresent(id, (k, channels) -> {
                 channels.values().removeIf(t -> now - t > ttlNanos);
@@ -210,29 +302,22 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             .collect(Collectors.toSet());
     }
 
-    private void initTownyChatHook(boolean isReload) {
-        if (!getServer().getPluginManager().isPluginEnabled("TownyChat")) {
-            townyChatHook = null;
-            return;
-        }
-
-        townyChatHook = new TownyChatHook(
+    private TownyChatHook initTownyChatHook(boolean isReload) {
+        if (!getServer().getPluginManager().isPluginEnabled("TownyChat")) return null;
+        logger.info("TownyChat " + hookStatus(isReload, "towny-filtered-channels", "towny-cooldown-channels"));
+        return new TownyChatHook(
             getFilteredSet("towny-filtered-channels"),
             getFilteredSet("towny-cooldown-channels"),
             logger
         );
-        logger.info("TownyChat " + hookStatus(isReload, "towny-filtered-channels", "towny-cooldown-channels"));
     }
 
-    private void initAzuriteChatHook(boolean isReload) {
+    private AzuriteChatHook initAzuriteChatHook(boolean isReload) {
         Plugin azurite = getServer().getPluginManager().getPlugin("Azurite");
-        if (azurite == null || !azurite.isEnabled()) {
-            azuriteChatHook = null;
-            return;
-        }
+        if (azurite == null || !azurite.isEnabled()) return null;
 
         try {
-            azuriteChatHook = new AzuriteChatHook(
+            AzuriteChatHook hook = new AzuriteChatHook(
                 azurite,
                 getFilteredSet("azurite-filtered-chats"),
                 getFilteredSet("azurite-cooldown-chats"),
@@ -247,20 +332,18 @@ public final class GuRoYeokSiBal extends JavaPlugin {
                     );
                 }
             }
+            return hook;
         } catch (RuntimeException e) {
-            azuriteChatHook = null;
             logger.warning("Azurite 연동 초기화 실패: " + e.getMessage());
+            return null;
         }
     }
 
-    private void initEssentialsChatHook(boolean isReload) {
+    private EssentialsChatHook initEssentialsChatHook(boolean isReload) {
         Plugin essentials = getServer().getPluginManager().getPlugin("Essentials");
-        if (essentials == null || !getServer().getPluginManager().isPluginEnabled("EssentialsChat")) {
-            essentialsChatHook = null;
-            return;
-        }
+        if (essentials == null || !getServer().getPluginManager().isPluginEnabled("EssentialsChat")) return null;
 
-        essentialsChatHook = new EssentialsChatHook(
+        EssentialsChatHook hook = new EssentialsChatHook(
             essentials,
             getFilteredSet("essentials-filtered-chats"),
             getFilteredSet("essentials-cooldown-chats")
@@ -269,42 +352,34 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             "EssentialsX Chat " +
                 hookStatus(isReload, "essentials-filtered-chats", "essentials-cooldown-chats") +
                 " | chat.radius: " +
-                essentialsChatHook.getRadius()
+                hook.getRadius()
         );
+        return hook;
     }
 
-    private void initCMIChatHook(boolean isReload) {
+    private CMIChatHook initCMIChatHook(boolean isReload) {
         Plugin cmi = getServer().getPluginManager().getPlugin("CMI");
-        if (cmi == null || !cmi.isEnabled()) {
-            cmiChatHook = null;
-            return;
-        }
+        if (cmi == null || !cmi.isEnabled()) return null;
 
         if (!isCMIChatFormatEnabled()) {
-            cmiChatHook = null;
             logger.info("CMI 감지: ModifyChatFormat이 꺼져 있어 연동하지 않습니다.");
-            return;
+            return null;
         }
-
-        cmiChatHook = new CMIChatHook(
-            getFilteredSet("cmi-filtered-chats"),
-            getFilteredSet("cmi-cooldown-chats"),
-            logger
-        );
         logger.info("CMI " + hookStatus(isReload, "cmi-filtered-chats", "cmi-cooldown-chats"));
+        return new CMIChatHook(getFilteredSet("cmi-filtered-chats"), getFilteredSet("cmi-cooldown-chats"), logger);
     }
 
-    private static boolean isCMIChatFormatEnabled() {
+    private boolean isCMIChatFormatEnabled() {
         try {
             return CMI.getInstance().getChatManager().isModifyChatFormat();
         } catch (RuntimeException | LinkageError e) {
+            logger.warning("CMI ModifyChatFormat 확인 실패, 켜진 것으로 보고 연동합니다: " + e);
             return true;
         }
     }
 
     private void loadBannedWords(boolean isReload) {
         File dataFolder = getDataFolder();
-        dataFolder.mkdirs();
 
         File defaultCsv = new File(dataFolder, "default.csv");
         if (!defaultCsv.exists()) {
@@ -380,16 +455,13 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
     private void loadAll(boolean isReload) {
         ConfigUpdater.sync(this);
-        // validateConfig()가 cooldownTiers를 읽으므로 loadCooldownTiers()가 먼저
-        loadCooldownTiers();
-        validateConfig();
-        loadCommandPrefixes();
+        settings = Settings.read(getConfig(), logger);
         languageManager.load(getConfig().getString("fallback-language", "en"));
         loadBannedWords(isReload);
-        initTownyChatHook(isReload);
-        initAzuriteChatHook(isReload);
-        initEssentialsChatHook(isReload);
-        initCMIChatHook(isReload);
+        townyChatHook = initTownyChatHook(isReload);
+        azuriteChatHook = initAzuriteChatHook(isReload);
+        EssentialsChatHook essentialsChatHook = initEssentialsChatHook(isReload);
+        cmiChatHook = initCMIChatHook(isReload);
         chatHooks = Stream.<ChatHook>of(townyChatHook, azuriteChatHook, essentialsChatHook, cmiChatHook)
             .filter(Objects::nonNull)
             .toList();
@@ -409,53 +481,6 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         return src != null ? "\"" + src.word() + "\" (" + src.file() + ")" : "\"" + pattern + "\" (unknown)";
     }
 
-    public String getActionMode() {
-        return "REPLACE".equalsIgnoreCase(getConfig().getString("action", "BLOCK").trim()) ? "REPLACE" : "BLOCK";
-    }
-
-    private void validateConfig() {
-        String action = getConfig().getString("action", "BLOCK").trim();
-        if (!action.equalsIgnoreCase("BLOCK") && !action.equalsIgnoreCase("REPLACE")) {
-            logger.warning(
-                "action 값이 올바르지 않습니다: '" + action + "', BLOCK으로 동작합니다. (BLOCK 또는 REPLACE)"
-            );
-        }
-        String replaceChar = getConfig().getString("replace-char", "*");
-        if (replaceChar.length() != 1 || replaceChar.charAt(0) != getReplaceChar()) {
-            logger.warning(
-                "replace-char는 1글자만 사용할 수 있습니다: '" +
-                    replaceChar +
-                    "', '" +
-                    getReplaceChar() +
-                    "'로 동작합니다."
-            );
-        }
-        int defaultSeconds = configuredCooldownSeconds();
-        for (Map.Entry<String, Integer> tier : cooldownTiers.entrySet()) {
-            if (defaultSeconds > 0 && tier.getValue() > defaultSeconds) {
-                logger.warning(
-                    "chat-cooldown-tiers." +
-                        tier.getKey() +
-                        "(" +
-                        tier.getValue() +
-                        ")가 chat-cooldown-seconds(" +
-                        defaultSeconds +
-                        ")보다 깁니다. 설정을 확인하세요."
-                );
-            }
-        }
-    }
-
-    public char getReplaceChar() {
-        String s = getConfig().getString("replace-char", "*");
-        if (s.isEmpty()) return '*';
-        char c = s.charAt(0);
-        if (Character.isHighSurrogate(c) || Character.isLowSurrogate(c)) {
-            return '*';
-        }
-        return c;
-    }
-
     public LanguageManager getLanguageManager() {
         return languageManager;
     }
@@ -468,89 +493,12 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         return languageManager.get(player, "caps-block-message");
     }
 
-    public boolean isBlockAllCaps() {
-        return getConfig().getBoolean("block-all-caps", false);
-    }
-
-    public int getBlockAllCapsMinLetters() {
-        return Math.max(1, getConfig().getInt("block-all-caps-min-letters", 4));
-    }
-
-    private boolean isChatCooldownEnabled() {
-        return getConfig().getBoolean("chat-cooldown-enabled", true);
-    }
-
-    private int getEffectiveCooldownSeconds(Player player) {
-        if (player.hasPermission(PERM_COOLDOWN_BYPASS)) return 0;
-        Integer best = null;
-        for (Map.Entry<String, Integer> tier : cooldownTiers.entrySet()) {
-            if (!player.hasPermission(PERM_COOLDOWN_TIER_PREFIX + tier.getKey())) continue;
-            if (best == null || tier.getValue() < best) {
-                best = tier.getValue();
-            }
-        }
-        return Math.max(0, best != null ? best : configuredCooldownSeconds());
-    }
-
-    private int configuredCooldownSeconds() {
-        return getConfig().getInt("chat-cooldown-seconds", 15);
-    }
-
-    private int maxConfiguredCooldownSeconds() {
-        int max = configuredCooldownSeconds();
-        for (int seconds : cooldownTiers.values()) {
-            max = Math.max(max, seconds);
-        }
-        return max;
-    }
-
-    private void loadCooldownTiers() {
-        Map<String, Integer> tiers = new LinkedHashMap<>();
-        ConfigurationSection section = getConfig().getConfigurationSection("chat-cooldown-tiers");
-        if (section != null) {
-            for (String name : section.getKeys(false)) {
-                String tier = name.trim().toLowerCase(Locale.ROOT);
-                if (tier.isEmpty()) continue;
-                if (tier.equals("bypass")) {
-                    logger.warning("chat-cooldown-tiers의 'bypass'는 쿨타임 우회 권한과 겹치므로 무시합니다.");
-                    continue;
-                }
-                tiers.put(tier, section.getInt(name, 0));
-            }
-        }
-        cooldownTiers = Map.copyOf(tiers);
-    }
-
     public Component getCooldownMessage(Player player, long remainingSeconds) {
         return languageManager.get(player, "cooldown-message", Map.of("seconds", String.valueOf(remainingSeconds)));
     }
 
-    public boolean isFilterCommands() {
-        return getConfig().getBoolean("filter-commands", true);
-    }
-
-    public List<String> getTargetCommandPrefixes() {
-        return targetCommandPrefixes;
-    }
-
-    public List<String> getFullCommandPrefixes() {
-        return fullCommandPrefixes;
-    }
-
-    private void loadCommandPrefixes() {
-        targetCommandPrefixes = normalizePrefixes(getConfig().getStringList("commands-with-target"));
-        fullCommandPrefixes = normalizePrefixes(getConfig().getStringList("commands-full"));
-    }
-
-    private static List<String> normalizePrefixes(List<String> commands) {
-        return commands
-            .stream()
-            .map(cmd -> "/" + cmd.trim().toLowerCase(Locale.ROOT) + " ")
-            .toList();
-    }
-
-    public boolean isNotifyStaff() {
-        return getConfig().getBoolean("notify-staff", true);
+    Settings settings() {
+        return settings;
     }
 
     public Component getNotifyMessage(Player viewer, String playerName, String message) {

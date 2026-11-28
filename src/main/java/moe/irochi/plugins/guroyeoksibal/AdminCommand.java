@@ -34,7 +34,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
             case "status" -> {
                 String notify = lang.getRaw(
                     sender,
-                    plugin.isNotifyStaff() ? "command.status-on" : "command.status-off"
+                    plugin.settings().notifyStaff() ? "command.status-on" : "command.status-off"
                 );
                 sender.sendMessage(
                     lang.get(
@@ -44,7 +44,7 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                             "words",
                             String.valueOf(plugin.getLoadedWordCount()),
                             "mode",
-                            plugin.getActionMode(),
+                            plugin.settings().replace() ? "REPLACE" : "BLOCK",
                             "notify",
                             notify
                         )

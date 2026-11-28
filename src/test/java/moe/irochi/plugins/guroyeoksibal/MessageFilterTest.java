@@ -68,4 +68,15 @@ class MessageFilterTest {
         assertEquals("ㅗㅗㅗㅗ", MessageFilter.filter("fuck", patterns, true, 'ㅗ').replacement());
         assertEquals("좆좆좆좆", MessageFilter.filter("fuck", patterns, true, '좆').replacement());
     }
+
+    @Test
+    void allCapsCountsAsciiCapitalsAndRejectsAnyOtherLetter() {
+        assertEquals(true, MessageFilter.isAllCaps("HELLO WORLD!!", 6));
+        assertEquals(true, MessageFilter.isAllCaps("§cHELLO§lWORLD 123", 6));
+        assertEquals(false, MessageFilter.isAllCaps("HELLO", 6));
+        assertEquals(false, MessageFilter.isAllCaps("HELLO WORLd", 6));
+        assertEquals(false, MessageFilter.isAllCaps("HELLO WORLD 안녕", 6));
+        assertEquals(false, MessageFilter.isAllCaps("ＨＥＬＬＯ ＷＯＲＬＤ", 6));
+        assertEquals(true, MessageFilter.isAllCaps("§§HELLOWORLD", 6));
+    }
 }

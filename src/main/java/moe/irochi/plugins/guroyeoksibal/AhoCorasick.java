@@ -8,20 +8,13 @@ public final class AhoCorasick {
 
     private final List<Map<Character, Integer>> goTo;
     private final int[] failure;
-    private final boolean[] output;
+    // 이 상태에서 끝나는 패턴의 길이, 없으면 0
     private final int[] outputLength;
     private final int[] outputLink;
 
-    private AhoCorasick(
-        List<Map<Character, Integer>> goTo,
-        int[] failure,
-        boolean[] output,
-        int[] outputLength,
-        int[] outputLink
-    ) {
+    private AhoCorasick(List<Map<Character, Integer>> goTo, int[] failure, int[] outputLength, int[] outputLink) {
         this.goTo = goTo;
         this.failure = failure;
-        this.output = output;
         this.outputLength = outputLength;
         this.outputLink = outputLink;
     }
@@ -29,8 +22,6 @@ public final class AhoCorasick {
     public static AhoCorasick build(Collection<String> patterns) {
         List<Map<Character, Integer>> goTo = new ArrayList<>();
         goTo.add(new HashMap<>());
-        List<Boolean> out = new ArrayList<>();
-        out.add(false);
         List<Integer> outLen = new ArrayList<>();
         outLen.add(0);
         int stateCount = 1;
@@ -45,30 +36,18 @@ public final class AhoCorasick {
                     next = stateCount++;
                     goTo.get(state).put(c, next);
                     goTo.add(new HashMap<>());
-                    out.add(false);
                     outLen.add(0);
                 }
                 state = next;
             }
-            out.set(state, true);
             outLen.set(state, pattern.length());
         }
 
-        boolean[] output = new boolean[stateCount];
-        int[] outputLength = new int[stateCount];
-        for (int i = 0; i < stateCount; i++) {
-            output[i] = out.get(i);
-            outputLength[i] = outLen.get(i);
-        }
-
+        int[] outputLength = outLen.stream().mapToInt(Integer::intValue).toArray();
         int[] failure = new int[stateCount];
         int[] outputLink = new int[stateCount];
-        Queue<Integer> queue = new ArrayDeque<>();
-
-        for (int child : goTo.get(ROOT).values()) {
-            failure[child] = ROOT;
-            queue.add(child);
-        }
+        // 깊이 1 상태의 failure와 outputLink는 기본값 ROOT 그대로
+        Queue<Integer> queue = new ArrayDeque<>(goTo.get(ROOT).values());
 
         while (!queue.isEmpty()) {
             int u = queue.poll();
@@ -82,12 +61,12 @@ public final class AhoCorasick {
                     f = failure[f];
                 }
                 Integer fTarget = goTo.get(f).get(c);
-                failure[v] = fTarget != null && fTarget != v ? fTarget : ROOT;
-                outputLink[v] = output[failure[v]] ? failure[v] : outputLink[failure[v]];
+                failure[v] = fTarget != null ? fTarget : ROOT;
+                outputLink[v] = outputLength[failure[v]] > 0 ? failure[v] : outputLink[failure[v]];
             }
         }
 
-        return new AhoCorasick(goTo, failure, output, outputLength, outputLink);
+        return new AhoCorasick(goTo, failure, outputLength, outputLink);
     }
 
     public List<int[]> findMatches(String text) {
@@ -101,7 +80,7 @@ public final class AhoCorasick {
                 next = goTo.get(state).get(c);
             }
             state = next != null ? next : ROOT;
-            for (int s = output[state] ? state : outputLink[state]; s != ROOT; s = outputLink[s]) {
+            for (int s = outputLength[state] > 0 ? state : outputLink[state]; s != ROOT; s = outputLink[s]) {
                 matches.add(new int[] { i - outputLength[s] + 1, i + 1 });
             }
         }

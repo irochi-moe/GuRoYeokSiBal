@@ -2,9 +2,7 @@ package moe.irochi.plugins.guroyeoksibal;
 
 import java.io.File;
 import java.io.IOException;
-import java.io.InputStream;
 import java.io.InputStreamReader;
-import java.io.Reader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
@@ -19,9 +17,9 @@ final class ConfigUpdater {
     private ConfigUpdater() {}
 
     static void sync(JavaPlugin plugin) {
-        YamlConfiguration bundled = loadBundled(plugin);
-        if (bundled == null) return;
-
+        YamlConfiguration bundled = YamlConfiguration.loadConfiguration(
+            new InputStreamReader(plugin.getResource("config.yml"), StandardCharsets.UTF_8)
+        );
         FileConfiguration config = plugin.getConfig();
         File file = new File(plugin.getDataFolder(), "config.yml");
         // 파싱에 실패한 파일을 기본값으로 덮어쓰지 않도록 보호
@@ -69,15 +67,5 @@ final class ConfigUpdater {
             }
         }
         return added;
-    }
-
-    private static YamlConfiguration loadBundled(JavaPlugin plugin) {
-        InputStream in = plugin.getResource("config.yml");
-        if (in == null) return null;
-        try (Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8)) {
-            return YamlConfiguration.loadConfiguration(reader);
-        } catch (IOException e) {
-            return null;
-        }
     }
 }

@@ -67,7 +67,6 @@ public final class MessageFilter {
 
     private MessageFilter() {}
 
-    // CSV 한 줄의 단어들. 빈 줄과 '#' 주석은 빈 목록
     public static List<String> csvWords(String line) {
         line = line.replace("\uFEFF", "");
         if (normalize(line).trim().startsWith("#")) return List.of();
@@ -257,18 +256,13 @@ public final class MessageFilter {
                 windowEnd += Character.charCount(original.codePointAt(windowEnd));
                 String candidate = normalize(original.substring(oi, windowEnd));
                 // 대소문자 무시: 소문자 변환이 문맥에 따라 다른 글자(어말 Σ→ς)도 맞춰 봄
-                if (candidate.isEmpty() || normalized.regionMatches(true, ni, candidate, 0, candidate.length())) {
+                if (normalized.regionMatches(true, ni, candidate, 0, candidate.length())) {
                     folded = candidate;
                     break;
                 }
             }
             if (folded == null) {
                 return null;
-            }
-            if (folded.isEmpty()) {
-                sb.append(original, oi, windowEnd);
-                oi = windowEnd;
-                continue;
             }
             boolean masked = false;
             for (int k = 0; k < folded.length(); k++) {
@@ -462,6 +456,19 @@ public final class MessageFilter {
             case '7' -> 't';
             default -> c;
         };
+    }
+
+    // § 색 코드를 빼고 영문 대문자가 minLetters 이상이며 다른 글자가 없는지
+    public static boolean isAllCaps(String message, int minLetters) {
+        int upperCount = 0;
+        for (char c : stripLegacyCodes(message).toCharArray()) {
+            if (c >= 'A' && c <= 'Z') {
+                upperCount++;
+            } else if (Character.isLetter(c)) {
+                return false;
+            }
+        }
+        return upperCount >= minLetters;
     }
 
     public static boolean isLegacyCode(char c) {

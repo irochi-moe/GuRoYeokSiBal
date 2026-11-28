@@ -28,10 +28,10 @@ public class EssentialsChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         String chatType = resolveChatType(message);
         return new Decision(
-            matches(chatType, filteredChats),
+            ChatHook.matches(filteredChats, chatType),
             true,
-            matches(chatType, cooldownChats),
-            "essentials:" + chatType
+            ChatHook.matches(cooldownChats, chatType),
+            ChatHook.cooldownKey("essentials", chatType)
         );
     }
 
@@ -42,14 +42,10 @@ public class EssentialsChatHook implements ChatHook {
     // EssentialsChat AbstractChatHandler.getChatType()과 동일한 판정 (/shout 토글 사용자는 local로 근사)
     private String resolveChatType(String message) {
         if (radius < 1) return "global";
-        if (message == null || message.length() < 2) return "local";
+        if (message.length() < 2) return "local";
         char first = message.charAt(0);
         if (first == '!') return "shout";
         if (first == '?' && questionEnabled) return "question";
         return "local";
-    }
-
-    private boolean matches(String chatType, Set<String> configured) {
-        return configured.contains("*") || configured.contains(chatType);
     }
 }

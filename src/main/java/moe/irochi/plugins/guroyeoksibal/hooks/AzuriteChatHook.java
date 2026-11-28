@@ -55,19 +55,14 @@ public class AzuriteChatHook implements ChatHook {
     @Override
     public Decision evaluate(Player player, String message) {
         String chatType = resolveChatType(player, message);
+        String type = chatType == null ? null : chatType.toLowerCase(Locale.ROOT);
         return new Decision(
-            matches(chatType, filteredChats),
+            ChatHook.matches(filteredChats, type),
             // Azurite는 public 외 채팅의 이벤트 취소를 무시함
             chatType == null || "PUBLIC".equals(chatType),
-            matches(chatType, cooldownChats),
-            chatType == null ? "azurite:default" : "azurite:" + chatType.toLowerCase(Locale.ROOT)
+            ChatHook.matches(cooldownChats, type),
+            ChatHook.cooldownKey("azurite", type)
         );
-    }
-
-    private boolean matches(String chatType, Set<String> configured) {
-        if (configured.contains("*")) return true;
-        if (chatType == null) return false;
-        return configured.contains(chatType.toLowerCase(Locale.ROOT));
     }
 
     private String resolveChatType(Player player, String message) {
@@ -79,7 +74,7 @@ public class AzuriteChatHook implements ChatHook {
             Object chatSetting = getTeamChatSetting.invoke(user);
             String chatType = chatSetting != null ? chatSetting.toString() : null;
 
-            if (message != null && !message.isEmpty()) {
+            if (!message.isEmpty()) {
                 Object teamManager = getTeamManager.invoke(azuritePlugin);
                 Object playerTeam = getByPlayer.invoke(teamManager, player.getUniqueId());
                 if (playerTeam != null) {

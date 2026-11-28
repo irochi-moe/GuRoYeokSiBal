@@ -27,10 +27,10 @@ public class TownyChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         String channelName = getChannelName(player, message);
         return new Decision(
-            matches(channelName, filteredChannels),
+            ChatHook.matches(filteredChannels, channelName),
             true,
-            matches(channelName, cooldownChannels),
-            channelName == null ? "towny:default" : "towny:" + channelName
+            ChatHook.matches(cooldownChannels, channelName),
+            ChatHook.cooldownKey("towny", channelName)
         );
     }
 
@@ -67,17 +67,11 @@ public class TownyChatHook implements ChatHook {
             if (directed != null) return directed;
         }
 
-        boolean shout = message != null && message.startsWith("!") && ChatSettings.isExclamationPoint();
+        boolean shout = message.startsWith("!") && ChatSettings.isExclamationPoint();
         Channel focused = chat.getPlayerChannel(player);
         if (!shout && focused != null && focused.hasSpeakPermission(player)) {
             return focused;
         }
         return chat.getChannelsHandler().getActiveChannel(player, channelTypes.GLOBAL, shout);
-    }
-
-    private boolean matches(String channelName, Set<String> configured) {
-        if (configured.contains("*")) return true;
-        if (channelName == null) return false;
-        return configured.contains(channelName);
     }
 }
