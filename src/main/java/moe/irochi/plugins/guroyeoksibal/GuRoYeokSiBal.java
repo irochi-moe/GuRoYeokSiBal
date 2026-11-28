@@ -66,15 +66,16 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         int cooldownSeconds,
         Map<String, Integer> cooldownTiers
     ) {
+        // 값이 없거나 형식이 틀리면 jar의 config.yml 값을 씀 (getConfig()의 defaults)
         static Settings read(ConfigurationSection config, Logger logger) {
-            String action = config.getString("action", "BLOCK").trim();
+            String action = config.getString("action").trim();
             boolean replace = action.equalsIgnoreCase("REPLACE");
             if (!replace && !action.equalsIgnoreCase("BLOCK")) {
                 logger.warning(
                     "action 값이 올바르지 않습니다: '" + action + "', BLOCK으로 동작합니다. (BLOCK 또는 REPLACE)"
                 );
             }
-            String replaceText = config.getString("replace-char", "*");
+            String replaceText = config.getString("replace-char");
             char replaceChar =
                 replaceText.isEmpty() || Character.isSurrogate(replaceText.charAt(0)) ? '*' : replaceText.charAt(0);
             if (replaceText.length() != 1 || replaceText.charAt(0) != replaceChar) {
@@ -87,7 +88,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
                 );
             }
 
-            int cooldownSeconds = config.getInt("chat-cooldown-seconds", 15);
+            int cooldownSeconds = config.getInt("chat-cooldown-seconds");
             Map<String, Integer> tiers = new LinkedHashMap<>();
             ConfigurationSection section = config.getConfigurationSection("chat-cooldown-tiers");
             if (section != null) {
@@ -118,13 +119,13 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             return new Settings(
                 replace,
                 replaceChar,
-                config.getBoolean("notify-staff", true),
-                config.getBoolean("block-all-caps", false),
-                Math.max(1, config.getInt("block-all-caps-min-letters", 4)),
-                config.getBoolean("filter-commands", true),
+                config.getBoolean("notify-staff"),
+                config.getBoolean("block-all-caps"),
+                Math.max(1, config.getInt("block-all-caps-min-letters")),
+                config.getBoolean("filter-commands"),
                 commandPrefixes(config.getStringList("commands-with-target")),
                 commandPrefixes(config.getStringList("commands-full")),
-                config.getBoolean("chat-cooldown-enabled", true),
+                config.getBoolean("chat-cooldown-enabled"),
                 cooldownSeconds,
                 Map.copyOf(tiers)
             );
@@ -166,7 +167,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         command.setExecutor(handler);
         command.setTabCompleter(handler);
 
-        if (getConfig().getBoolean("bstats", true)) {
+        if (getConfig().getBoolean("bstats")) {
             new Metrics(this, 33411);
         }
     }
@@ -456,7 +457,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     private void loadAll(boolean isReload) {
         ConfigUpdater.sync(this);
         settings = Settings.read(getConfig(), logger);
-        languageManager.load(getConfig().getString("fallback-language", "en"));
+        languageManager.load(getConfig().getString("fallback-language"));
         loadBannedWords(isReload);
         townyChatHook = initTownyChatHook(isReload);
         azuriteChatHook = initAzuriteChatHook(isReload);

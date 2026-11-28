@@ -18,15 +18,19 @@ class SettingsTest {
     private static GuRoYeokSiBal.Settings read(String yaml) throws InvalidConfigurationException {
         YamlConfiguration config = new YamlConfiguration();
         config.loadFromString(yaml);
+        config.setDefaults(bundled());
         return GuRoYeokSiBal.Settings.read(config, Logger.getLogger("SettingsTest"));
+    }
+
+    private static YamlConfiguration bundled() {
+        return YamlConfiguration.loadConfiguration(
+            new InputStreamReader(SettingsTest.class.getResourceAsStream("/config.yml"), StandardCharsets.UTF_8)
+        );
     }
 
     @Test
     void bundledConfigIsReadAsWritten() {
-        YamlConfiguration bundled = YamlConfiguration.loadConfiguration(
-            new InputStreamReader(SettingsTest.class.getResourceAsStream("/config.yml"), StandardCharsets.UTF_8)
-        );
-        GuRoYeokSiBal.Settings s = GuRoYeokSiBal.Settings.read(bundled, Logger.getLogger("SettingsTest"));
+        GuRoYeokSiBal.Settings s = GuRoYeokSiBal.Settings.read(bundled(), Logger.getLogger("SettingsTest"));
 
         assertFalse(s.replace());
         assertEquals('*', s.replaceChar());
@@ -57,5 +61,16 @@ class SettingsTest {
         assertFalse(invalid.replace());
         assertEquals('*', invalid.replaceChar());
         assertEquals('#', read("replace-char: '##'\n").replaceChar());
+    }
+
+    // JavaPlugin.getConfig() falls back to the jar's config.yml; an unparsable user file leaves only that
+    @Test
+    void missingKeysUseTheBundledValues() {
+        YamlConfiguration empty = new YamlConfiguration();
+        empty.setDefaults(bundled());
+        GuRoYeokSiBal.Settings s = GuRoYeokSiBal.Settings.read(empty, Logger.getLogger("SettingsTest"));
+        assertTrue(s.blockAllCaps());
+        assertEquals(6, s.allCapsMinLetters());
+        assertTrue(s.targetCommandPrefixes().contains("/msg "));
     }
 }
