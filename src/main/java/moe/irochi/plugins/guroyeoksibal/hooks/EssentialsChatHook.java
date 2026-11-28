@@ -1,11 +1,10 @@
 package moe.irochi.plugins.guroyeoksibal.hooks;
 
+import java.io.File;
+import java.util.Set;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.Plugin;
-
-import java.io.File;
-import java.util.Set;
 
 public class EssentialsChatHook implements ChatHook {
 
@@ -19,7 +18,8 @@ public class EssentialsChatHook implements ChatHook {
         this.cooldownChats = cooldownChats;
         File configFile = new File(essentials.getDataFolder(), "config.yml");
         YamlConfiguration config = configFile.exists()
-                ? YamlConfiguration.loadConfiguration(configFile) : new YamlConfiguration();
+            ? YamlConfiguration.loadConfiguration(configFile)
+            : new YamlConfiguration();
         this.radius = config.getInt("chat.radius", config.getInt("chat-radius", 0));
         this.questionEnabled = config.getBoolean("chat.question-enabled", true);
     }
@@ -28,10 +28,11 @@ public class EssentialsChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         String chatType = resolveChatType(message);
         return new Decision(
-                matches(chatType, filteredChats),
-                true,
-                matches(chatType, cooldownChats),
-                "essentials:" + chatType);
+            matches(chatType, filteredChats),
+            true,
+            matches(chatType, cooldownChats),
+            "essentials:" + chatType
+        );
     }
 
     public int getRadius() {

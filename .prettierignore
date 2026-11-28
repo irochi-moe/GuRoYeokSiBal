@@ -1,0 +1,4 @@
+# Format Java only: docs and the YAML shipped to servers keep their hand-written style
+*
+!*/
+!*.java

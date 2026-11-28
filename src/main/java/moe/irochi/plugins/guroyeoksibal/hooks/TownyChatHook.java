@@ -4,11 +4,10 @@ import com.palmergames.bukkit.TownyChat.Chat;
 import com.palmergames.bukkit.TownyChat.channels.Channel;
 import com.palmergames.bukkit.TownyChat.channels.channelTypes;
 import com.palmergames.bukkit.TownyChat.config.ChatSettings;
-import org.bukkit.entity.Player;
-
 import java.util.Locale;
 import java.util.Set;
 import java.util.logging.Logger;
+import org.bukkit.entity.Player;
 
 public class TownyChatHook implements ChatHook {
 
@@ -28,10 +27,11 @@ public class TownyChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         String channelName = getChannelName(player, message);
         return new Decision(
-                matches(channelName, filteredChannels),
-                true,
-                matches(channelName, cooldownChannels),
-                channelName == null ? "towny:default" : "towny:" + channelName);
+            matches(channelName, filteredChannels),
+            true,
+            matches(channelName, cooldownChannels),
+            channelName == null ? "towny:default" : "towny:" + channelName
+        );
     }
 
     // 이벤트 취소 시 TownyChat의 directedChat 제거(ignoreCancelled 핸들러)가 스킵되므로 직접 제거

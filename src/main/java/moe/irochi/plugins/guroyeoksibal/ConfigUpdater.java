@@ -1,9 +1,5 @@
 package moe.irochi.plugins.guroyeoksibal;
 
-import org.bukkit.configuration.file.FileConfiguration;
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.plugin.java.JavaPlugin;
-
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
@@ -13,6 +9,9 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import org.bukkit.configuration.file.FileConfiguration;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.plugin.java.JavaPlugin;
 
 final class ConfigUpdater {
 
@@ -39,9 +38,13 @@ final class ConfigUpdater {
             return;
         }
         plugin.reloadConfig();
-        plugin.getLogger().info(added.isEmpty()
-                ? "config.yml을 최신 형식으로 정리했습니다."
-                : "config.yml 갱신, 새 설정 " + added.size() + "개 추가: " + String.join(", ", added));
+        plugin
+            .getLogger()
+            .info(
+                added.isEmpty()
+                    ? "config.yml을 최신 형식으로 정리했습니다."
+                    : "config.yml 갱신, 새 설정 " + added.size() + "개 추가: " + String.join(", ", added)
+            );
     }
 
     static List<String> mergeInto(YamlConfiguration bundled, FileConfiguration config) {

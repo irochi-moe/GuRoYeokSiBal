@@ -1,9 +1,5 @@
 package moe.irochi.plugins.guroyeoksibal.hooks;
 
-import org.bukkit.configuration.file.YamlConfiguration;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
-
 import java.io.File;
 import java.lang.reflect.Method;
 import java.util.HashMap;
@@ -12,10 +8,13 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
+import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
 
 public class AzuriteChatHook implements ChatHook {
 
-    private static final String[] SHORTCUT_CHAT_TYPES = {"TEAM", "ALLY", "OFFICER", "CO_LEADER"};
+    private static final String[] SHORTCUT_CHAT_TYPES = { "TEAM", "ALLY", "OFFICER", "CO_LEADER" };
 
     private final Plugin azuritePlugin;
     private final Set<String> filteredChats;
@@ -57,11 +56,12 @@ public class AzuriteChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         String chatType = resolveChatType(player, message);
         return new Decision(
-                matches(chatType, filteredChats),
-                // Azurite는 public 외 채팅의 이벤트 취소를 무시함
-                chatType == null || "PUBLIC".equals(chatType),
-                matches(chatType, cooldownChats),
-                chatType == null ? "azurite:default" : "azurite:" + chatType.toLowerCase(Locale.ROOT));
+            matches(chatType, filteredChats),
+            // Azurite는 public 외 채팅의 이벤트 취소를 무시함
+            chatType == null || "PUBLIC".equals(chatType),
+            matches(chatType, cooldownChats),
+            chatType == null ? "azurite:default" : "azurite:" + chatType.toLowerCase(Locale.ROOT)
+        );
     }
 
     private boolean matches(String chatType, Set<String> configured) {
@@ -133,8 +133,17 @@ public class AzuriteChatHook implements ChatHook {
             if (!shortcut.isEmpty()) {
                 String existing = shortcuts.putIfAbsent(shortcut, chatType);
                 if (existing != null) {
-                    logger.warning("Azurite SHORTCUT 중복: '" + shortcut + "' (" + existing + ", " + chatType
-                            + "), " + existing + "으로 처리합니다.");
+                    logger.warning(
+                        "Azurite SHORTCUT 중복: '" +
+                            shortcut +
+                            "' (" +
+                            existing +
+                            ", " +
+                            chatType +
+                            "), " +
+                            existing +
+                            "으로 처리합니다."
+                    );
                 }
             }
         }

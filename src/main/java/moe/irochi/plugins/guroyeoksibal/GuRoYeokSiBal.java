@@ -1,20 +1,6 @@
 package moe.irochi.plugins.guroyeoksibal;
 
 import com.Zrips.CMI.CMI;
-import moe.irochi.plugins.guroyeoksibal.hooks.AzuriteChatHook;
-import moe.irochi.plugins.guroyeoksibal.hooks.CMIChatHook;
-import moe.irochi.plugins.guroyeoksibal.hooks.ChatHook;
-import moe.irochi.plugins.guroyeoksibal.hooks.EssentialsChatHook;
-import moe.irochi.plugins.guroyeoksibal.hooks.TownyChatHook;
-import net.kyori.adventure.text.Component;
-import net.kyori.adventure.text.minimessage.MiniMessage;
-import org.bstats.bukkit.Metrics;
-import org.bukkit.command.PluginCommand;
-import org.bukkit.configuration.ConfigurationSection;
-import org.bukkit.entity.Player;
-import org.bukkit.plugin.Plugin;
-import org.bukkit.plugin.java.JavaPlugin;
-
 import java.io.*;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
@@ -33,6 +19,19 @@ import java.util.concurrent.atomic.AtomicLong;
 import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+import moe.irochi.plugins.guroyeoksibal.hooks.AzuriteChatHook;
+import moe.irochi.plugins.guroyeoksibal.hooks.CMIChatHook;
+import moe.irochi.plugins.guroyeoksibal.hooks.ChatHook;
+import moe.irochi.plugins.guroyeoksibal.hooks.EssentialsChatHook;
+import moe.irochi.plugins.guroyeoksibal.hooks.TownyChatHook;
+import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import org.bstats.bukkit.Metrics;
+import org.bukkit.command.PluginCommand;
+import org.bukkit.configuration.ConfigurationSection;
+import org.bukkit.entity.Player;
+import org.bukkit.plugin.Plugin;
+import org.bukkit.plugin.java.JavaPlugin;
 
 public final class GuRoYeokSiBal extends JavaPlugin {
 
@@ -46,8 +45,11 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     private record PatternSource(String word, String file) {}
 
     private record WordData(MessageFilter.Patterns matcher, int wordCount, Map<String, PatternSource> patterns) {
-        private static final WordData EMPTY =
-                new WordData(new MessageFilter.Patterns(AhoCorasick.build(Set.of()), Set.of()), 0, Map.of());
+        private static final WordData EMPTY = new WordData(
+            new MessageFilter.Patterns(AhoCorasick.build(Set.of()), Set.of()),
+            0,
+            Map.of()
+        );
     }
 
     private volatile WordData wordData = WordData.EMPTY;
@@ -101,7 +103,9 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         TownyChatHook hook = townyChatHook;
         if (hook == null) return;
         // TownyChat의 directedChat은 스레드 안전하지 않은 WeakHashMap이라 메인 스레드에서만 수정
-        getServer().getGlobalRegionScheduler().run(this, task -> hook.clearDirectedChat(player));
+        getServer()
+            .getGlobalRegionScheduler()
+            .run(this, task -> hook.clearDirectedChat(player));
     }
 
     public record ChatDecision(boolean filter, boolean cancellable, String cooldownKey) {}
@@ -186,16 +190,22 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     }
 
     private String hookStatus(boolean isReload, String filterKey, String cooldownKey) {
-        return (isReload ? "갱신: " : "감지: ")
-                + "필터: " + describeChannelList(getConfig().getStringList(filterKey))
-                + " | 쿨타임: " + describeChannelList(getConfig().getStringList(cooldownKey));
+        return (
+            (isReload ? "갱신: " : "감지: ") +
+            "필터: " +
+            describeChannelList(getConfig().getStringList(filterKey)) +
+            " | 쿨타임: " +
+            describeChannelList(getConfig().getStringList(cooldownKey))
+        );
     }
 
     private Set<String> getFilteredSet(String configKey) {
-        return getConfig().getStringList(configKey).stream()
-                .map(s -> s.trim().toLowerCase(Locale.ROOT))
-                .filter(s -> !s.isEmpty())
-                .collect(Collectors.toSet());
+        return getConfig()
+            .getStringList(configKey)
+            .stream()
+            .map(s -> s.trim().toLowerCase(Locale.ROOT))
+            .filter(s -> !s.isEmpty())
+            .collect(Collectors.toSet());
     }
 
     private void initTownyChatHook(boolean isReload) {
@@ -205,9 +215,10 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         }
 
         townyChatHook = new TownyChatHook(
-                getFilteredSet("towny-filtered-channels"),
-                getFilteredSet("towny-cooldown-channels"),
-                logger);
+            getFilteredSet("towny-filtered-channels"),
+            getFilteredSet("towny-cooldown-channels"),
+            logger
+        );
         logger.info("TownyChat " + hookStatus(isReload, "towny-filtered-channels", "towny-cooldown-channels"));
     }
 
@@ -220,14 +231,18 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
         try {
             azuriteChatHook = new AzuriteChatHook(
-                    azurite,
-                    getFilteredSet("azurite-filtered-chats"),
-                    getFilteredSet("azurite-cooldown-chats"),
-                    logger);
+                azurite,
+                getFilteredSet("azurite-filtered-chats"),
+                getFilteredSet("azurite-cooldown-chats"),
+                logger
+            );
             logger.info("Azurite " + hookStatus(isReload, "azurite-filtered-chats", "azurite-cooldown-chats"));
             for (String key : List.of("azurite-filtered-chats", "azurite-cooldown-chats")) {
                 if (!getFilteredSet(key).stream().allMatch("public"::equals)) {
-                    logger.warning(key + ": public 외 채팅 종류는 차단(BLOCK/쿨타임)이 적용되지 않습니다. REPLACE 검열만 동작합니다.");
+                    logger.warning(
+                        key +
+                            ": public 외 채팅 종류는 차단(BLOCK/쿨타임)이 적용되지 않습니다. REPLACE 검열만 동작합니다."
+                    );
                 }
             }
         } catch (RuntimeException e) {
@@ -244,11 +259,16 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         }
 
         essentialsChatHook = new EssentialsChatHook(
-                essentials,
-                getFilteredSet("essentials-filtered-chats"),
-                getFilteredSet("essentials-cooldown-chats"));
-        logger.info("EssentialsX Chat " + hookStatus(isReload, "essentials-filtered-chats", "essentials-cooldown-chats")
-                + " | chat.radius: " + essentialsChatHook.getRadius());
+            essentials,
+            getFilteredSet("essentials-filtered-chats"),
+            getFilteredSet("essentials-cooldown-chats")
+        );
+        logger.info(
+            "EssentialsX Chat " +
+                hookStatus(isReload, "essentials-filtered-chats", "essentials-cooldown-chats") +
+                " | chat.radius: " +
+                essentialsChatHook.getRadius()
+        );
     }
 
     private void initCMIChatHook(boolean isReload) {
@@ -265,9 +285,10 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         }
 
         cmiChatHook = new CMIChatHook(
-                getFilteredSet("cmi-filtered-chats"),
-                getFilteredSet("cmi-cooldown-chats"),
-                logger);
+            getFilteredSet("cmi-filtered-chats"),
+            getFilteredSet("cmi-cooldown-chats"),
+            logger
+        );
         logger.info("CMI " + hookStatus(isReload, "cmi-filtered-chats", "cmi-cooldown-chats"));
     }
 
@@ -288,8 +309,9 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             saveResource("default.csv", false);
         }
 
-        File[] csvFiles = dataFolder.listFiles((dir, name) ->
-                !name.startsWith(".") && name.toLowerCase(Locale.ROOT).endsWith(".csv"));
+        File[] csvFiles = dataFolder.listFiles(
+            (dir, name) -> !name.startsWith(".") && name.toLowerCase(Locale.ROOT).endsWith(".csv")
+        );
 
         if (csvFiles == null || csvFiles.length == 0) {
             logger.warning("CSV 파일을 찾을 수 없습니다: " + dataFolder.getPath());
@@ -306,8 +328,11 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
         for (File csvFile : csvFiles) {
             int fileCount = 0;
-            try (BufferedReader reader = new BufferedReader(
-                    new InputStreamReader(new FileInputStream(csvFile), StandardCharsets.UTF_8))) {
+            try (
+                BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(new FileInputStream(csvFile), StandardCharsets.UTF_8)
+                )
+            ) {
                 String line;
                 while ((line = reader.readLine()) != null) {
                     line = line.replace("\uFEFF", "").trim();
@@ -343,7 +368,10 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         deduped.keySet().removeAll(patterns.keySet());
         patterns.putAll(deduped);
 
-        MessageFilter.Patterns matcher = new MessageFilter.Patterns(AhoCorasick.build(patterns.keySet()), Set.copyOf(deduped.keySet()));
+        MessageFilter.Patterns matcher = new MessageFilter.Patterns(
+            AhoCorasick.build(patterns.keySet()),
+            Set.copyOf(deduped.keySet())
+        );
         wordData = new WordData(matcher, words.size(), Map.copyOf(patterns));
         logger.info((isReload ? "리로드 완료" : "준비 완료") + ", 단어 " + words.size() + "개");
     }
@@ -366,8 +394,8 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         initEssentialsChatHook(isReload);
         initCMIChatHook(isReload);
         chatHooks = Stream.<ChatHook>of(townyChatHook, azuriteChatHook, essentialsChatHook, cmiChatHook)
-                .filter(Objects::nonNull)
-                .toList();
+            .filter(Objects::nonNull)
+            .toList();
     }
 
     public MessageFilter.Patterns getActiveMatcher() {
@@ -391,17 +419,32 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     private void validateConfig() {
         String action = getConfig().getString("action", "BLOCK").trim();
         if (!action.equalsIgnoreCase("BLOCK") && !action.equalsIgnoreCase("REPLACE")) {
-            logger.warning("action 값이 올바르지 않습니다: '" + action + "', BLOCK으로 동작합니다. (BLOCK 또는 REPLACE)");
+            logger.warning(
+                "action 값이 올바르지 않습니다: '" + action + "', BLOCK으로 동작합니다. (BLOCK 또는 REPLACE)"
+            );
         }
         String replaceChar = getConfig().getString("replace-char", "*");
         if (replaceChar.length() != 1 || replaceChar.charAt(0) != getReplaceChar()) {
-            logger.warning("replace-char는 1글자만 사용할 수 있습니다: '" + replaceChar + "', '" + getReplaceChar() + "'로 동작합니다.");
+            logger.warning(
+                "replace-char는 1글자만 사용할 수 있습니다: '" +
+                    replaceChar +
+                    "', '" +
+                    getReplaceChar() +
+                    "'로 동작합니다."
+            );
         }
         int defaultSeconds = configuredCooldownSeconds();
         for (Map.Entry<String, Integer> tier : cooldownTiers.entrySet()) {
             if (defaultSeconds > 0 && tier.getValue() > defaultSeconds) {
-                logger.warning("chat-cooldown-tiers." + tier.getKey() + "(" + tier.getValue()
-                        + ")가 chat-cooldown-seconds(" + defaultSeconds + ")보다 깁니다. 설정을 확인하세요.");
+                logger.warning(
+                    "chat-cooldown-tiers." +
+                        tier.getKey() +
+                        "(" +
+                        tier.getValue() +
+                        ")가 chat-cooldown-seconds(" +
+                        defaultSeconds +
+                        ")보다 깁니다. 설정을 확인하세요."
+                );
             }
         }
     }
@@ -482,8 +525,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     }
 
     public Component getCooldownMessage(Player player, long remainingSeconds) {
-        return languageManager.get(player, "cooldown-message",
-                Map.of("seconds", String.valueOf(remainingSeconds)));
+        return languageManager.get(player, "cooldown-message", Map.of("seconds", String.valueOf(remainingSeconds)));
     }
 
     public boolean isFilterCommands() {
@@ -504,9 +546,10 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     }
 
     private static List<String> normalizePrefixes(List<String> commands) {
-        return commands.stream()
-                .map(cmd -> "/" + cmd.trim().toLowerCase(Locale.ROOT) + " ")
-                .toList();
+        return commands
+            .stream()
+            .map(cmd -> "/" + cmd.trim().toLowerCase(Locale.ROOT) + " ")
+            .toList();
     }
 
     public boolean isNotifyStaff() {
@@ -514,8 +557,15 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     }
 
     public Component getNotifyMessage(Player viewer, String playerName, String message) {
-        return languageManager.get(viewer, "notify-format", Map.of(
-                "player", MM.escapeTags(playerName),
-                "message", MM.escapeTags(MessageFilter.stripLegacyCodes(message))));
+        return languageManager.get(
+            viewer,
+            "notify-format",
+            Map.of(
+                "player",
+                MM.escapeTags(playerName),
+                "message",
+                MM.escapeTags(MessageFilter.stripLegacyCodes(message))
+            )
+        );
     }
 }

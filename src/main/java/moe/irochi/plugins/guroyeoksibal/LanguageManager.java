@@ -1,5 +1,10 @@
 package moe.irochi.plugins.guroyeoksibal;
 
+import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.util.HashMap;
+import java.util.Locale;
+import java.util.Map;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.command.CommandSender;
@@ -7,16 +12,10 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
 
-import java.io.*;
-import java.nio.charset.StandardCharsets;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
-
 public class LanguageManager {
 
     private static final MiniMessage MM = MiniMessage.miniMessage();
-    private static final String[] BUNDLED = {"en", "ko", "ja"};
+    private static final String[] BUNDLED = { "en", "ko", "ja" };
 
     private final JavaPlugin plugin;
 
@@ -40,8 +39,9 @@ public class LanguageManager {
             }
         }
 
-        File[] files = langDir.listFiles((dir, name) ->
-                !name.startsWith(".") && name.toLowerCase(Locale.ROOT).endsWith(".yml"));
+        File[] files = langDir.listFiles(
+            (dir, name) -> !name.startsWith(".") && name.toLowerCase(Locale.ROOT).endsWith(".yml")
+        );
         if (files != null) {
             for (File file : files) {
                 String name = file.getName();
@@ -58,11 +58,12 @@ public class LanguageManager {
         for (String code : BUNDLED) {
             try (InputStream in = plugin.getResource("lang/" + code + ".yml")) {
                 if (in != null) {
-                    bundled.put(code, YamlConfiguration.loadConfiguration(
-                            new InputStreamReader(in, StandardCharsets.UTF_8)));
+                    bundled.put(
+                        code,
+                        YamlConfiguration.loadConfiguration(new InputStreamReader(in, StandardCharsets.UTF_8))
+                    );
                 }
-            } catch (IOException ignored) {
-            }
+            } catch (IOException ignored) {}
         }
         for (Map.Entry<String, YamlConfiguration> entry : loaded.entrySet()) {
             YamlConfiguration defaults = bundled.get(entry.getKey());
@@ -71,8 +72,10 @@ public class LanguageManager {
             }
         }
 
-        String code = (fallbackLanguage == null || fallbackLanguage.isBlank())
-                ? "en" : fallbackLanguage.trim().toLowerCase(Locale.ROOT);
+        String code =
+            fallbackLanguage == null || fallbackLanguage.isBlank()
+                ? "en"
+                : fallbackLanguage.trim().toLowerCase(Locale.ROOT);
         YamlConfiguration fb = loaded.get(code);
         if (fb == null) {
             fb = loaded.get("en");
@@ -121,7 +124,9 @@ public class LanguageManager {
         try {
             return MM.deserialize(raw);
         } catch (RuntimeException e) {
-            plugin.getLogger().warning("메시지 형식이 잘못되어 그대로 출력합니다: " + raw + " (" + e.getMessage() + ")");
+            plugin
+                .getLogger()
+                .warning("메시지 형식이 잘못되어 그대로 출력합니다: " + raw + " (" + e.getMessage() + ")");
             return Component.text(raw);
         }
     }

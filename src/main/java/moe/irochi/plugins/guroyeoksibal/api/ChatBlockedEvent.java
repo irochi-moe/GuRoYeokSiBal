@@ -6,7 +6,11 @@ import org.bukkit.event.HandlerList;
 
 public class ChatBlockedEvent extends Event {
 
-    public enum Reason { COOLDOWN, PROFANITY, ALL_CAPS }
+    public enum Reason {
+        COOLDOWN,
+        PROFANITY,
+        ALL_CAPS,
+    }
 
     private static final HandlerList HANDLERS = new HandlerList();
 

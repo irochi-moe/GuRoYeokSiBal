@@ -1,6 +1,8 @@
 package moe.irochi.plugins.guroyeoksibal;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
+import java.util.Locale;
+import java.util.function.Consumer;
 import moe.irochi.plugins.guroyeoksibal.api.ChatBlockedEvent;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.Bukkit;
@@ -11,9 +13,6 @@ import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
-
-import java.util.Locale;
-import java.util.function.Consumer;
 
 public class ChatFilterListener implements Listener {
 
@@ -205,8 +204,10 @@ public class ChatFilterListener implements Listener {
     }
 
     private void fireBlocked(Player player, String message, ChatBlockedEvent.Reason reason) {
-        plugin.getServer().getPluginManager().callEvent(
-                new ChatBlockedEvent(!Bukkit.isPrimaryThread(), player, message, reason));
+        plugin
+            .getServer()
+            .getPluginManager()
+            .callEvent(new ChatBlockedEvent(!Bukkit.isPrimaryThread(), player, message, reason));
     }
 
     private void notifyProfanity(Player offender, String originalMessage, String matchedPattern) {
@@ -216,17 +217,19 @@ public class ChatFilterListener implements Listener {
     private void notifyStaff(Player offender, String originalMessage, String detail) {
         if (!plugin.isNotifyStaff()) return;
 
-        plugin.getLogger().warning("[탐지] " + offender.getName() + ": " + originalMessage
-                + " (" + detail + ")");
+        plugin.getLogger().warning("[탐지] " + offender.getName() + ": " + originalMessage + " (" + detail + ")");
 
         String offenderName = offender.getName();
-        plugin.getServer().getGlobalRegionScheduler().run(plugin, task -> {
-            for (Player staff : plugin.getServer().getOnlinePlayers()) {
-                if (staff.hasPermission(GuRoYeokSiBal.PERM_NOTIFY)) {
-                    staff.sendMessage(plugin.getNotifyMessage(staff, offenderName, originalMessage));
+        plugin
+            .getServer()
+            .getGlobalRegionScheduler()
+            .run(plugin, task -> {
+                for (Player staff : plugin.getServer().getOnlinePlayers()) {
+                    if (staff.hasPermission(GuRoYeokSiBal.PERM_NOTIFY)) {
+                        staff.sendMessage(plugin.getNotifyMessage(staff, offenderName, originalMessage));
+                    }
                 }
-            }
-        });
+            });
     }
 
     private boolean isAllCaps(String message) {
@@ -249,7 +252,11 @@ public class ChatFilterListener implements Listener {
         return upperCount >= minLetters;
     }
 
-    private enum Verdict { PASS, BLOCKED, REPLACED }
+    private enum Verdict {
+        PASS,
+        BLOCKED,
+        REPLACED,
+    }
 
     private record ProfanityResult(Verdict verdict, String message) {
         static final ProfanityResult PASS = new ProfanityResult(Verdict.PASS, null);

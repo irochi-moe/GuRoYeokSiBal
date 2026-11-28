@@ -3,12 +3,11 @@ package moe.irochi.plugins.guroyeoksibal.hooks;
 import com.Zrips.CMI.CMI;
 import com.Zrips.CMI.Modules.ChatFormat.CMIChatRoom;
 import com.Zrips.CMI.Modules.ChatFormat.ChatFormatManager;
-import org.bukkit.entity.Player;
-
 import java.util.Locale;
 import java.util.Set;
 import java.util.UUID;
 import java.util.logging.Logger;
+import org.bukkit.entity.Player;
 
 public class CMIChatHook implements ChatHook {
 
@@ -27,13 +26,18 @@ public class CMIChatHook implements ChatHook {
     public Decision evaluate(Player player, String message) {
         // 예: "staff", "global", "chatroom:trade"
         String chatType = resolveChatType(player, message);
-        String baseType = chatType == null ? null
-                : chatType.indexOf(':') < 0 ? chatType : chatType.substring(0, chatType.indexOf(':'));
+        String baseType =
+            chatType == null
+                ? null
+                : chatType.indexOf(':') < 0
+                  ? chatType
+                  : chatType.substring(0, chatType.indexOf(':'));
         return new Decision(
-                matches(baseType, chatType, filteredChats),
-                true,
-                matches(baseType, chatType, cooldownChats),
-                chatType == null ? "cmi:default" : "cmi:" + chatType);
+            matches(baseType, chatType, filteredChats),
+            true,
+            matches(baseType, chatType, cooldownChats),
+            chatType == null ? "cmi:default" : "cmi:" + chatType
+        );
     }
 
     // CMI 내부 컬렉션은 스레드 안전하지 않지만 CMI 자신도 비동기 채팅 스레드에서 같은 방식으로 읽음

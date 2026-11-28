@@ -20,34 +20,34 @@ public final class MessageFilter {
     private record Variant(String text, int[] toNorm, int[] toNormEnd, boolean[] head) {}
 
     private static final String[] JONG_TO_CHO = {
-            "",
-            "\u1100", // ㄱ
-            "\u1101", // ㄲ
-            "\u1100\u1109", // ㄳ
-            "\u1102", // ㄴ
-            "\u1102\u110C", // ㄵ
-            "\u1102\u1112", // ㄶ
-            "\u1103", // ㄷ
-            "\u1105", // ㄹ
-            "\u1105\u1100", // ㄺ
-            "\u1105\u1106", // ㄻ
-            "\u1105\u1107", // ㄼ
-            "\u1105\u1109", // ㄽ
-            "\u1105\u1110", // ㄾ
-            "\u1105\u1111", // ㄿ
-            "\u1105\u1112", // ㅀ
-            "\u1106", // ㅁ
-            "\u1107", // ㅂ
-            "\u1107\u1109", // ㅄ
-            "\u1109", // ㅅ
-            "\u110A", // ㅆ
-            "\u110B", // ㅇ
-            "\u110C", // ㅈ
-            "\u110E", // ㅊ
-            "\u110F", // ㅋ
-            "\u1110", // ㅌ
-            "\u1111", // ㅍ
-            "\u1112", // ㅎ
+        "",
+        "\u1100", // ㄱ
+        "\u1101", // ㄲ
+        "\u1100\u1109", // ㄳ
+        "\u1102", // ㄴ
+        "\u1102\u110C", // ㄵ
+        "\u1102\u1112", // ㄶ
+        "\u1103", // ㄷ
+        "\u1105", // ㄹ
+        "\u1105\u1100", // ㄺ
+        "\u1105\u1106", // ㄻ
+        "\u1105\u1107", // ㄼ
+        "\u1105\u1109", // ㄽ
+        "\u1105\u1110", // ㄾ
+        "\u1105\u1111", // ㄿ
+        "\u1105\u1112", // ㅀ
+        "\u1106", // ㅁ
+        "\u1107", // ㅂ
+        "\u1107\u1109", // ㅄ
+        "\u1109", // ㅅ
+        "\u110A", // ㅆ
+        "\u110B", // ㅇ
+        "\u110C", // ㅈ
+        "\u110E", // ㅊ
+        "\u110F", // ㅋ
+        "\u1110", // ㅌ
+        "\u1111", // ㅍ
+        "\u1112", // ㅎ
     };
 
     private MessageFilter() {}
@@ -87,9 +87,11 @@ public final class MessageFilter {
     }
 
     private static boolean startsAndEndsWithLetter(String text) {
-        return !text.isEmpty()
-                && Character.isLetter(text.codePointAt(0))
-                && Character.isLetter(text.codePointBefore(text.length()));
+        return (
+            !text.isEmpty() &&
+            Character.isLetter(text.codePointAt(0)) &&
+            Character.isLetter(text.codePointBefore(text.length()))
+        );
     }
 
     public static Result filter(String message, Patterns patterns, boolean replaceMode, char replaceChar) {
@@ -173,8 +175,7 @@ public final class MessageFilter {
         if (m[0] > 0 && !v.head()[m[0]]) return false;
         if (m[1] < v.text().length() && !v.head()[m[1]]) return false;
         boolean spaced = false;
-        outer:
-        for (int j = m[0]; j < m[1] - 1; j++) {
+        outer: for (int j = m[0]; j < m[1] - 1; j++) {
             for (int p = toNorm[j] + 1; p < toNorm[j + 1]; p++) {
                 char c = normalized.charAt(p);
                 if (Character.isWhitespace(c) || Character.isSpaceChar(c)) {
@@ -213,8 +214,12 @@ public final class MessageFilter {
 
     // 홑자모("ㅋㅋ")는 단어 경계로 치지 않음. "시 발ㅋㅋ" 우회 방지
     private static boolean isWordChar(int cp) {
-        if ((cp >= 0x1100 && cp <= 0x11FF) || (cp >= 0x3130 && cp <= 0x318F)
-                || (cp >= 0xA960 && cp <= 0xA97F) || (cp >= 0xD7B0 && cp <= 0xD7FF)) return false;
+        if (
+            (cp >= 0x1100 && cp <= 0x11FF) ||
+            (cp >= 0x3130 && cp <= 0x318F) ||
+            (cp >= 0xA960 && cp <= 0xA97F) ||
+            (cp >= 0xD7B0 && cp <= 0xD7FF)
+        ) return false;
         return Character.isLetterOrDigit(cp);
     }
 
@@ -333,8 +338,12 @@ public final class MessageFilter {
             }
             i += cc;
         }
-        return new Variant(sb.toString(), Arrays.copyOf(map, sb.length()), Arrays.copyOf(end, sb.length()),
-                Arrays.copyOf(head, sb.length()));
+        return new Variant(
+            sb.toString(),
+            Arrays.copyOf(map, sb.length()),
+            Arrays.copyOf(end, sb.length()),
+            Arrays.copyOf(head, sb.length())
+        );
     }
 
     private static Variant dedupe(Variant v) {
@@ -355,8 +364,12 @@ public final class MessageFilter {
             end[sb.length()] = v.toNormEnd()[i];
             sb.append(c);
         }
-        return new Variant(sb.toString(), Arrays.copyOf(map, sb.length()), Arrays.copyOf(end, sb.length()),
-                Arrays.copyOf(head, sb.length()));
+        return new Variant(
+            sb.toString(),
+            Arrays.copyOf(map, sb.length()),
+            Arrays.copyOf(end, sb.length()),
+            Arrays.copyOf(head, sb.length())
+        );
     }
 
     private static String dedupeText(String text) {
@@ -386,21 +399,25 @@ public final class MessageFilter {
         StringBuilder sb = new StringBuilder(text.length());
         for (int i = 0; i < text.length(); i++) {
             char c = text.charAt(i);
-            boolean slashPair = (c == '/' && i + 1 < text.length() && text.charAt(i + 1) == '\\')
-                    || (c == '\\' && i > 0 && text.charAt(i - 1) == '/');
-            sb.append(switch (c) {
-                case '^', '人' -> 'ᄉ';
-                case '@' -> 'ᄋ';
-                default -> slashPair ? 'ᄉ' : c;
-            });
+            boolean slashPair =
+                (c == '/' && i + 1 < text.length() && text.charAt(i + 1) == '\\') ||
+                (c == '\\' && i > 0 && text.charAt(i - 1) == '/');
+            sb.append(
+                switch (c) {
+                    case '^', '人' -> 'ᄉ';
+                    case '@' -> 'ᄋ';
+                    default -> slashPair ? 'ᄉ' : c;
+                }
+            );
         }
         for (int pass = 0; pass < 4; pass++) {
             boolean changed = false;
             for (int i = 0; i < sb.length(); i++) {
                 char folded = foldHangulShapeChar(sb.charAt(i));
                 if (folded == sb.charAt(i)) continue;
-                if (!isJamo(i > 0 ? sb.charAt(i - 1) : 0)
-                        && !isJamo(i + 1 < sb.length() ? sb.charAt(i + 1) : 0)) continue;
+                if (
+                    !isJamo(i > 0 ? sb.charAt(i - 1) : 0) && !isJamo(i + 1 < sb.length() ? sb.charAt(i + 1) : 0)
+                ) continue;
                 sb.setCharAt(i, folded);
                 changed = true;
             }
@@ -435,10 +452,17 @@ public final class MessageFilter {
     }
 
     public static boolean isLegacyCode(char c) {
-        return (c >= '0' && c <= '9')
-                || (c >= 'a' && c <= 'f') || (c >= 'A' && c <= 'F')
-                || (c >= 'k' && c <= 'o') || (c >= 'K' && c <= 'O')
-                || c == 'r' || c == 'R' || c == 'x' || c == 'X';
+        return (
+            (c >= '0' && c <= '9') ||
+            (c >= 'a' && c <= 'f') ||
+            (c >= 'A' && c <= 'F') ||
+            (c >= 'k' && c <= 'o') ||
+            (c >= 'K' && c <= 'O') ||
+            c == 'r' ||
+            c == 'R' ||
+            c == 'x' ||
+            c == 'X'
+        );
     }
 
     public static String stripLegacyCodes(String s) {

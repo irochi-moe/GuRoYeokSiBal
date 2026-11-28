@@ -3,7 +3,6 @@ package moe.irochi.plugins.guroyeoksibal.hooks;
 import org.bukkit.entity.Player;
 
 public interface ChatHook {
-
     // cancellable=false: 연동 플러그인이 이벤트 취소를 무시해 REPLACE 검열만 가능
     record Decision(boolean filter, boolean cancellable, boolean cooldownApplies, String cooldownKey) {}
 

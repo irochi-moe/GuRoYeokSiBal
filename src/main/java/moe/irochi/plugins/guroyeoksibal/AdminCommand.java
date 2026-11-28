@@ -1,15 +1,14 @@
 package moe.irochi.plugins.guroyeoksibal;
 
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Stream;
 import org.bukkit.command.Command;
 import org.bukkit.command.CommandExecutor;
 import org.bukkit.command.CommandSender;
 import org.bukkit.command.TabCompleter;
 import org.jetbrains.annotations.NotNull;
-
-import java.util.List;
-import java.util.Locale;
-import java.util.Map;
-import java.util.stream.Stream;
 
 public class AdminCommand implements CommandExecutor, TabCompleter {
 
@@ -20,8 +19,12 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
     }
 
     @Override
-    public boolean onCommand(@NotNull CommandSender sender, @NotNull Command command,
-                             @NotNull String label, @NotNull String[] args) {
+    public boolean onCommand(
+        @NotNull CommandSender sender,
+        @NotNull Command command,
+        @NotNull String label,
+        @NotNull String[] args
+    ) {
         LanguageManager lang = plugin.getLanguageManager();
         switch (args.length == 1 ? args[0].toLowerCase(Locale.ROOT) : "") {
             case "reload" -> {
@@ -29,12 +32,24 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
                 sender.sendMessage(lang.get(sender, "command.reload"));
             }
             case "status" -> {
-                String notify = lang.getRaw(sender,
-                        plugin.isNotifyStaff() ? "command.status-on" : "command.status-off");
-                sender.sendMessage(lang.get(sender, "command.status", Map.of(
-                        "words", String.valueOf(plugin.getLoadedWordCount()),
-                        "mode", plugin.getActionMode(),
-                        "notify", notify)));
+                String notify = lang.getRaw(
+                    sender,
+                    plugin.isNotifyStaff() ? "command.status-on" : "command.status-off"
+                );
+                sender.sendMessage(
+                    lang.get(
+                        sender,
+                        "command.status",
+                        Map.of(
+                            "words",
+                            String.valueOf(plugin.getLoadedWordCount()),
+                            "mode",
+                            plugin.getActionMode(),
+                            "notify",
+                            notify
+                        )
+                    )
+                );
             }
             default -> sender.sendMessage(lang.get(sender, "command.usage"));
         }
@@ -42,13 +57,17 @@ public class AdminCommand implements CommandExecutor, TabCompleter {
     }
 
     @Override
-    public List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
-                                      @NotNull String label, @NotNull String[] args) {
+    public List<String> onTabComplete(
+        @NotNull CommandSender sender,
+        @NotNull Command command,
+        @NotNull String label,
+        @NotNull String[] args
+    ) {
         if (args.length == 1) {
             String typed = args[0].toLowerCase(Locale.ROOT);
             return Stream.of("reload", "status")
-                    .filter(option -> option.startsWith(typed))
-                    .toList();
+                .filter(option -> option.startsWith(typed))
+                .toList();
         }
         return List.of();
     }

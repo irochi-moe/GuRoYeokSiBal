@@ -12,8 +12,13 @@ public final class AhoCorasick {
     private final int[] outputLength;
     private final int[] outputLink;
 
-    private AhoCorasick(List<Map<Character, Integer>> goTo, int[] failure,
-                        boolean[] output, int[] outputLength, int[] outputLink) {
+    private AhoCorasick(
+        List<Map<Character, Integer>> goTo,
+        int[] failure,
+        boolean[] output,
+        int[] outputLength,
+        int[] outputLink
+    ) {
         this.goTo = goTo;
         this.failure = failure;
         this.output = output;
@@ -77,7 +82,7 @@ public final class AhoCorasick {
                     f = failure[f];
                 }
                 Integer fTarget = goTo.get(f).get(c);
-                failure[v] = (fTarget != null && fTarget != v) ? fTarget : ROOT;
+                failure[v] = fTarget != null && fTarget != v ? fTarget : ROOT;
                 outputLink[v] = output[failure[v]] ? failure[v] : outputLink[failure[v]];
             }
         }
@@ -95,9 +100,9 @@ public final class AhoCorasick {
                 state = failure[state];
                 next = goTo.get(state).get(c);
             }
-            state = (next != null) ? next : ROOT;
+            state = next != null ? next : ROOT;
             for (int s = output[state] ? state : outputLink[state]; s != ROOT; s = outputLink[s]) {
-                matches.add(new int[]{i - outputLength[s] + 1, i + 1});
+                matches.add(new int[] { i - outputLength[s] + 1, i + 1 });
             }
         }
         if (matches.size() > 1) {
