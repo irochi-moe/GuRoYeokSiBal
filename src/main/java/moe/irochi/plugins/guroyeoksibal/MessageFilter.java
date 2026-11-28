@@ -458,17 +458,16 @@ public final class MessageFilter {
         };
     }
 
-    // § 색 코드를 빼고 영문 대문자가 minLetters 이상이며 다른 글자가 없는지
     public static boolean isAllCaps(String message, int minLetters) {
-        int upperCount = 0;
-        for (char c : stripLegacyCodes(message).toCharArray()) {
-            if (c >= 'A' && c <= 'Z') {
-                upperCount++;
-            } else if (Character.isLetter(c)) {
-                return false;
-            }
-        }
-        return upperCount >= minLetters;
+        // 전각·수학 대문자(ＡＢＣ)도 욕설 필터처럼 NFKC로 일반 글자로 바꿔 셈
+        String text = stripLegacyCodes(Normalizer.normalize(message, Normalizer.Form.NFKC));
+        if (text.codePoints().anyMatch(cp -> Character.isLetter(cp) && (cp < 'A' || cp > 'Z'))) return false;
+        return (
+            text
+                .chars()
+                .filter(c -> c >= 'A' && c <= 'Z')
+                .count() >= minLetters
+        );
     }
 
     public static boolean isLegacyCode(char c) {

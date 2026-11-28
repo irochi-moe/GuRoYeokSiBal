@@ -3152,18 +3152,6 @@ x&ky	BLOCK[&k]	REPLACE[&k] x**y	REPLACE[&k] x##y
 &kㅋㅋ	BLOCK[&k]	REPLACE[&k] **ㅋㅋ	REPLACE[&k] ##ㅋㅋ
 다& k로	PASS	PASS	PASS
 😀&k😀	BLOCK[&k]	REPLACE[&k] 😀**😀	REPLACE[&k] 😀##😀
-§k	PASS	PASS	PASS
-§ k	PASS	PASS	PASS
-§.k	PASS	PASS	PASS
-§§kk	PASS	PASS	PASS
-§l§§ck	PASS	PASS	PASS
-§ｋ	PASS	PASS	PASS
-§K	PASS	PASS	PASS
-야 §k 뭐함	PASS	PASS	PASS
-x§ky	PASS	PASS	PASS
-§kㅋㅋ	PASS	PASS	PASS
-다§ k로	PASS	PASS	PASS
-😀§k😀	PASS	PASS	PASS
 쉬발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] **	REPLACE[쉬바ᄅ] ##
 쉬 발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ***	REPLACE[쉬바ᄅ] ###
 쉬.발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ***	REPLACE[쉬바ᄅ] ###

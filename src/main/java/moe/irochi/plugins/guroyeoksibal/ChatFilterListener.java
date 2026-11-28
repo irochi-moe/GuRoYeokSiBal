@@ -81,8 +81,10 @@ public class ChatFilterListener implements Listener {
         if (player.hasPermission(GuRoYeokSiBal.PERM_BYPASS)) return;
 
         ParsedCommand parsed = parseCommand(event.getMessage());
+        // 대문자 검사는 채팅에만: 대문자 팀/마을 이름은 막지 않음
         if (
-            parsed != null && evaluate(player, parsed.message(), false, msg -> event.setMessage(parsed.prefix() + msg))
+            parsed != null &&
+            evaluate(player, parsed.message(), false, false, msg -> event.setMessage(parsed.prefix() + msg))
         ) {
             event.setCancelled(true);
         }
@@ -98,14 +100,20 @@ public class ChatFilterListener implements Listener {
             return true;
         }
         if (player.hasPermission(GuRoYeokSiBal.PERM_BYPASS) || !decision.filter()) return false;
-        if (!evaluate(player, original, !decision.cancellable(), replacer)) return false;
+        if (!evaluate(player, original, !decision.cancellable(), decision.cancellable(), replacer)) return false;
         plugin.abortCooldown();
         plugin.clearTownyDirectedChat(player);
         return true;
     }
 
     // true면 차단. 욕설을 가렸으면 가린 메시지를 replacer에 넘김
-    private boolean evaluate(Player player, String message, boolean replaceOnly, Consumer<String> replacer) {
+    private boolean evaluate(
+        Player player,
+        String message,
+        boolean replaceOnly,
+        boolean checkCaps,
+        Consumer<String> replacer
+    ) {
         GuRoYeokSiBal.Settings settings = plugin.settings();
         MessageFilter.Patterns patterns = plugin.getActiveMatcher();
         boolean replaceMode = replaceOnly || settings.replace();
@@ -118,7 +126,7 @@ public class ChatFilterListener implements Listener {
             fireBlocked(player, message, ChatBlockedEvent.Reason.PROFANITY);
             return true;
         }
-        if (!replaceOnly && settings.blockAllCaps() && MessageFilter.isAllCaps(message, settings.allCapsMinLetters())) {
+        if (checkCaps && settings.blockAllCaps() && MessageFilter.isAllCaps(message, settings.allCapsMinLetters())) {
             player.sendMessage(plugin.getCapsBlockMessage(player));
             notifyStaff(player, message, "ALL CAPS");
             fireBlocked(player, message, ChatBlockedEvent.Reason.ALL_CAPS);
@@ -180,9 +188,8 @@ public class ChatFilterListener implements Listener {
     }
 
     private void notifyStaff(Player offender, String originalMessage, String detail) {
-        if (!plugin.settings().notifyStaff()) return;
-
         plugin.getLogger().warning("[탐지] " + offender.getName() + ": " + originalMessage + " (" + detail + ")");
+        if (!plugin.settings().notifyStaff()) return;
 
         String offenderName = offender.getName();
         plugin

@@ -76,7 +76,16 @@ class MessageFilterTest {
         assertEquals(false, MessageFilter.isAllCaps("HELLO", 6));
         assertEquals(false, MessageFilter.isAllCaps("HELLO WORLd", 6));
         assertEquals(false, MessageFilter.isAllCaps("HELLO WORLD 안녕", 6));
-        assertEquals(false, MessageFilter.isAllCaps("ＨＥＬＬＯ ＷＯＲＬＤ", 6));
+        // full-width and math capitals count as their ASCII letters, as in the profanity filter
+        assertEquals(true, MessageFilter.isAllCaps("ＨＥＬＬＯ ＷＯＲＬＤ", 6));
+        assertEquals(
+            true,
+            MessageFilter.isAllCaps("\uD835\uDC07\uD835\uDC04\uD835\uDC0B\uD835\uDC0B\uD835\uDC0E!!", 5)
+        );
+        assertEquals(false, MessageFilter.isAllCaps("ＨＥＬＬＯ ｗｏｒｌｄ", 6));
         assertEquals(true, MessageFilter.isAllCaps("§§HELLOWORLD", 6));
+        // letters outside the BMP (CJK Ext-B 𠀀, Deseret small 𐐨) are other letters too
+        assertEquals(false, MessageFilter.isAllCaps("HELLO WORLD \uD840\uDC00", 6));
+        assertEquals(false, MessageFilter.isAllCaps("HELLO WORLD \uD801\uDC28", 6));
     }
 }

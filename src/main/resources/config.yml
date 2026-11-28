@@ -23,10 +23,10 @@ action: BLOCK
 # REPLACE 모드에서 욕설을 대체할 문자 (1글자)
 replace-char: '*'
 
-# 욕설이나 전체 대문자 채팅 감지 시 irochi.guroyeoksibal.notify 권한자에게 알림 전송
+# 욕설이나 전체 대문자 채팅 감지 시 irochi.guroyeoksibal.notify 권한자에게 알림 전송 (콘솔 기록은 항상 남음)
 notify-staff: true
 
-# 영문 대문자가 min-letters 이상이고 다른 글자(한글, 소문자 등)가 없는 채팅 차단
+# 영문 대문자가 min-letters 이상이고 다른 글자(한글, 소문자 등)가 없는 채팅 차단 (명령어 인자는 제외)
 block-all-caps: true
 block-all-caps-min-letters: 6
 
