@@ -12,7 +12,6 @@ import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.AsyncPlayerChatEvent;
 import org.bukkit.event.player.PlayerCommandPreprocessEvent;
-import org.bukkit.event.player.PlayerQuitEvent;
 
 public class ChatFilterListener implements Listener {
 
@@ -43,8 +42,7 @@ public class ChatFilterListener implements Listener {
     @SuppressWarnings("deprecation")
     public void onChatMonitor(AsyncPlayerChatEvent event) {
         LEGACY_HANDLED.set(Boolean.TRUE);
-        if (!plugin.resendsCancelledChat() && event.isCancelled()) return;
-        plugin.commitCooldown(event.getPlayer());
+        plugin.commitCooldown(event.getPlayer(), plugin.resendsCancelledChat() || !event.isCancelled());
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
@@ -62,7 +60,7 @@ public class ChatFilterListener implements Listener {
             LEGACY_HANDLED.set(Boolean.FALSE);
             return;
         }
-        if (!event.isCancelled()) plugin.commitCooldown(event.getPlayer());
+        plugin.commitCooldown(event.getPlayer(), !event.isCancelled());
     }
 
     @EventHandler(priority = EventPriority.HIGH)
@@ -73,11 +71,6 @@ public class ChatFilterListener implements Listener {
         if (processChat(event.getPlayer(), event.getMessage(), event::setMessage)) {
             event.setCancelled(true);
         }
-    }
-
-    @EventHandler
-    public void onQuit(PlayerQuitEvent event) {
-        plugin.abortCooldown(event.getPlayer());
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
@@ -112,7 +105,7 @@ public class ChatFilterListener implements Listener {
 
         ProfanityResult profanity = handleProfanity(player, original, !cancellable, decision.filter());
         if (profanity.isBlocked()) {
-            plugin.abortCooldown(player);
+            plugin.abortCooldown();
             plugin.clearTownyDirectedChat(player);
             return true;
         }

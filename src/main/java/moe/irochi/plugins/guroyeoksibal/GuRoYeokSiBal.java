@@ -64,7 +64,9 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     private LanguageManager languageManager;
     private Logger logger;
     private final ConcurrentHashMap<UUID, Map<String, Long>> lastChat = new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<UUID, String> pendingCooldown = new ConcurrentHashMap<>();
+    // 검사(LOWEST)와 기록(MONITOR)은 한 이벤트 호출 안에서 같은 스레드로 일어남. 플레이어 단위로 두면
+    // 같은 플레이어의 채팅 두 건(비동기 채팅 + TownyChat 단축 명령어의 메인 스레드 Player.chat)이 서로 덮어씀
+    private final ThreadLocal<String> pendingCooldown = new ThreadLocal<>();
     private final AtomicLong lastCooldownSweep = new AtomicLong(System.nanoTime());
 
     @Override
@@ -102,10 +104,9 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     public void clearTownyDirectedChat(Player player) {
         TownyChatHook hook = townyChatHook;
         if (hook == null) return;
-        // TownyChat의 directedChat은 스레드 안전하지 않은 WeakHashMap이라 메인 스레드에서만 수정
-        getServer()
-            .getGlobalRegionScheduler()
-            .run(this, task -> hook.clearDirectedChat(player));
+        // directedChat은 스레드 안전하지 않은 WeakHashMap. TownyChat이 넣는 스레드(플레이어 엔티티 스레드,
+        // Paper에선 메인 스레드)에서 제거해야 Folia에서 두 스레드가 동시에 고치지 않음
+        player.getScheduler().run(this, task -> hook.clearDirectedChat(player), null);
     }
 
     public record ChatDecision(boolean filter, boolean cancellable, String cooldownKey) {}
@@ -135,7 +136,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
     public long checkCooldown(Player player, String key) {
         UUID uuid = player.getUniqueId();
-        pendingCooldown.remove(uuid);
+        pendingCooldown.remove();
 
         if (key == null) return 0;
         if (!isChatCooldownEnabled()) return 0;
@@ -151,19 +152,20 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             return (cooldownNanos - (now - lastTime) + 999_999_999L) / 1_000_000_000L;
         }
 
-        pendingCooldown.put(uuid, key);
+        pendingCooldown.set(key);
         return 0;
     }
 
-    public void abortCooldown(Player player) {
-        pendingCooldown.remove(player.getUniqueId());
+    public void abortCooldown() {
+        pendingCooldown.remove();
     }
 
-    public void commitCooldown(Player player) {
-        UUID uuid = player.getUniqueId();
-        String key = pendingCooldown.remove(uuid);
-        if (key == null) return;
-        lastChat.compute(uuid, (k, channels) -> {
+    // MONITOR마다 호출해 대기 중인 쿨타임을 비움. 채팅이 실제로 전달됐을 때만 기록
+    public void commitCooldown(Player player, boolean delivered) {
+        String key = pendingCooldown.get();
+        pendingCooldown.remove();
+        if (key == null || !delivered) return;
+        lastChat.compute(player.getUniqueId(), (k, channels) -> {
             if (channels == null) channels = new ConcurrentHashMap<>();
             channels.put(key, System.nanoTime());
             return channels;
