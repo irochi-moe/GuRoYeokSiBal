@@ -335,12 +335,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             ) {
                 String line;
                 while ((line = reader.readLine()) != null) {
-                    line = line.replace("\uFEFF", "").trim();
-                    if (line.isEmpty() || line.startsWith("#")) continue;
-
-                    for (String token : line.split(",")) {
-                        String word = MessageFilter.normalize(token.trim());
-                        if (word.isEmpty()) continue;
+                    for (String word : MessageFilter.csvWords(line)) {
                         if (words.add(word)) {
                             fileCount++;
                         }

@@ -1548,7 +1548,7 @@ x개같은y	BLOCK[개가ᄐ으ᄂ]	REPLACE[개가ᄐ으ᄂ] x*
 개년	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] **	REPLACE[개녀ᄂ] ##
 개 년	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] ***	REPLACE[개녀ᄂ] ###
 개.년	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] ***	REPLACE[개녀ᄂ] ###
-개개년년	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] 개**년	REPLACE[개녀ᄂ] 개##년
+개개년년	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] ****	REPLACE[개녀ᄂ] ####
 개애애녀여연	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] ******	REPLACE[개녀ᄂ] ######
 ㄱㅐㄴㅕㄴ	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] ***	REPLACE[개녀ᄂ] ###
 §l개§c년	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] §l****	REPLACE[개녀ᄂ] §l####
@@ -1560,7 +1560,7 @@ x개년y	BLOCK[개녀ᄂ]	REPLACE[개녀ᄂ] x**y	REPLACE[개ᄂ�
 개놈	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] **	REPLACE[개노ᄆ] ##
 개 놈	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] ***	REPLACE[개노ᄆ] ###
 개.놈	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] ***	REPLACE[개노ᄆ] ###
-개개놈놈	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] 개**놈	REPLACE[개노ᄆ] 개##놈
+개개놈놈	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] ****	REPLACE[개노ᄆ] ####
 개애애노오옴	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] ******	REPLACE[개노ᄆ] ######
 ㄱㅐㄴㅗㅁ	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] ***	REPLACE[개노ᄆ] ###
 §l개§c놈	BLOCK[개노ᄆ]	REPLACE[개노ᄆ] §l****	REPLACE[개노ᄆ] §l####
@@ -1585,7 +1585,7 @@ x개소리y	BLOCK[개소리]	REPLACE[개소리] x***y	REPLACE[
 닥쳐	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] **	REPLACE[다ᄀ쳐] ##
 닥 쳐	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] ***	REPLACE[다ᄀ쳐] ###
 닥.쳐	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] ***	REPLACE[다ᄀ쳐] ###
-닥닥쳐쳐	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] 닥**쳐	REPLACE[다ᄀ쳐] 닥##쳐
+닥닥쳐쳐	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] ****	REPLACE[다ᄀ쳐] ####
 다아악쳐여여	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] ******	REPLACE[다ᄀ쳐] ######
 ㄷㅏㄱㅊㅕ	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] ***	REPLACE[다ᄀ쳐] ###
 §l닥§c쳐	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] §l****	REPLACE[다ᄀ쳐] §l####
@@ -1597,7 +1597,7 @@ x닥쳐y	BLOCK[다ᄀ쳐]	REPLACE[다ᄀ쳐] x**y	REPLACE[다ᄀ�
 뒤져	BLOCK[뒤져]	REPLACE[뒤져] **	REPLACE[뒤져] ##
 뒤 져	BLOCK[뒤져]	REPLACE[뒤져] ***	REPLACE[뒤져] ###
 뒤.져	BLOCK[뒤져]	REPLACE[뒤져] ***	REPLACE[뒤져] ###
-뒤뒤져져	BLOCK[뒤져]	REPLACE[뒤져] 뒤**져	REPLACE[뒤져] 뒤##져
+뒤뒤져져	BLOCK[뒤져]	REPLACE[뒤져] ****	REPLACE[뒤져] ####
 뒤위위져여여	BLOCK[뒤져]	REPLACE[뒤져] ******	REPLACE[뒤져] ######
 ㄷㅟㅈㅕ	BLOCK[뒤져]	REPLACE[뒤져] **	REPLACE[뒤져] ##
 §l뒤§c져	BLOCK[뒤져]	REPLACE[뒤져] §l****	REPLACE[뒤져] §l####
@@ -1609,7 +1609,7 @@ x뒤져y	BLOCK[뒤져]	REPLACE[뒤져] x**y	REPLACE[뒤져] x#
 걸레	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] **	REPLACE[거ᄅ레] ##
 걸 레	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] ***	REPLACE[거ᄅ레] ###
 걸.레	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] ***	REPLACE[거ᄅ레] ###
-걸걸레레	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] 걸**레	REPLACE[거ᄅ레] 걸##레
+걸걸레레	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] ****	REPLACE[거ᄅ레] ####
 거어얼레에에	BLOCK[거레]	REPLACE[거레] ******	REPLACE[거레] ######
 ㄱㅓㄹㄹㅔ	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] ***	REPLACE[거ᄅ레] ###
 §l걸§c레	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] §l****	REPLACE[거ᄅ레] §l####
@@ -1621,7 +1621,7 @@ x걸레y	BLOCK[거ᄅ레]	REPLACE[거ᄅ레] x**y	REPLACE[거ᄅ�
 벙신	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] **	REPLACE[버ᄋ시ᄂ] ##
 벙 신	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] ***	REPLACE[버ᄋ시ᄂ] ###
 벙.신	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] ***	REPLACE[버ᄋ시ᄂ] ###
-벙벙신신	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] 벙**신	REPLACE[버ᄋ시ᄂ] 벙##신
+벙벙신신	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] ****	REPLACE[버ᄋ시ᄂ] ####
 버어엉시이인	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] ******	REPLACE[버ᄋ시ᄂ] ######
 ㅂㅓ0^lㄴ	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] *****	REPLACE[버ᄋ시ᄂ] #####
 ㅂㅓㅇㅅㅣㄴ	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] ****	REPLACE[버ᄋ시ᄂ] ####
@@ -1634,7 +1634,7 @@ x벙신y	BLOCK[버ᄋ시ᄂ]	REPLACE[버ᄋ시ᄂ] x**y	REPLACE[ᄇ�
 병신	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] **	REPLACE[벼ᄋ시ᄂ] ##
 병 신	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] ***	REPLACE[벼ᄋ시ᄂ] ###
 병.신	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] ***	REPLACE[벼ᄋ시ᄂ] ###
-병병신신	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] 병**신	REPLACE[벼ᄋ시ᄂ] 병##신
+병병신신	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] ****	REPLACE[벼ᄋ시ᄂ] ####
 벼여영시이인	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] ******	REPLACE[벼ᄋ시ᄂ] ######
 ㅂㅕ0^lㄴ	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] *****	REPLACE[벼ᄋ시ᄂ] #####
 ㅂㅕㅇㅅㅣㄴ	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] ****	REPLACE[벼ᄋ시ᄂ] ####
@@ -1673,7 +1673,7 @@ x빨아y	BLOCK[빠ᄅ아]	REPLACE[빠ᄅ아] x**y	REPLACE[빠ᄅ�
 섹스	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] **	REPLACE[세ᄀ스] ##
 섹 스	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] ***	REPLACE[세ᄀ스] ###
 섹.스	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] ***	REPLACE[세ᄀ스] ###
-섹섹스스	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] 섹**스	REPLACE[세ᄀ스] 섹##스
+섹섹스스	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] ****	REPLACE[세ᄀ스] ####
 세에엑스으으	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] ******	REPLACE[세ᄀ스] ######
 ^ㅔㄱ^ㅡ	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] *****	REPLACE[세ᄀ스] #####
 ㅅㅔㄱㅅㅡ	BLOCK[세ᄀ스]	REPLACE[세ᄀ스] ***	REPLACE[세ᄀ스] ###
@@ -1697,7 +1697,7 @@ x썅y	BLOCK[쌰ᄋ]	REPLACE[쌰ᄋ] x*y	REPLACE[쌰ᄋ] x#y
 쌍놈	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] **	REPLACE[싸ᄋ노ᄆ] ##
 쌍 놈	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] ***	REPLACE[싸ᄋ노ᄆ] ###
 쌍.놈	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] ***	REPLACE[싸ᄋ노ᄆ] ###
-쌍쌍놈놈	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] 쌍**놈	REPLACE[싸ᄋ노ᄆ] 쌍##놈
+쌍쌍놈놈	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] ****	REPLACE[싸ᄋ노ᄆ] ####
 싸아앙노오옴	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] ******	REPLACE[싸ᄋ노ᄆ] ######
 ㅆㅏ0ㄴㅗㅁ	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] ****	REPLACE[싸ᄋ노ᄆ] ####
 ㅆㅏㅇㄴㅗㅁ	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] ****	REPLACE[싸ᄋ노ᄆ] ####
@@ -1710,7 +1710,7 @@ x쌍놈y	BLOCK[싸ᄋ노ᄆ]	REPLACE[싸ᄋ노ᄆ] x**y	REPLACE[ᄊ�
 쌍년	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] **	REPLACE[싸ᄋ녀ᄂ] ##
 쌍 년	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] ***	REPLACE[싸ᄋ녀ᄂ] ###
 쌍.년	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] ***	REPLACE[싸ᄋ녀ᄂ] ###
-쌍쌍년년	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] 쌍**년	REPLACE[싸ᄋ녀ᄂ] 쌍##년
+쌍쌍년년	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] ****	REPLACE[싸ᄋ녀ᄂ] ####
 싸아앙녀여연	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] ******	REPLACE[싸ᄋ녀ᄂ] ######
 ㅆㅏ0ㄴㅕㄴ	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] ****	REPLACE[싸ᄋ녀ᄂ] ####
 ㅆㅏㅇㄴㅕㄴ	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] ****	REPLACE[싸ᄋ녀ᄂ] ####
@@ -1723,7 +1723,7 @@ x쌍년y	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] x**y	REPLACE[ᄊ�
 씨발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] **	REPLACE[씨바ᄅ] ##
 씨 발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ***	REPLACE[씨바ᄅ] ###
 씨.발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ***	REPLACE[씨바ᄅ] ###
-씨씨발발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] 씨**발	REPLACE[씨바ᄅ] 씨##발
+씨씨발발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ****	REPLACE[씨바ᄅ] ####
 씨이이바아알	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ******	REPLACE[씨바ᄅ] ######
 ㅆlㅂㅏㄹ	BLOCK[씨바]	REPLACE[씨바] ****	REPLACE[씨바] ####
 ㅆㅣㅂㅏㄹ	BLOCK[씨바]	REPLACE[씨바] ***	REPLACE[씨바] ###
@@ -1736,7 +1736,7 @@ x씨발y	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] x**y	REPLACE[씨ᄇ�
 씨바	BLOCK[씨바]	REPLACE[씨바] **	REPLACE[씨바] ##
 씨 바	BLOCK[씨바]	REPLACE[씨바] ***	REPLACE[씨바] ###
 씨.바	BLOCK[씨바]	REPLACE[씨바] ***	REPLACE[씨바] ###
-씨씨바바	BLOCK[씨바]	REPLACE[씨바] 씨**바	REPLACE[씨바] 씨##바
+씨씨바바	BLOCK[씨바]	REPLACE[씨바] ****	REPLACE[씨바] ####
 씨이이바아아	BLOCK[씨바]	REPLACE[씨바] ******	REPLACE[씨바] ######
 ㅆlㅂㅏ	BLOCK[씨바]	REPLACE[씨바] ***	REPLACE[씨바] ###
 ㅆㅣㅂㅏ	BLOCK[씨바]	REPLACE[씨바] **	REPLACE[씨바] ##
@@ -1749,7 +1749,7 @@ x씨바y	BLOCK[씨바]	REPLACE[씨바] x**y	REPLACE[씨바] x#
 씨빨	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] **	REPLACE[씨빠ᄅ] ##
 씨 빨	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] ***	REPLACE[씨빠ᄅ] ###
 씨.빨	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] ***	REPLACE[씨빠ᄅ] ###
-씨씨빨빨	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] 씨**빨	REPLACE[씨빠ᄅ] 씨##빨
+씨씨빨빨	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] ****	REPLACE[씨빠ᄅ] ####
 씨이이빠아알	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] ******	REPLACE[씨빠ᄅ] ######
 ㅆlㅃㅏㄹ	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] ****	REPLACE[씨빠ᄅ] ####
 ㅆㅣㅃㅏㄹ	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] ***	REPLACE[씨빠ᄅ] ###
@@ -1762,7 +1762,7 @@ x씨빨y	BLOCK[씨빠ᄅ]	REPLACE[씨빠ᄅ] x**y	REPLACE[씨ᄈ�
 씨팔	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] **	REPLACE[씨파ᄅ] ##
 씨 팔	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] ***	REPLACE[씨파ᄅ] ###
 씨.팔	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] ***	REPLACE[씨파ᄅ] ###
-씨씨팔팔	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] 씨**팔	REPLACE[씨파ᄅ] 씨##팔
+씨씨팔팔	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] ****	REPLACE[씨파ᄅ] ####
 씨이이파아알	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] ******	REPLACE[씨파ᄅ] ######
 ㅆlㅍㅏㄹ	BLOCK[씨파]	REPLACE[씨파] ****	REPLACE[씨파] ####
 ㅆㅣㅍㅏㄹ	BLOCK[씨파]	REPLACE[씨파] ***	REPLACE[씨파] ###
@@ -1775,7 +1775,7 @@ x씨팔y	BLOCK[씨파ᄅ]	REPLACE[씨파ᄅ] x**y	REPLACE[씨ᄑ�
 씨파	BLOCK[씨파]	REPLACE[씨파] **	REPLACE[씨파] ##
 씨 파	BLOCK[씨파]	REPLACE[씨파] ***	REPLACE[씨파] ###
 씨.파	BLOCK[씨파]	REPLACE[씨파] ***	REPLACE[씨파] ###
-씨씨파파	BLOCK[씨파]	REPLACE[씨파] 씨**파	REPLACE[씨파] 씨##파
+씨씨파파	BLOCK[씨파]	REPLACE[씨파] ****	REPLACE[씨파] ####
 씨이이파아아	BLOCK[씨파]	REPLACE[씨파] ******	REPLACE[씨파] ######
 ㅆlㅍㅏ	BLOCK[씨파]	REPLACE[씨파] ***	REPLACE[씨파] ###
 ㅆㅣㅍㅏ	BLOCK[씨파]	REPLACE[씨파] **	REPLACE[씨파] ##
@@ -1788,7 +1788,7 @@ x씨파y	BLOCK[씨파]	REPLACE[씨파] x**y	REPLACE[씨파] x#
 시발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] **	REPLACE[시바ᄅ] ##
 시 발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] ***	REPLACE[시바ᄅ] ###
 시.발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] ***	REPLACE[시바ᄅ] ###
-시시발발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] 시**발	REPLACE[시바ᄅ] 시##발
+시시발발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] ****	REPLACE[시바ᄅ] ####
 시이이바아알	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] ******	REPLACE[시바ᄅ] ######
 ^lㅂㅏㄹ	BLOCK[시바]	REPLACE[시바] ****	REPLACE[시바] ####
 ㅅㅣㅂㅏㄹ	BLOCK[시바]	REPLACE[시바] ***	REPLACE[시바] ###
@@ -1801,7 +1801,7 @@ x시발y	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] x**y	REPLACE[시ᄇ�
 시바	BLOCK[시바]	REPLACE[시바] **	REPLACE[시바] ##
 시 바	BLOCK[시바]	REPLACE[시바] ***	REPLACE[시바] ###
 시.바	BLOCK[시바]	REPLACE[시바] ***	REPLACE[시바] ###
-시시바바	BLOCK[시바]	REPLACE[시바] 시**바	REPLACE[시바] 시##바
+시시바바	BLOCK[시바]	REPLACE[시바] ****	REPLACE[시바] ####
 시이이바아아	BLOCK[시바]	REPLACE[시바] ******	REPLACE[시바] ######
 ^lㅂㅏ	BLOCK[시바]	REPLACE[시바] ***	REPLACE[시바] ###
 ㅅㅣㅂㅏ	BLOCK[시바]	REPLACE[시바] **	REPLACE[시바] ##
@@ -1814,7 +1814,7 @@ x시바y	BLOCK[시바]	REPLACE[시바] x**y	REPLACE[시바] x#
 시빨	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] **	REPLACE[시빠ᄅ] ##
 시 빨	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] ***	REPLACE[시빠ᄅ] ###
 시.빨	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] ***	REPLACE[시빠ᄅ] ###
-시시빨빨	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] 시**빨	REPLACE[시빠ᄅ] 시##빨
+시시빨빨	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] ****	REPLACE[시빠ᄅ] ####
 시이이빠아알	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] ******	REPLACE[시빠ᄅ] ######
 ^lㅃㅏㄹ	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] ****	REPLACE[시빠ᄅ] ####
 ㅅㅣㅃㅏㄹ	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] ***	REPLACE[시빠ᄅ] ###
@@ -1827,7 +1827,7 @@ x시빨y	BLOCK[시빠ᄅ]	REPLACE[시빠ᄅ] x**y	REPLACE[시ᄈ�
 시팔	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] **	REPLACE[시파ᄅ] ##
 시 팔	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] ***	REPLACE[시파ᄅ] ###
 시.팔	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] ***	REPLACE[시파ᄅ] ###
-시시팔팔	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] 시**팔	REPLACE[시파ᄅ] 시##팔
+시시팔팔	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] ****	REPLACE[시파ᄅ] ####
 시이이파아알	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] ******	REPLACE[시파ᄅ] ######
 ^lㅍㅏㄹ	BLOCK[시파]	REPLACE[시파] ****	REPLACE[시파] ####
 ㅅㅣㅍㅏㄹ	BLOCK[시파]	REPLACE[시파] ***	REPLACE[시파] ###
@@ -1840,7 +1840,7 @@ x시팔y	BLOCK[시파ᄅ]	REPLACE[시파ᄅ] x**y	REPLACE[시ᄑ�
 시파	BLOCK[시파]	REPLACE[시파] **	REPLACE[시파] ##
 시 파	BLOCK[시파]	REPLACE[시파] ***	REPLACE[시파] ###
 시.파	BLOCK[시파]	REPLACE[시파] ***	REPLACE[시파] ###
-시시파파	BLOCK[시파]	REPLACE[시파] 시**파	REPLACE[시파] 시##파
+시시파파	BLOCK[시파]	REPLACE[시파] ****	REPLACE[시파] ####
 시이이파아아	BLOCK[시파]	REPLACE[시파] ******	REPLACE[시파] ######
 ^lㅍㅏ	BLOCK[시파]	REPLACE[시파] ***	REPLACE[시파] ###
 ㅅㅣㅍㅏ	BLOCK[시파]	REPLACE[시파] **	REPLACE[시파] ##
@@ -1853,7 +1853,7 @@ x시파y	BLOCK[시파]	REPLACE[시파] x**y	REPLACE[시파] x#
 쓰벌	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] **	REPLACE[쓰버ᄅ] ##
 쓰 벌	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] ***	REPLACE[쓰버ᄅ] ###
 쓰.벌	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] ***	REPLACE[쓰버ᄅ] ###
-쓰쓰벌벌	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] 쓰**벌	REPLACE[쓰버ᄅ] 쓰##벌
+쓰쓰벌벌	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] ****	REPLACE[쓰버ᄅ] ####
 쓰으으버어얼	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] ******	REPLACE[쓰버ᄅ] ######
 ㅆㅡㅂㅓㄹ	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] ***	REPLACE[쓰버ᄅ] ###
 §l쓰§c벌	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] §l****	REPLACE[쓰버ᄅ] §l####
@@ -1865,7 +1865,7 @@ x쓰벌y	BLOCK[쓰버ᄅ]	REPLACE[쓰버ᄅ] x**y	REPLACE[쓰ᄇ�
 써벌	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] **	REPLACE[써버ᄅ] ##
 써 벌	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] ***	REPLACE[써버ᄅ] ###
 써.벌	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] ***	REPLACE[써버ᄅ] ###
-써써벌벌	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] 써**벌	REPLACE[써버ᄅ] 써##벌
+써써벌벌	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] ****	REPLACE[써버ᄅ] ####
 써어어버어얼	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] ******	REPLACE[써버ᄅ] ######
 ㅆㅓㅂㅓㄹ	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] ***	REPLACE[써버ᄅ] ###
 §l써§c벌	BLOCK[써버ᄅ]	REPLACE[써버ᄅ] §l****	REPLACE[써버ᄅ] §l####
@@ -1903,7 +1903,7 @@ x엿먹어y	BLOCK[여ᄉ머ᄀ어]	REPLACE[여ᄉ머ᄀ어] x*
 잡년	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] **	REPLACE[자ᄇ녀ᄂ] ##
 잡 년	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] ***	REPLACE[자ᄇ녀ᄂ] ###
 잡.년	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] ***	REPLACE[자ᄇ녀ᄂ] ###
-잡잡년년	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] 잡**년	REPLACE[자ᄇ녀ᄂ] 잡##년
+잡잡년년	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] ****	REPLACE[자ᄇ녀ᄂ] ####
 자아압녀여연	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] ******	REPLACE[자ᄇ녀ᄂ] ######
 ㅈㅏㅂㄴㅕㄴ	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] ****	REPLACE[자ᄇ녀ᄂ] ####
 §l잡§c년	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] §l****	REPLACE[자ᄇ녀ᄂ] §l####
@@ -1915,7 +1915,7 @@ x잡년y	BLOCK[자ᄇ녀ᄂ]	REPLACE[자ᄇ녀ᄂ] x**y	REPLACE[ᄌ�
 새끼	BLOCK[새끼]	REPLACE[새끼] **	REPLACE[새끼] ##
 새 끼	BLOCK[새끼]	REPLACE[새끼] ***	REPLACE[새끼] ###
 새.끼	BLOCK[새끼]	REPLACE[새끼] ***	REPLACE[새끼] ###
-새새끼끼	BLOCK[새끼]	REPLACE[새끼] 새**끼	REPLACE[새끼] 새##끼
+새새끼끼	BLOCK[새끼]	REPLACE[새끼] ****	REPLACE[새끼] ####
 새애애끼이이	BLOCK[새끼]	REPLACE[새끼] ******	REPLACE[새끼] ######
 ^ㅐㄲl	BLOCK[새끼]	REPLACE[새끼] ****	REPLACE[새끼] ####
 ㅅㅐㄲㅣ	BLOCK[새끼]	REPLACE[새끼] **	REPLACE[새끼] ##
@@ -1928,7 +1928,7 @@ x새끼y	BLOCK[새끼]	REPLACE[새끼] x**y	REPLACE[새끼] x#
 졸라	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] **	REPLACE[조ᄅ라] ##
 졸 라	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] ***	REPLACE[조ᄅ라] ###
 졸.라	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] ***	REPLACE[조ᄅ라] ###
-졸졸라라	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] 졸**라	REPLACE[조ᄅ라] 졸##라
+졸졸라라	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] ****	REPLACE[조ᄅ라] ####
 조오올라아아	BLOCK[조라]	REPLACE[조라] ******	REPLACE[조라] ######
 ㅈㅗㄹㄹㅏ	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] ***	REPLACE[조ᄅ라] ###
 §l졸§c라	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] §l****	REPLACE[조ᄅ라] §l####
@@ -1940,7 +1940,7 @@ x졸라y	BLOCK[조ᄅ라]	REPLACE[조ᄅ라] x**y	REPLACE[조ᄅ�
 지랄	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] **	REPLACE[지라ᄅ] ##
 지 랄	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] ***	REPLACE[지라ᄅ] ###
 지.랄	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] ***	REPLACE[지라ᄅ] ###
-지지랄랄	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] 지**랄	REPLACE[지라ᄅ] 지##랄
+지지랄랄	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] ****	REPLACE[지라ᄅ] ####
 지이이라아알	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] ******	REPLACE[지라ᄅ] ######
 ㅈlㄹㅏㄹ	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] ****	REPLACE[지라ᄅ] ####
 ㅈㅣㄹㅏㄹ	BLOCK[지라ᄅ]	REPLACE[지라ᄅ] ***	REPLACE[지라ᄅ] ###
@@ -1975,7 +1975,7 @@ xㅈ까y	BLOCK[ᄌ까]	REPLACE[ᄌ까] x**y	REPLACE[ᄌ까] x##y
 창녀	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] **	REPLACE[차ᄋ녀] ##
 창 녀	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] ***	REPLACE[차ᄋ녀] ###
 창.녀	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] ***	REPLACE[차ᄋ녀] ###
-창창녀녀	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] 창**녀	REPLACE[차ᄋ녀] 창##녀
+창창녀녀	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] ****	REPLACE[차ᄋ녀] ####
 차아앙녀여여	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] ******	REPLACE[차ᄋ녀] ######
 ㅊㅏ0ㄴㅕ	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] ***	REPLACE[차ᄋ녀] ###
 ㅊㅏㅇㄴㅕ	BLOCK[차ᄋ녀]	REPLACE[차ᄋ녀] ***	REPLACE[차ᄋ녀] ###
@@ -2039,7 +2039,7 @@ x느개비y	BLOCK[느개비]	REPLACE[느개비] x***y	REPLACE[
 존나	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] **	REPLACE[조ᄂ나] ##
 존 나	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] ***	REPLACE[조ᄂ나] ###
 존.나	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] ***	REPLACE[조ᄂ나] ###
-존존나나	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] 존**나	REPLACE[조ᄂ나] 존##나
+존존나나	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] ****	REPLACE[조ᄂ나] ####
 조오온나아아	BLOCK[조나]	REPLACE[조나] ******	REPLACE[조나] ######
 ㅈㅗㄴㄴㅏ	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] ***	REPLACE[조ᄂ나] ###
 §l존§c나	BLOCK[조ᄂ나]	REPLACE[조ᄂ나] §l****	REPLACE[조ᄂ나] §l####
@@ -2061,7 +2061,7 @@ xㅈㄴy	BLOCK[ᄌᄂ]	REPLACE[ᄌᄂ] x**y	REPLACE[ᄌᄂ] x##y
 미친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] **	REPLACE[미치ᄂ] ##
 미 친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ***	REPLACE[미치ᄂ] ###
 미.친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ***	REPLACE[미치ᄂ] ###
-미미친친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] 미**친	REPLACE[미치ᄂ] 미##친
+미미친친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ****	REPLACE[미치ᄂ] ####
 미이이치이인	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ******	REPLACE[미치ᄂ] ######
 ㅁlㅊlㄴ	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] *****	REPLACE[미치ᄂ] #####
 ㅁㅣㅊㅣㄴ	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ***	REPLACE[미치ᄂ] ###
@@ -2087,7 +2087,7 @@ x애미y	BLOCK[애미]	REPLACE[애미] x**y	REPLACE[애미] x#
 니미	BLOCK[니미]	REPLACE[니미] **	REPLACE[니미] ##
 니 미	BLOCK[니미]	REPLACE[니미] ***	REPLACE[니미] ###
 니.미	BLOCK[니미]	REPLACE[니미] ***	REPLACE[니미] ###
-니니미미	BLOCK[니미]	REPLACE[니미] 니**미	REPLACE[니미] 니##미
+니니미미	BLOCK[니미]	REPLACE[니미] ****	REPLACE[니미] ####
 니이이미이이	BLOCK[니미]	REPLACE[니미] ******	REPLACE[니미] ######
 ㄴlㅁl	BLOCK[니미]	REPLACE[니미] ****	REPLACE[니미] ####
 ㄴㅣㅁㅣ	BLOCK[니미]	REPLACE[니미] **	REPLACE[니미] ##
@@ -2235,7 +2235,7 @@ x노무현y	BLOCK[노무혀ᄂ]	REPLACE[노무혀ᄂ] x***y	RE
 노짱	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] **	REPLACE[노짜ᄋ] ##
 노 짱	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] ***	REPLACE[노짜ᄋ] ###
 노.짱	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] ***	REPLACE[노짜ᄋ] ###
-노노짱짱	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] 노**짱	REPLACE[노짜ᄋ] 노##짱
+노노짱짱	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] ****	REPLACE[노짜ᄋ] ####
 노오오짜아앙	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] ******	REPLACE[노짜ᄋ] ######
 ㄴㅗㅉㅏ0	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] ***	REPLACE[노짜ᄋ] ###
 ㄴㅗㅉㅏㅇ	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] ***	REPLACE[노짜ᄋ] ###
@@ -2248,7 +2248,7 @@ x노짱y	BLOCK[노짜ᄋ]	REPLACE[노짜ᄋ] x**y	REPLACE[노ᄍ�
 노쨩	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] **	REPLACE[노쨔ᄋ] ##
 노 쨩	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] ***	REPLACE[노쨔ᄋ] ###
 노.쨩	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] ***	REPLACE[노쨔ᄋ] ###
-노노쨩쨩	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] 노**쨩	REPLACE[노쨔ᄋ] 노##쨩
+노노쨩쨩	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] ****	REPLACE[노쨔ᄋ] ####
 노오오쨔야양	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] ******	REPLACE[노쨔ᄋ] ######
 ㄴㅗㅉㅑ0	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] ***	REPLACE[노쨔ᄋ] ###
 ㄴㅗㅉㅑㅇ	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] ***	REPLACE[노쨔ᄋ] ###
@@ -2261,7 +2261,7 @@ x노쨩y	BLOCK[노쨔ᄋ]	REPLACE[노쨔ᄋ] x**y	REPLACE[노ᄍ�
 놈현	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] **	REPLACE[노ᄆ혀ᄂ] ##
 놈 현	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] ***	REPLACE[노ᄆ혀ᄂ] ###
 놈.현	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] ***	REPLACE[노ᄆ혀ᄂ] ###
-놈놈현현	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] 놈**현	REPLACE[노ᄆ혀ᄂ] 놈##현
+놈놈현현	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] ****	REPLACE[노ᄆ혀ᄂ] ####
 노오옴혀여연	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] ******	REPLACE[노ᄆ혀ᄂ] ######
 ㄴㅗㅁㅎㅕㄴ	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] ****	REPLACE[노ᄆ혀ᄂ] ####
 §l놈§c현	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] §l****	REPLACE[노ᄆ혀ᄂ] §l####
@@ -2273,7 +2273,7 @@ x놈현y	BLOCK[노ᄆ혀ᄂ]	REPLACE[노ᄆ혀ᄂ] x**y	REPLACE[ᄂ�
 응디	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] **	REPLACE[으ᄋ디] ##
 응 디	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] ***	REPLACE[으ᄋ디] ###
 응.디	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] ***	REPLACE[으ᄋ디] ###
-응응디디	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] 응**디	REPLACE[으ᄋ디] 응##디
+응응디디	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] ****	REPLACE[으ᄋ디] ####
 으으응디이이	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] ******	REPLACE[으ᄋ디] ######
 0ㅡ0ㄷl	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] *****	REPLACE[으ᄋ디] #####
 ㅇㅡㅇㄷㅣ	BLOCK[으ᄋ디]	REPLACE[으ᄋ디] ***	REPLACE[으ᄋ디] ###
@@ -2312,7 +2312,7 @@ x봉하마을y	BLOCK[보ᄋ하마으ᄅ]	REPLACE[보ᄋ하ᄆ�
 운지	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] **	REPLACE[우ᄂ지] ##
 운 지	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] ***	REPLACE[우ᄂ지] ###
 운.지	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] ***	REPLACE[우ᄂ지] ###
-운운지지	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] 운**지	REPLACE[우ᄂ지] 운##지
+운운지지	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] ****	REPLACE[우ᄂ지] ####
 우우운지이이	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] ******	REPLACE[우ᄂ지] ######
 0ㅜㄴㅈl	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] *****	REPLACE[우ᄂ지] #####
 ㅇㅜㄴㅈㅣ	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] ***	REPLACE[우ᄂ지] ###
@@ -2390,7 +2390,7 @@ x노알라y	BLOCK[노아ᄅ라]	REPLACE[노아ᄅ라] x***y	RE
 북딱	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] **	REPLACE[부ᄀ따ᄀ] ##
 북 딱	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] ***	REPLACE[부ᄀ따ᄀ] ###
 북.딱	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] ***	REPLACE[부ᄀ따ᄀ] ###
-북북딱딱	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] 북**딱	REPLACE[부ᄀ따ᄀ] 북##딱
+북북딱딱	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] ****	REPLACE[부ᄀ따ᄀ] ####
 부우욱따아악	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] ******	REPLACE[부ᄀ따ᄀ] ######
 ㅂㅜㄱㄸㅏㄱ	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] ****	REPLACE[부ᄀ따ᄀ] ####
 §l북§c딱	BLOCK[부ᄀ따ᄀ]	REPLACE[부ᄀ따ᄀ] §l****	REPLACE[부ᄀ따ᄀ] §l####
@@ -2972,7 +2972,7 @@ ezㅋㅋ	BLOCK[ez]	REPLACE[ez] **ㅋㅋ	REPLACE[ez] ##ㅋㅋ
 꺼져	BLOCK[꺼져]	REPLACE[꺼져] **	REPLACE[꺼져] ##
 꺼 져	BLOCK[꺼져]	REPLACE[꺼져] ***	REPLACE[꺼져] ###
 꺼.져	BLOCK[꺼져]	REPLACE[꺼져] ***	REPLACE[꺼져] ###
-꺼꺼져져	BLOCK[꺼져]	REPLACE[꺼져] 꺼**져	REPLACE[꺼져] 꺼##져
+꺼꺼져져	BLOCK[꺼져]	REPLACE[꺼져] ****	REPLACE[꺼져] ####
 꺼어어져여여	BLOCK[꺼져]	REPLACE[꺼져] ******	REPLACE[꺼져] ######
 ㄲㅓㅈㅕ	BLOCK[꺼져]	REPLACE[꺼져] **	REPLACE[꺼져] ##
 §l꺼§c져	BLOCK[꺼져]	REPLACE[꺼져] §l****	REPLACE[꺼져] §l####
@@ -3030,7 +3030,7 @@ x련아y	BLOCK[려ᄂ아]	REPLACE[려ᄂ아] x**y	REPLACE[려ᄂ�
 년아	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] **	REPLACE[녀ᄂ아] ##
 년 아	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] ***	REPLACE[녀ᄂ아] ###
 년.아	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] ***	REPLACE[녀ᄂ아] ###
-년년아아	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] 년**아	REPLACE[녀ᄂ아] 년##아
+년년아아	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] ****	REPLACE[녀ᄂ아] ####
 녀여연아아아	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] ******	REPLACE[녀ᄂ아] ######
 ㄴㅕㄴ0ㅏ	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] ****	REPLACE[녀ᄂ아] ####
 ㄴㅕㄴㅇㅏ	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] ***	REPLACE[녀ᄂ아] ###
@@ -3043,7 +3043,7 @@ x년아y	BLOCK[녀ᄂ아]	REPLACE[녀ᄂ아] x**y	REPLACE[녀ᄂ�
 찐따	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] **	REPLACE[찌ᄂ따] ##
 찐 따	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] ***	REPLACE[찌ᄂ따] ###
 찐.따	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] ***	REPLACE[찌ᄂ따] ###
-찐찐따따	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] 찐**따	REPLACE[찌ᄂ따] 찐##따
+찐찐따따	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] ****	REPLACE[찌ᄂ따] ####
 찌이인따아아	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] ******	REPLACE[찌ᄂ따] ######
 ㅉlㄴㄸㅏ	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] ****	REPLACE[찌ᄂ따] ####
 ㅉㅣㄴㄸㅏ	BLOCK[찌ᄂ따]	REPLACE[찌ᄂ따] ***	REPLACE[찌ᄂ따] ###
@@ -3130,7 +3130,7 @@ q신ㅋㅋ	BLOCK[q시ᄂ]	REPLACE[q시ᄂ] **ㅋㅋ	REPLACE[q시ᄂ] ##
 븅신	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] **	REPLACE[뷰ᄋ시ᄂ] ##
 븅 신	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] ***	REPLACE[뷰ᄋ시ᄂ] ###
 븅.신	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] ***	REPLACE[뷰ᄋ시ᄂ] ###
-븅븅신신	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] 븅**신	REPLACE[뷰ᄋ시ᄂ] 븅##신
+븅븅신신	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] ****	REPLACE[뷰ᄋ시ᄂ] ####
 뷰유융시이인	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] ******	REPLACE[뷰ᄋ시ᄂ] ######
 ㅂㅠ0^lㄴ	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] *****	REPLACE[뷰ᄋ시ᄂ] #####
 ㅂㅠㅇㅅㅣㄴ	BLOCK[뷰ᄋ시ᄂ]	REPLACE[뷰ᄋ시ᄂ] ****	REPLACE[뷰ᄋ시ᄂ] ####
@@ -3167,7 +3167,7 @@ x§ky	PASS	PASS	PASS
 쉬발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] **	REPLACE[쉬바ᄅ] ##
 쉬 발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ***	REPLACE[쉬바ᄅ] ###
 쉬.발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ***	REPLACE[쉬바ᄅ] ###
-쉬쉬발발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] 쉬**발	REPLACE[쉬바ᄅ] 쉬##발
+쉬쉬발발	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ****	REPLACE[쉬바ᄅ] ####
 쉬위위바아알	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ******	REPLACE[쉬바ᄅ] ######
 ^ㅟㅂㅏㄹ	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ****	REPLACE[쉬바ᄅ] ####
 ㅅㅟㅂㅏㄹ	BLOCK[쉬바ᄅ]	REPLACE[쉬바ᄅ] ***	REPLACE[쉬바ᄅ] ###
@@ -3218,7 +3218,7 @@ x니엄창y	BLOCK[니어ᄆ차ᄋ]	REPLACE[니어ᄆ차ᄋ] x*
 섹파	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] **	REPLACE[세ᄀ파] ##
 섹 파	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] ***	REPLACE[세ᄀ파] ###
 섹.파	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] ***	REPLACE[세ᄀ파] ###
-섹섹파파	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] 섹**파	REPLACE[세ᄀ파] 섹##파
+섹섹파파	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] ****	REPLACE[세ᄀ파] ####
 세에엑파아아	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] ******	REPLACE[세ᄀ파] ######
 ^ㅔㄱㅍㅏ	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] ****	REPLACE[세ᄀ파] ####
 ㅅㅔㄱㅍㅏ	BLOCK[세ᄀ파]	REPLACE[세ᄀ파] ***	REPLACE[세ᄀ파] ###
@@ -3295,7 +3295,7 @@ x포르노y	BLOCK[포르노]	REPLACE[포르노] x***y	REPLACE[
 강간	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] **	REPLACE[가ᄋ가ᄂ] ##
 강 간	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] ***	REPLACE[가ᄋ가ᄂ] ###
 강.간	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] ***	REPLACE[가ᄋ가ᄂ] ###
-강강간간	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] 강**간	REPLACE[가ᄋ가ᄂ] 강##간
+강강간간	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] ****	REPLACE[가ᄋ가ᄂ] ####
 가아앙가아안	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] ******	REPLACE[가ᄋ가ᄂ] ######
 ㄱㅏ0ㄱㅏㄴ	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] ****	REPLACE[가ᄋ가ᄂ] ####
 ㄱㅏㅇㄱㅏㄴ	BLOCK[가ᄋ가ᄂ]	REPLACE[가ᄋ가ᄂ] ****	REPLACE[가ᄋ가ᄂ] ####
@@ -3321,7 +3321,7 @@ x성관계y	BLOCK[서ᄋ과ᄂ계]	REPLACE[서ᄋ과ᄂ계] x*
 꼴리	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] **	REPLACE[꼬ᄅ리] ##
 꼴 리	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] ***	REPLACE[꼬ᄅ리] ###
 꼴.리	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] ***	REPLACE[꼬ᄅ리] ###
-꼴꼴리리	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] 꼴**리	REPLACE[꼬ᄅ리] 꼴##리
+꼴꼴리리	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] ****	REPLACE[꼬ᄅ리] ####
 꼬오올리이이	BLOCK[꼬리]	REPLACE[꼬리] ******	REPLACE[꼬리] ######
 ㄲㅗㄹㄹl	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] ****	REPLACE[꼬ᄅ리] ####
 ㄲㅗㄹㄹㅣ	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] ***	REPLACE[꼬ᄅ리] ###
@@ -3334,7 +3334,7 @@ x꼴리y	BLOCK[꼬ᄅ리]	REPLACE[꼬ᄅ리] x**y	REPLACE[꼬ᄅ�
 몸캠	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] **	REPLACE[모ᄆ캐ᄆ] ##
 몸 캠	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] ***	REPLACE[모ᄆ캐ᄆ] ###
 몸.캠	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] ***	REPLACE[모ᄆ캐ᄆ] ###
-몸몸캠캠	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] 몸**캠	REPLACE[모ᄆ캐ᄆ] 몸##캠
+몸몸캠캠	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] ****	REPLACE[모ᄆ캐ᄆ] ####
 모오옴캐애앰	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] ******	REPLACE[모ᄆ캐ᄆ] ######
 ㅁㅗㅁㅋㅐㅁ	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] ****	REPLACE[모ᄆ캐ᄆ] ####
 §l몸§c캠	BLOCK[모ᄆ캐ᄆ]	REPLACE[모ᄆ캐ᄆ] §l****	REPLACE[모ᄆ캐ᄆ] §l####
@@ -3358,7 +3358,7 @@ x조건만남y	BLOCK[조거ᄂ마ᄂ나ᄆ]	REPLACE[조거ᄂ�
 떡치	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] **	REPLACE[떠ᄀ치] ##
 떡 치	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] ***	REPLACE[떠ᄀ치] ###
 떡.치	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] ***	REPLACE[떠ᄀ치] ###
-떡떡치치	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] 떡**치	REPLACE[떠ᄀ치] 떡##치
+떡떡치치	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] ****	REPLACE[떠ᄀ치] ####
 떠어억치이이	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] ******	REPLACE[떠ᄀ치] ######
 ㄸㅓㄱㅊl	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] ****	REPLACE[떠ᄀ치] ####
 ㄸㅓㄱㅊㅣ	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] ***	REPLACE[떠ᄀ치] ###

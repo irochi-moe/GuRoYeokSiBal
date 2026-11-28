@@ -54,11 +54,11 @@ class FilterGoldenTest {
     static MessageFilter.Patterns compile(List<String> lines) {
         Set<String> patterns = new HashSet<>();
         Set<String> deduped = new HashSet<>();
-        for (String token : words(lines)) {
-            String word = MessageFilter.normalize(token);
-            if (word.isEmpty()) continue;
-            patterns.addAll(MessageFilter.patternVariants(word));
-            deduped.addAll(MessageFilter.dedupedVariants(word));
+        for (String line : lines) {
+            for (String word : MessageFilter.csvWords(line)) {
+                patterns.addAll(MessageFilter.patternVariants(word));
+                deduped.addAll(MessageFilter.dedupedVariants(word));
+            }
         }
         deduped.removeAll(patterns);
         patterns.addAll(deduped);

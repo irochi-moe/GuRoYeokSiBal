@@ -1,9 +1,7 @@
 package moe.irochi.plugins.guroyeoksibal;
 
 import java.text.Normalizer;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
@@ -17,7 +15,24 @@ public final class MessageFilter {
     // dedupeOnly: 반복 글자를 합쳐야만 나오는 패턴("ass"→"as"). 실제로 글자가 합쳐진 구간에서만 인정
     public record Patterns(AhoCorasick matcher, Set<String> dedupeOnly) {}
 
-    private record Variant(String text, int[] toNorm, int[] toNormEnd, boolean[] head) {}
+    // 글자가 같아도 원문 위치 대응(합쳐진 글자 등)이 다르면 판정이 달라지므로, 위치까지 같아야 같은 변형
+    private record Variant(String text, int[] toNorm, int[] toNormEnd, boolean[] head) {
+        @Override
+        public boolean equals(Object o) {
+            return (
+                o instanceof Variant v &&
+                text.equals(v.text) &&
+                Arrays.equals(toNorm, v.toNorm) &&
+                Arrays.equals(toNormEnd, v.toNormEnd) &&
+                Arrays.equals(head, v.head)
+            );
+        }
+
+        @Override
+        public int hashCode() {
+            return text.hashCode();
+        }
+    }
 
     private static final String[] JONG_TO_CHO = {
         "",
@@ -51,6 +66,16 @@ public final class MessageFilter {
     };
 
     private MessageFilter() {}
+
+    // CSV 한 줄의 단어들. 빈 줄과 '#' 주석은 빈 목록
+    public static List<String> csvWords(String line) {
+        line = line.replace("\uFEFF", "");
+        if (normalize(line).trim().startsWith("#")) return List.of();
+        return Arrays.stream(line.split(","))
+            .map(token -> normalize(token).trim())
+            .filter(word -> !word.isEmpty())
+            .toList();
+    }
 
     public static String normalize(String s) {
         return Normalizer.normalize(s, Normalizer.Form.NFKC).toLowerCase(Locale.ROOT);
@@ -98,16 +123,12 @@ public final class MessageFilter {
         String normalized = normalize(message);
         Variant base = fold(normalized);
 
-        List<Variant> variants = new ArrayList<>(9);
-        Set<String> seen = new HashSet<>();
+        Set<Variant> variants = new LinkedHashSet<>();
         for (String rootText : foldRoots(base.text())) {
             Variant root = new Variant(rootText, base.toNorm(), base.toNormEnd(), base.head());
-            if (!seen.add(rootText)) continue;
-            variants.add(root);
-            for (Variant derived : List.of(strip(root), dedupe(root))) {
-                if (seen.add(derived.text())) {
-                    variants.add(derived);
-                }
+            if (variants.add(root)) {
+                variants.add(strip(root));
+                variants.add(dedupe(root));
             }
         }
 
@@ -131,26 +152,17 @@ public final class MessageFilter {
         }
         if (matchedPattern == null) return null;
 
-        boolean changed = false;
-        for (int i = 0; i < normalized.length(); i++) {
-            if (mask[i] && normalized.charAt(i) != replaceChar) {
-                changed = true;
-                break;
-            }
-        }
-        if (changed) {
-            String rebuilt;
-            if (message.equals(normalized) && message.length() == message.codePointCount(0, message.length())) {
-                rebuilt = maskNormalized(normalized, mask, replaceChar);
-            } else {
-                rebuilt = rebuild(message, normalized, mask, replaceChar);
-                if (rebuilt == null) {
-                    rebuilt = maskNormalized(normalized, mask, replaceChar);
-                }
-            }
-            return new Result(rebuilt, matchedPattern);
-        }
-        return new Result(null, matchedPattern);
+        String rebuilt =
+            message.equals(normalized) && message.length() == message.codePointCount(0, message.length())
+                ? null
+                : rebuild(message, normalized, mask, replaceChar);
+        if (rebuilt == null) rebuilt = maskNormalized(normalized, mask, replaceChar);
+        // 가려도 정규화하면 그대로인 경우(replace-char 자체가 금칙어 등)는 가릴 수 없으니 차단
+        if (normalize(rebuilt).equals(normalized)) return new Result(null, matchedPattern);
+        // 가린 자리 양옆이 다시 욕설로 이어지면("시시발발" -> "시**발") 더 바뀌지 않을 때까지 다시 가림
+        // shortcut: 다시 가릴 때마다 재귀 1단계. 채팅(256자)엔 충분, 플러그인이 수천 자를 Player.chat으로 보내면 스택 초과 가능
+        Result again = filter(rebuilt, patterns, true, replaceChar);
+        return new Result(again == null || again.replacement() == null ? rebuilt : again.replacement(), matchedPattern);
     }
 
     private static String maskNormalized(String normalized, boolean[] mask, char replaceChar) {
@@ -244,7 +256,8 @@ public final class MessageFilter {
             for (int w = 0; w < 4 && windowEnd < original.length(); w++) {
                 windowEnd += Character.charCount(original.codePointAt(windowEnd));
                 String candidate = normalize(original.substring(oi, windowEnd));
-                if (candidate.isEmpty() || normalized.regionMatches(ni, candidate, 0, candidate.length())) {
+                // 대소문자 무시: 소문자 변환이 문맥에 따라 다른 글자(어말 Σ→ς)도 맞춰 봄
+                if (candidate.isEmpty() || normalized.regionMatches(true, ni, candidate, 0, candidate.length())) {
                     folded = candidate;
                     break;
                 }
