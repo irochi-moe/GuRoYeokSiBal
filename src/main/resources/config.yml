@@ -23,7 +23,7 @@ action: BLOCK
 # REPLACE 모드에서 욕설을 대체할 문자 (1글자)
 replace-char: '*'
 
-# 욕설 감지 시 irochi.guroyeoksibal.notify 권한자에게 알림 전송
+# 욕설이나 전체 대문자 채팅 감지 시 irochi.guroyeoksibal.notify 권한자에게 알림 전송
 notify-staff: true
 
 # 영문 대문자가 min-letters 이상이고 다른 글자(한글, 소문자 등)가 없는 채팅 차단
@@ -39,37 +39,37 @@ filter-commands: true
 
 # 첫 인자(대상 이름)를 건너뛰고 나머지를 검사할 명령어 ( / 없이 입력)
 # 예) /msg <상대> <내용>  ->  <내용>만 검사
-# 두 목록에 모두 있는 명령어(/w 등)는 인자 2개 이상이면 대상 건너뛰기, 1개면 전체 검사
+# 두 목록에 모두 넣은 명령어는 인자 2개 이상이면 대상 건너뛰기, 1개면 전체 검사
 commands-with-target:
-  - 'msg'
-  - 'message'
-  - 'tell'
-  - 'whisper'
-  - 'pm'
-  - 'dm'
-  - 'm'
+- msg
+- message
+- tell
+- whisper
+- pm
+- dm
+- m
 
 # 인자 전체를 검사할 명령어 (여러 단어 명령어 가능)
 commands-full:
-  - 'r'
-  - 'reply'
-  - 'w'
-  - 'team create'
-  - 't create'
-  - 'faction create'
-  - 'f create'
-  - 'team rename'
-  - 't rename'
-  - 'faction rename'
-  - 'f rename'
-  - 'town create'
-  - 'town new'
-  - 't new'
-  - 'nation create'
-  - 'nation new'
-  - 'n create'
-  - 'n new'
-  - '국가 생성'
+- r
+- reply
+- w
+- team create
+- t create
+- faction create
+- f create
+- team rename
+- t rename
+- faction rename
+- f rename
+- town create
+- town new
+- t new
+- nation create
+- nation new
+- n create
+- n new
+- 국가 생성
 
 # ------------------------------------------------------------
 #  TownyChat / Azurite / EssentialsX Chat / CMI 연동
@@ -79,34 +79,34 @@ commands-full:
 
 # 필터링할 TownyChat 채널 (channels.yml 기준: general, town, nation, alliance, admin, mod, local)
 towny-filtered-channels:
-  - 'general'
-  - 'local'
+- general
+- local
 
 # 필터링할 Azurite 채팅 종류 (public, team, ally, officer, co_leader, staff)
 # Azurite는 public 외 채팅의 이벤트 취소를 무시하므로, public 외 종류는
 # BLOCK/쿨타임 차단 없이 REPLACE 검열만 적용됩니다.
 azurite-filtered-chats:
-  - 'public'
+- public
 
 # 필터링할 EssentialsX Chat 채팅 종류
 # Essentials config.yml의 chat.radius가 0이면 모든 채팅이 global,
 # 1 이상이면 기본 local / '!' shout / '?' question
 essentials-filtered-chats:
-  - 'global'
-  - 'local'
-  - 'shout'
-  - 'question'
+- global
+- local
+- shout
+- question
 
 # 필터링할 CMI 채팅 종류 (CMI 설정 Chat.ModifyChatFormat이 켜진 경우만 연동)
 # staff(스태프 채팅), chatroom(/chat 채팅방 전체), chatroom:<방이름>(특정 방),
 # local(채팅 거리 제한 있음), global(제한 없음 또는 ! 샤우트)
 cmi-filtered-chats:
-  - 'global'
-  - 'local'
-  - 'chatroom'
+- global
+- local
+- chatroom
 
 # ------------------------------------------------------------
-#  채팅 쿨타임 (TownyChat / Azurite / EssentialsX Chat / CMI 연동 채팅만)
+#  채팅 쿨타임 (연동 플러그인이 있으면 아래 *-cooldown-* 목록의 채팅만, 없으면 모든 채팅)
 #  irochi.guroyeoksibal.cooldown.bypass 권한자는 제외
 # ------------------------------------------------------------
 
@@ -124,22 +124,22 @@ chat-cooldown-tiers:
 
 # 쿨타임을 적용할 TownyChat 채널
 towny-cooldown-channels:
-  - 'general'
-  - 'local'
+- general
+- local
 
 # 쿨타임을 적용할 Azurite 채팅 종류
 azurite-cooldown-chats:
-  - 'public'
+- public
 
 # 쿨타임을 적용할 EssentialsX Chat 채팅 종류
 essentials-cooldown-chats:
-  - 'global'
-  - 'local'
-  - 'shout'
-  - 'question'
+- global
+- local
+- shout
+- question
 
 # 쿨타임을 적용할 CMI 채팅 종류 (채팅방은 방마다 따로 적용)
 cmi-cooldown-chats:
-  - 'global'
-  - 'local'
-  - 'chatroom'
+- global
+- local
+- chatroom

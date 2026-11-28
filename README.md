@@ -15,11 +15,11 @@ Paper 또는 Folia 1.20.1 이상, Java 17 이상이 필요합니다.
 `config.yml`의 `action`으로 욕설을 어떻게 처리할지 고릅니다.
 
 - `BLOCK`(기본값): 욕설이 들어간 메시지를 보내지 않습니다.
-- `REPLACE`: 욕설 부분만 `*`로 바꿔 보냅니다. 대소문자와 색 코드는 그대로 둡니다.
+- `REPLACE`: 욕설 부분만 `*`로 바꿔 보냅니다. 욕설 밖의 대소문자와 색 코드는 그대로 둡니다.
 
 일반 채팅 말고도 귓속말(`/msg`, `/w`, `/r`)과 팀·마을·국가 이름을 정하는 명령어(`/team create`, `/town new` 등)를 검사합니다. 검사할 명령어는 `commands-with-target`과 `commands-full`에서 바꿉니다. 영문 대문자로만 쓴 도배 채팅도 막습니다.
 
-욕설이 걸리면 `irochi.guroyeoksibal.notify` 권한이 있는 관리자에게 게임 안에서 알림이 갑니다.
+욕설이나 전체 대문자 채팅이 걸리면 `irochi.guroyeoksibal.notify` 권한이 있는 관리자에게 게임 안에서 알림이 갑니다.
 
 띄어 쓴 글자가 우연히 욕설처럼 이어지는 경우(`다시 발로`, `10시 발 열차`)와 영단어 안에 욕설이 들어 있는 경우(`class`, `cocktail`)는 막지 않습니다.
 
@@ -75,7 +75,7 @@ op는 필터와 쿨타임을 받지 않습니다. op로 필터를 시험하려�
 
 - 메시지는 플레이어의 게임 언어에 맞춰 한국어, 영어, 일본어로 나갑니다. 문구는 `lang/<언어코드>.yml`에서 고치고 파일을 추가하면 다른 언어도 쓸 수 있습니다.
 - [bStats](https://bstats.org/plugin/bukkit/GuRoYeokSiBal/33411)로 서버 버전, 플레이어 수, Java 버전 같은 익명 통계를 보냅니다. 채팅 내용과 욕설 목록은 보내지 않습니다. 그대로 두면 개발에 도움이 됩니다. 끄려면 `bstats: false`로 바꾼 뒤 재시작하세요.
-- 채팅을 막을 때 `ChatBlockedEvent`가 발생해 다른 플러그인이 막힌 이유와 원문을 받을 수 있습니다. [SinBalSinGo](https://github.com/irochi-moe/SinBalSinGo)가 이 이벤트를 씁니다.
+- 채팅이나 검사 대상 명령어를 막을 때 `ChatBlockedEvent`가 발생해 다른 플러그인이 막힌 이유와 원문을 받을 수 있습니다. REPLACE로 가리기만 한 채팅에서는 발생하지 않습니다. [SinBalSinGo](https://github.com/irochi-moe/SinBalSinGo)가 이 이벤트를 씁니다.
 - 직접 빌드하려면 `./gradlew build`를 실행하세요. 결과물은 `build/libs`에 생깁니다.
 
 ## 라이선스

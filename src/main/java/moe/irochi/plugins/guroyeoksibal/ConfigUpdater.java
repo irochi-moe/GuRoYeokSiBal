@@ -9,6 +9,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -51,8 +52,12 @@ final class ConfigUpdater {
         List<String> added = new ArrayList<>();
         for (String key : bundled.getKeys(true)) {
             if (bundled.isConfigurationSection(key)) continue;
+            int dot = key.lastIndexOf('.');
             if (config.isSet(key)) {
                 bundled.set(key, config.get(key));
+            } else if (dot > 0 && config.get(key.substring(0, dot), null) instanceof ConfigurationSection) {
+                // 사용자 파일에 이미 있는 섹션(쿨타임 등급)은 사용자 것: 지운 항목을 되살리지 않음
+                bundled.set(key, null);
             } else {
                 added.add(key);
             }
