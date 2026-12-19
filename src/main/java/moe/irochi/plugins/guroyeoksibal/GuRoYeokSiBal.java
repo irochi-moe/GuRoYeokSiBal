@@ -3,6 +3,7 @@ package moe.irochi.plugins.guroyeoksibal;
 import com.Zrips.CMI.CMI;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -59,6 +60,9 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         boolean notifyStaff,
         boolean blockAllCaps,
         int allCapsMinLetters,
+        int repeatThreshold,
+        int repeatWindowSeconds,
+        List<String> repeatCommands,
         boolean filterCommands,
         List<String> targetCommandPrefixes,
         List<String> fullCommandPrefixes,
@@ -122,6 +126,14 @@ public final class GuRoYeokSiBal extends JavaPlugin {
                 config.getBoolean("notify-staff"),
                 config.getBoolean("block-all-caps"),
                 Math.max(1, config.getInt("block-all-caps-min-letters")),
+                Math.max(1, config.getInt("repeat-threshold")),
+                Math.max(1, config.getInt("repeat-window-seconds")),
+                config
+                    .getStringList("repeat-commands")
+                    .stream()
+                    .map(cmd -> cmd.trim().replaceFirst("^/", "").trim())
+                    .filter(cmd -> !cmd.isEmpty())
+                    .toList(),
                 config.getBoolean("filter-commands"),
                 commandPrefixes(config.getStringList("commands-with-target")),
                 commandPrefixes(config.getStringList("commands-full")),
@@ -148,6 +160,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
     private LanguageManager languageManager;
     private Logger logger;
     private final ConcurrentHashMap<UUID, Map<String, Long>> lastChat = new ConcurrentHashMap<>();
+    private final ConcurrentHashMap<UUID, ArrayDeque<Long>> offenses = new ConcurrentHashMap<>();
     // 검사(LOWEST)와 기록(MONITOR)은 한 이벤트 호출 안에서 같은 스레드로 일어남. 플레이어 단위로 두면
     // 같은 플레이어의 채팅 두 건(비동기 채팅 + TownyChat 단축 명령어의 메인 스레드 Player.chat)이 서로 덮어씀
     private final ThreadLocal<String> pendingCooldown = new ThreadLocal<>();
@@ -237,7 +250,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         if (seconds <= 0) return 0;
 
         long now = System.nanoTime();
-        sweepCooldowns(now, s);
+        sweepExpired(now, s);
         long cooldownNanos = seconds * 1_000_000_000L;
         Map<String, Long> channels = lastChat.get(uuid);
         Long lastTime = channels != null ? channels.get(key) : null;
@@ -247,6 +260,49 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
         pendingCooldown.set(key);
         return 0;
+    }
+
+    // 욕설이 걸릴 때마다 호출. 변형을 바꿔 가며 뚫릴 때까지 시도하는 플레이어에게 repeat-commands를 실행
+    public void recordOffense(Player player) {
+        Settings s = settings;
+        if (s.repeatCommands().isEmpty()) return;
+        sweepExpired(System.nanoTime(), s);
+        // threshold에 닿으면 기록을 지우므로 compute가 null을 돌려줌
+        ArrayDeque<Long> pending = offenses.compute(player.getUniqueId(), (k, times) -> {
+            if (times == null) times = new ArrayDeque<>();
+            long windowNanos = s.repeatWindowSeconds() * 1_000_000_000L;
+            return countOffense(times, System.nanoTime(), windowNanos, s.repeatThreshold()) ? null : times;
+        });
+        if (pending != null) return;
+        String name = player.getName();
+        getServer()
+            .getGlobalRegionScheduler()
+            .run(this, task -> {
+                for (String command : s.repeatCommands()) {
+                    try {
+                        // false는 그런 명령어가 없다는 뜻. 명령어가 한 일의 성공 여부는 알 수 없음
+                        if (
+                            !getServer().dispatchCommand(
+                                getServer().getConsoleSender(),
+                                command.replace("%player%", name)
+                            )
+                        ) {
+                            logger.warning("repeat-commands에 없는 명령어가 있습니다: '" + command + "'");
+                        }
+                    } catch (RuntimeException e) {
+                        logger.warning("repeat-commands 실행 실패: '" + command + "': " + e);
+                    }
+                }
+            });
+    }
+
+    // window 안에 threshold번째면 true를 돌려주고 기록을 비워 다시 0부터 셈
+    static boolean countOffense(ArrayDeque<Long> times, long now, long windowNanos, int threshold) {
+        times.removeIf(t -> now - t > windowNanos);
+        times.add(now);
+        if (times.size() < threshold) return false;
+        times.clear();
+        return true;
     }
 
     public void abortCooldown() {
@@ -265,10 +321,17 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         });
     }
 
-    private void sweepCooldowns(long now, Settings s) {
+    private void sweepExpired(long now, Settings s) {
         long last = lastCooldownSweep.get();
         if (now - last < 60L * 1_000_000_000L) return;
         if (!lastCooldownSweep.compareAndSet(last, now)) return;
+        long windowNanos = s.repeatWindowSeconds() * 1_000_000_000L;
+        for (UUID id : offenses.keySet()) {
+            offenses.computeIfPresent(id, (k, times) -> {
+                times.removeIf(t -> now - t > windowNanos);
+                return times.isEmpty() ? null : times;
+            });
+        }
         int longest = s.cooldownTiers().values().stream().reduce(s.cooldownSeconds(), Math::max);
         long ttlNanos = Math.max(60, longest) * 1_000_000_000L;
         for (UUID id : lastChat.keySet()) {

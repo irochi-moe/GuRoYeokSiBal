@@ -119,6 +119,7 @@ public class ChatFilterListener implements Listener {
         boolean replaceMode = replaceOnly || settings.replace();
         MessageFilter.Result result =
             patterns == null ? null : MessageFilter.filter(message, patterns, replaceMode, settings.replaceChar());
+        if (result != null) plugin.recordOffense(player);
 
         if (result != null && result.replacement() == null) {
             player.sendMessage(plugin.getBlockMessage(player));

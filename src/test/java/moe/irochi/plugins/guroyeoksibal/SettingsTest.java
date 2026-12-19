@@ -6,6 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayDeque;
 import java.util.List;
 import java.util.Map;
 import java.util.logging.Logger;
@@ -37,12 +38,39 @@ class SettingsTest {
         assertTrue(s.notifyStaff());
         assertTrue(s.blockAllCaps());
         assertEquals(6, s.allCapsMinLetters());
+        assertEquals(3, s.repeatThreshold());
+        assertEquals(60, s.repeatWindowSeconds());
+        assertEquals(List.of(), s.repeatCommands());
         assertTrue(s.filterCommands());
         assertTrue(s.targetCommandPrefixes().contains("/msg "));
+        assertTrue(s.targetCommandPrefixes().contains("/w "));
         assertTrue(s.fullCommandPrefixes().contains("/town new "));
         assertTrue(s.cooldownEnabled());
         assertEquals(15, s.cooldownSeconds());
         assertEquals(Map.of("proplus", 3, "pro", 7), s.cooldownTiers());
+    }
+
+    @Test
+    void repeatSettingsAreNormalized() throws Exception {
+        GuRoYeokSiBal.Settings s = read(
+            "repeat-threshold: 0\nrepeat-window-seconds: -5\nrepeat-commands: ['/ mute %player% 10m', ' ', 'kick %player%']\n"
+        );
+        assertEquals(1, s.repeatThreshold());
+        assertEquals(1, s.repeatWindowSeconds());
+        assertEquals(List.of("mute %player% 10m", "kick %player%"), s.repeatCommands());
+    }
+
+    @Test
+    void repeatOffenseFiresAtThresholdInsideWindowThenStartsOver() {
+        ArrayDeque<Long> times = new ArrayDeque<>();
+        assertFalse(GuRoYeokSiBal.countOffense(times, 0, 60, 3));
+        assertFalse(GuRoYeokSiBal.countOffense(times, 60, 60, 3)); // 정확히 window만큼 지난 기록은 아직 셈
+        assertTrue(GuRoYeokSiBal.countOffense(times, 60, 60, 3));
+        assertFalse(GuRoYeokSiBal.countOffense(times, 61, 60, 3)); // 닿으면 0부터 다시
+        assertFalse(GuRoYeokSiBal.countOffense(times, 122, 60, 3)); // 61은 창 밖으로 밀려남
+        assertFalse(GuRoYeokSiBal.countOffense(times, 123, 60, 3));
+        assertTrue(GuRoYeokSiBal.countOffense(times, 124, 60, 3));
+        assertTrue(GuRoYeokSiBal.countOffense(new ArrayDeque<>(), 0, 60, 1));
     }
 
     @Test

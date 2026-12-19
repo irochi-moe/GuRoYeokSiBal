@@ -30,6 +30,13 @@ notify-staff: true
 block-all-caps: true
 block-all-caps-min-letters: 6
 
+# 같은 플레이어의 욕설이 repeat-window-seconds초 안에 repeat-threshold번 걸리면
+# repeat-commands를 콘솔에서 실행 (%player% = 플레이어 이름). 비워 두면 아무것도 하지 않음
+# 예: repeat-commands: ["mute %player% 10m 욕설 반복"]
+repeat-threshold: 3
+repeat-window-seconds: 60
+repeat-commands: []
+
 # ------------------------------------------------------------
 #  명령어 필터
 # ------------------------------------------------------------
