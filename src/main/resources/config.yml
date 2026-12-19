@@ -95,6 +95,10 @@ towny-filtered-channels:
 # 채팅 취소를 따르도록 고친 Azurite 빌드는 자동으로 감지해 모든 종류를 차단합니다.
 azurite-filtered-chats:
 - public
+- team
+- ally
+- officer
+- co_leader
 
 # 필터링할 EssentialsX Chat 채팅 종류
 # Essentials config.yml의 chat.radius가 0이면 모든 채팅이 global,

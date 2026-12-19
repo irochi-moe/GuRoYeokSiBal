@@ -77,11 +77,12 @@ class SettingsTest {
     void oddValuesAreNormalized() throws Exception {
         GuRoYeokSiBal.Settings s = read(
             "action: ' replace '\nreplace-char: '😀'\nblock-all-caps-min-letters: 0\n" +
-                "commands-full: [' Town New ']\nchat-cooldown-tiers:\n  ' VIP ': 5\n  bypass: 1\n"
+                "commands-with-target: ['/ msg', '/', '']\ncommands-full: [' Town New ']\nchat-cooldown-tiers:\n  ' VIP ': 5\n  bypass: 1\n"
         );
         assertTrue(s.replace());
         assertEquals('*', s.replaceChar());
         assertEquals(1, s.allCapsMinLetters());
+        assertEquals(List.of("/msg "), s.targetCommandPrefixes());
         assertEquals(List.of("/town new "), s.fullCommandPrefixes());
         assertEquals(Map.of("vip", 5), s.cooldownTiers());
 

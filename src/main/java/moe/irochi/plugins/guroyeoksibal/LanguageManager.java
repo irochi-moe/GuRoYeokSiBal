@@ -16,6 +16,7 @@ import org.bukkit.plugin.java.JavaPlugin;
 
 public class LanguageManager {
 
+    private static final Pattern PLACEHOLDER = Pattern.compile("\\{(\\w+)}");
     private static final MiniMessage MM = MiniMessage.miniMessage();
     private static final String[] BUNDLED = { "en", "ko", "ja" };
 
@@ -104,9 +105,9 @@ public class LanguageManager {
 
     // 한 번에 치환해야 채팅 내용에 들어 있는 "{player}"가 다시 치환되지 않음
     static String fill(String raw, Map<String, String> placeholders) {
-        return Pattern.compile("\\{(\\w+)}")
-            .matcher(raw)
-            .replaceAll(m -> Matcher.quoteReplacement(placeholders.getOrDefault(m.group(1), m.group())));
+        return PLACEHOLDER.matcher(raw).replaceAll(m ->
+            Matcher.quoteReplacement(placeholders.getOrDefault(m.group(1), m.group()))
+        );
     }
 
     private Component deserialize(String raw) {

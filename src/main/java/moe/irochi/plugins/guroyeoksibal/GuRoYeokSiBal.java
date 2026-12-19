@@ -146,7 +146,9 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         private static List<String> commandPrefixes(List<String> commands) {
             return commands
                 .stream()
-                .map(cmd -> "/" + cmd.trim().toLowerCase(Locale.ROOT) + " ")
+                .map(cmd -> cmd.trim().replaceFirst("^/", "").trim().toLowerCase(Locale.ROOT))
+                .filter(cmd -> !cmd.isEmpty())
+                .map(cmd -> "/" + cmd + " ")
                 .toList();
         }
     }
@@ -389,13 +391,13 @@ public final class GuRoYeokSiBal extends JavaPlugin {
                 logger
             );
             logger.info("Azurite " + hookStatus(isReload, "azurite-filtered-chats", "azurite-cooldown-chats"));
-            for (String key : List.of("azurite-filtered-chats", "azurite-cooldown-chats")) {
-                if (!hook.respectsCancel() && !getFilteredSet(key).stream().allMatch("public"::equals)) {
-                    logger.warning(
-                        key +
-                            ": public 외 채팅 종류는 차단(BLOCK/쿨타임)이 적용되지 않습니다. REPLACE 검열만 동작합니다."
-                    );
-                }
+            // 필터 대상은 기본값에 팀 채팅이 있고 훅이 이미 안내하므로, 쿨타임 설정만 경고
+            if (
+                !hook.respectsCancel() && !getFilteredSet("azurite-cooldown-chats").stream().allMatch("public"::equals)
+            ) {
+                logger.warning(
+                    "azurite-cooldown-chats: 원본 Azurite에서는 public 외 채팅에 쿨타임이 적용되지 않습니다."
+                );
             }
             return hook;
         } catch (RuntimeException e) {
@@ -471,6 +473,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
         for (File csvFile : csvFiles) {
             int fileCount = 0;
+            int allowBefore = allow.size();
             try (
                 BufferedReader reader = new BufferedReader(
                     new InputStreamReader(new FileInputStream(csvFile), StandardCharsets.UTF_8)
@@ -496,7 +499,14 @@ public final class GuRoYeokSiBal extends JavaPlugin {
                         }
                     }
                 }
-                logger.info(csvFile.getName() + "에서 " + fileCount + "개 단어 로드");
+                logger.info(
+                    csvFile.getName() +
+                        "에서 " +
+                        fileCount +
+                        "개 단어, 예외 단어 " +
+                        (allow.size() - allowBefore) +
+                        "개 로드"
+                );
             } catch (IOException e) {
                 anyFailure = true;
                 logger.severe(csvFile.getName() + " 로드 실패: " + e.getMessage());
@@ -532,7 +542,8 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         );
     }
 
-    public void reloadAll() {
+    // Folia에서는 명령어가 여러 스레드에서 올 수 있어 리로드가 겹치지 않게 함
+    public synchronized void reloadAll() {
         reloadConfig();
         loadAll(true);
     }

@@ -2,6 +2,7 @@ package moe.irochi.plugins.guroyeoksibal;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.function.Consumer;
 import moe.irochi.plugins.guroyeoksibal.api.ChatBlockedEvent;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
@@ -18,7 +19,8 @@ public class ChatFilterListener implements Listener {
     private static final LegacyComponentSerializer LEGACY = LegacyComponentSerializer.legacySection();
 
     // Paper는 legacy 이벤트 결과를 같은 스레드의 AsyncChatEvent로 넘기므로, 같은 메시지의 재검사 방지
-    private static final ThreadLocal<Boolean> LEGACY_HANDLED = ThreadLocal.withInitial(() -> Boolean.FALSE);
+    // 누구의 채팅이었는지 기억해, legacy 이벤트만 따로 불린 뒤 남은 값이 다른 플레이어의 검사를 건너뛰게 하지 않음
+    private static final ThreadLocal<UUID> LEGACY_HANDLED = new ThreadLocal<>();
 
     private final GuRoYeokSiBal plugin;
 
@@ -51,13 +53,13 @@ public class ChatFilterListener implements Listener {
     @EventHandler(priority = EventPriority.MONITOR)
     @SuppressWarnings("deprecation")
     public void onChatMonitor(AsyncPlayerChatEvent event) {
-        LEGACY_HANDLED.set(Boolean.TRUE);
+        LEGACY_HANDLED.set(event.getPlayer().getUniqueId());
         plugin.commitCooldown(event.getPlayer(), plugin.resendsCancelledChat() || !event.isCancelled());
     }
 
     @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = true)
     public void onModernChat(AsyncChatEvent event) {
-        if (LEGACY_HANDLED.get()) return;
+        if (event.getPlayer().getUniqueId().equals(LEGACY_HANDLED.get())) return;
         String original = LEGACY.serialize(event.message());
         if (processChat(event.getPlayer(), original, msg -> event.message(LEGACY.deserialize(msg)))) {
             event.setCancelled(true);
@@ -66,10 +68,9 @@ public class ChatFilterListener implements Listener {
 
     @EventHandler(priority = EventPriority.MONITOR)
     public void onModernChatMonitor(AsyncChatEvent event) {
-        if (LEGACY_HANDLED.get()) {
-            LEGACY_HANDLED.set(Boolean.FALSE);
-            return;
-        }
+        boolean handled = event.getPlayer().getUniqueId().equals(LEGACY_HANDLED.get());
+        LEGACY_HANDLED.remove();
+        if (handled) return;
         plugin.commitCooldown(event.getPlayer(), !event.isCancelled());
     }
 
