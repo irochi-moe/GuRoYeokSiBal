@@ -1725,7 +1725,7 @@ x쌍년y	BLOCK[싸ᄋ녀ᄂ]	REPLACE[싸ᄋ녀ᄂ] x**y	REPLACE[ᄊ�
 씨.발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ***	REPLACE[씨바ᄅ] ###
 씨씨발발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ****	REPLACE[씨바ᄅ] ####
 씨이이바아알	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] ******	REPLACE[씨바ᄅ] ######
-ㅆlㅂㅏㄹ	BLOCK[씨바]	REPLACE[씨바] ****	REPLACE[씨바] ####
+ㅆlㅂㅏㄹ	BLOCK[ᄊ바ᄅ]	REPLACE[ᄊ바ᄅ] ****	REPLACE[ᄊ바ᄅ] ####
 ㅆㅣㅂㅏㄹ	BLOCK[씨바]	REPLACE[씨바] ***	REPLACE[씨바] ###
 §l씨§c발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] §l****	REPLACE[씨바ᄅ] §l####
 야 씨발 뭐함	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] 야 ** 뭐함	REPLACE[씨바ᄅ] 야 ## 뭐함
@@ -1998,19 +1998,6 @@ x쳐죽여y	BLOCK[쳐주ᄀ여]	REPLACE[쳐주ᄀ여] x***y	RE
 쳐죽여ㅋㅋ	BLOCK[쳐주ᄀ여]	REPLACE[쳐주ᄀ여] ***ㅋㅋ	REPLACE[쳐주ᄀ여] ###ㅋㅋ
 다쳐 죽 여로	PASS	PASS	PASS
 😀쳐죽여😀	BLOCK[쳐주ᄀ여]	REPLACE[쳐주ᄀ여] 😀***😀	REPLACE[쳐주ᄀ여] 😀###😀
-패드립	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] ***	REPLACE[패드리ᄇ] ###
-패 드 립	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] *****	REPLACE[패드리ᄇ] #####
-패.드.립	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] *****	REPLACE[패드리ᄇ] #####
-패패드드립립	PASS	PASS	PASS
-패애애드으으리이입	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] *********	REPLACE[패드리ᄇ] #########
-ㅍㅐㄷㅡㄹlㅂ	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] *****	REPLACE[패드리ᄇ] #####
-ㅍㅐㄷㅡㄹㅣㅂ	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] ****	REPLACE[패드리ᄇ] ####
-§l패§c드§c립	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] §l*******	REPLACE[패드리ᄇ] §l#######
-야 패드립 뭐함	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] 야 *** 뭐함	REPLACE[패드리ᄇ] 야 ### 뭐함
-x패드립y	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] x***y	REPLACE[패드리ᄇ] x###y
-패드립ㅋㅋ	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] ***ㅋㅋ	REPLACE[패드리ᄇ] ###ㅋㅋ
-다패 드 립로	PASS	PASS	PASS
-😀패드립😀	BLOCK[패드리ᄇ]	REPLACE[패드리ᄇ] 😀***😀	REPLACE[패드리ᄇ] 😀###😀
 느금마	BLOCK[느그ᄆ마]	REPLACE[느그ᄆ마] ***	REPLACE[느그ᄆ마] ###
 느 금 마	BLOCK[느그ᄆ마]	REPLACE[느그ᄆ마] *****	REPLACE[느그ᄆ마] #####
 느.금.마	BLOCK[느그ᄆ마]	REPLACE[느그ᄆ마] *****	REPLACE[느그ᄆ마] #####
@@ -2063,7 +2050,7 @@ xㅈㄴy	BLOCK[ᄌᄂ]	REPLACE[ᄌᄂ] x**y	REPLACE[ᄌᄂ] x##y
 미.친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ***	REPLACE[미치ᄂ] ###
 미미친친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ****	REPLACE[미치ᄂ] ####
 미이이치이인	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ******	REPLACE[미치ᄂ] ######
-ㅁlㅊlㄴ	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] *****	REPLACE[미치ᄂ] #####
+ㅁlㅊlㄴ	BLOCK[ᄆᄎ]	REPLACE[ᄆᄎ] *****	REPLACE[ᄆᄎ] #####
 ㅁㅣㅊㅣㄴ	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ***	REPLACE[미치ᄂ] ###
 §l미§c친	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] §l****	REPLACE[미치ᄂ] §l####
 야 미친 뭐함	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] 야 ** 뭐함	REPLACE[미치ᄂ] 야 ## 뭐함
@@ -3356,6 +3343,344 @@ x떡치y	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] x**y	REPLACE[떠ᄀ�
 떡치ㅋㅋ	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] **ㅋㅋ	REPLACE[떠ᄀ치] ##ㅋㅋ
 다떡 치로	PASS	PASS	PASS
 😀떡치😀	BLOCK[떠ᄀ치]	REPLACE[떠ᄀ치] 😀**😀	REPLACE[떠ᄀ치] 😀##😀
+섀끼	BLOCK[섀끼]	REPLACE[섀끼] **	REPLACE[섀끼] ##
+섀 끼	BLOCK[섀끼]	REPLACE[섀끼] ***	REPLACE[섀끼] ###
+섀.끼	BLOCK[섀끼]	REPLACE[섀끼] ***	REPLACE[섀끼] ###
+섀섀끼끼	BLOCK[섀끼]	REPLACE[섀끼] ****	REPLACE[섀끼] ####
+섀얘얘끼이이	BLOCK[섀끼]	REPLACE[섀끼] ******	REPLACE[섀끼] ######
+^ㅒㄲl	BLOCK[섀끼]	REPLACE[섀끼] ****	REPLACE[섀끼] ####
+ㅅㅒㄲㅣ	BLOCK[섀끼]	REPLACE[섀끼] **	REPLACE[섀끼] ##
+§l섀§c끼	BLOCK[섀끼]	REPLACE[섀끼] §l****	REPLACE[섀끼] §l####
+야 섀끼 뭐함	BLOCK[섀끼]	REPLACE[섀끼] 야 ** 뭐함	REPLACE[섀끼] 야 ## 뭐함
+x섀끼y	BLOCK[섀끼]	REPLACE[섀끼] x**y	REPLACE[섀끼] x##y
+섀끼ㅋㅋ	BLOCK[섀끼]	REPLACE[섀끼] **ㅋㅋ	REPLACE[섀끼] ##ㅋㅋ
+다섀 끼로	PASS	PASS	PASS
+😀섀끼😀	BLOCK[섀끼]	REPLACE[섀끼] 😀**😀	REPLACE[섀끼] 😀##😀
+새기야	BLOCK[새기야]	REPLACE[새기야] ***	REPLACE[새기야] ###
+새 기 야	BLOCK[새기야]	REPLACE[새기야] *****	REPLACE[새기야] #####
+새.기.야	BLOCK[새기야]	REPLACE[새기야] *****	REPLACE[새기야] #####
+새새기기야야	PASS	PASS	PASS
+새애애기이이야야야	BLOCK[새기야]	REPLACE[새기야] *********	REPLACE[새기야] #########
+^ㅐㄱl0ㅑ	BLOCK[새기야]	REPLACE[새기야] ******	REPLACE[새기야] ######
+ㅅㅐㄱㅣㅇㅑ	BLOCK[새기야]	REPLACE[새기야] ***	REPLACE[새기야] ###
+§l새§c기§c야	BLOCK[새기야]	REPLACE[새기야] §l*******	REPLACE[새기야] §l#######
+야 새기야 뭐함	BLOCK[새기야]	REPLACE[새기야] 야 *** 뭐함	REPLACE[새기야] 야 ### 뭐함
+x새기야y	BLOCK[새기야]	REPLACE[새기야] x***y	REPLACE[새기야] x###y
+새기야ㅋㅋ	BLOCK[새기야]	REPLACE[새기야] ***ㅋㅋ	REPLACE[새기야] ###ㅋㅋ
+다새 기 야로	PASS	PASS	PASS
+😀새기야😀	BLOCK[새기야]	REPLACE[새기야] 😀***😀	REPLACE[새기야] 😀###😀
+빙신	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] **	REPLACE[비ᄋ시ᄂ] ##
+빙 신	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] ***	REPLACE[비ᄋ시ᄂ] ###
+빙.신	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] ***	REPLACE[비ᄋ시ᄂ] ###
+빙빙신신	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] ****	REPLACE[비ᄋ시ᄂ] ####
+비이잉시이인	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] ******	REPLACE[비ᄋ시ᄂ] ######
+ㅂl0^lㄴ	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] ******	REPLACE[비ᄋ시ᄂ] ######
+ㅂㅣㅇㅅㅣㄴ	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] ****	REPLACE[비ᄋ시ᄂ] ####
+§l빙§c신	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] §l****	REPLACE[비ᄋ시ᄂ] §l####
+야 빙신 뭐함	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] 야 ** 뭐함	REPLACE[비ᄋ시ᄂ] 야 ## 뭐함
+x빙신y	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] x**y	REPLACE[비ᄋ시ᄂ] x##y
+빙신ㅋㅋ	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] **ㅋㅋ	REPLACE[비ᄋ시ᄂ] ##ㅋㅋ
+다빙 신로	PASS	PASS	PASS
+😀빙신😀	BLOCK[비ᄋ시ᄂ]	REPLACE[비ᄋ시ᄂ] 😀**😀	REPLACE[비ᄋ시ᄂ] 😀##😀
+비응신	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] ***	REPLACE[비으ᄋ시ᄂ] ###
+비 응 신	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] *****	REPLACE[비으ᄋ시ᄂ] #####
+비.응.신	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] *****	REPLACE[비으ᄋ시ᄂ] #####
+비비응응신신	PASS	PASS	PASS
+비이이으으응시이인	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] *********	REPLACE[비으ᄋ시ᄂ] #########
+ㅂl0ㅡ0^lㄴ	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] ********	REPLACE[비으ᄋ시ᄂ] ########
+ㅂㅣㅇㅡㅇㅅㅣㄴ	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] *****	REPLACE[비으ᄋ시ᄂ] #####
+§l비§c응§c신	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] §l*******	REPLACE[비으ᄋ시ᄂ] §l#######
+야 비응신 뭐함	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] 야 *** 뭐함	REPLACE[비으ᄋ시ᄂ] 야 ### 뭐함
+x비응신y	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] x***y	REPLACE[비으ᄋ시ᄂ] x###y
+비응신ㅋㅋ	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] ***ㅋㅋ	REPLACE[비으ᄋ시ᄂ] ###ㅋㅋ
+다비 응 신로	PASS	PASS	PASS
+😀비응신😀	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] 😀***😀	REPLACE[비으ᄋ시ᄂ] 😀###😀
+니아바이	BLOCK[니아바이]	REPLACE[니아바이] ****	REPLACE[니아바이] ####
+니 아 바 이	BLOCK[니아바이]	REPLACE[니아바이] *******	REPLACE[니아바이] #######
+니.아.바.이	BLOCK[니아바이]	REPLACE[니아바이] *******	REPLACE[니아바이] #######
+니니아아바바이이	PASS	PASS	PASS
+니이이아아아바아아이이이	BLOCK[니아바이]	REPLACE[니아바이] ************	REPLACE[니아바이] ############
+ㄴl0ㅏㅂㅏ0l	BLOCK[니아바이]	REPLACE[니아바이] *******	REPLACE[니아바이] #######
+ㄴㅣㅇㅏㅂㅏㅇㅣ	BLOCK[니아바이]	REPLACE[니아바이] ****	REPLACE[니아바이] ####
+§l니§c아§c바§c이	BLOCK[니아바이]	REPLACE[니아바이] §l**********	REPLACE[니아바이] §l##########
+야 니아바이 뭐함	BLOCK[니아바이]	REPLACE[니아바이] 야 **** 뭐함	REPLACE[니아바이] 야 #### 뭐함
+x니아바이y	BLOCK[니아바이]	REPLACE[니아바이] x****y	REPLACE[니아바이] x####y
+니아바이ㅋㅋ	BLOCK[니아바이]	REPLACE[니아바이] ****ㅋㅋ	REPLACE[니아바이] ####ㅋㅋ
+다니 아 바 이로	PASS	PASS	PASS
+😀니아바이😀	BLOCK[니아바이]	REPLACE[니아바이] 😀****😀	REPLACE[니아바이] 😀####😀
+느그엄마	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] ****	REPLACE[느그어ᄆ마] ####
+느 그 엄 마	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] *******	REPLACE[느그어ᄆ마] #######
+느.그.엄.마	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] *******	REPLACE[느그어ᄆ마] #######
+느느그그엄엄마마	PASS	PASS	PASS
+느으으그으으어어엄마아아	BLOCK[느그어마]	REPLACE[느그어마] ************	REPLACE[느그어마] ############
+ㄴㅡㄱㅡ0ㅓㅁㅁㅏ	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] ******	REPLACE[느그어ᄆ마] ######
+ㄴㅡㄱㅡㅇㅓㅁㅁㅏ	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] *****	REPLACE[느그어ᄆ마] #####
+§l느§c그§c엄§c마	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] §l**********	REPLACE[느그어ᄆ마] §l##########
+야 느그엄마 뭐함	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] 야 **** 뭐함	REPLACE[느그어ᄆ마] 야 #### 뭐함
+x느그엄마y	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] x****y	REPLACE[느그어ᄆ마] x####y
+느그엄마ㅋㅋ	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] ****ㅋㅋ	REPLACE[느그어ᄆ마] ####ㅋㅋ
+다느 그 엄 마로	PASS	PASS	PASS
+😀느그엄마😀	BLOCK[느그어ᄆ마]	REPLACE[느그어ᄆ마] 😀****😀	REPLACE[느그어ᄆ마] 😀####😀
+느느엄마	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] ****	REPLACE[느느어ᄆ마] ####
+느 느 엄 마	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] *******	REPLACE[느느어ᄆ마] #######
+느.느.엄.마	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] *******	REPLACE[느느어ᄆ마] #######
+느느느느엄엄마마	PASS	PASS	PASS
+느으으느으으어어엄마아아	BLOCK[느느어마]	REPLACE[느느어마] ************	REPLACE[느느어마] ############
+ㄴㅡㄴㅡ0ㅓㅁㅁㅏ	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] ******	REPLACE[느느어ᄆ마] ######
+ㄴㅡㄴㅡㅇㅓㅁㅁㅏ	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] *****	REPLACE[느느어ᄆ마] #####
+§l느§c느§c엄§c마	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] §l**********	REPLACE[느느어ᄆ마] §l##########
+야 느느엄마 뭐함	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] 야 **** 뭐함	REPLACE[느느어ᄆ마] 야 #### 뭐함
+x느느엄마y	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] x****y	REPLACE[느느어ᄆ마] x####y
+느느엄마ㅋㅋ	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] ****ㅋㅋ	REPLACE[느느어ᄆ마] ####ㅋㅋ
+다느 느 엄 마로	PASS	PASS	PASS
+😀느느엄마😀	BLOCK[느느어ᄆ마]	REPLACE[느느어ᄆ마] 😀****😀	REPLACE[느느어ᄆ마] 😀####😀
+ㅈ박	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] **	REPLACE[ᄌ바ᄀ] ##
+ㅈ 박	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] ***	REPLACE[ᄌ바ᄀ] ###
+ㅈ.박	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] ***	REPLACE[ᄌ바ᄀ] ###
+ㅈㅈ박박	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] ***박	REPLACE[ᄌ바ᄀ] ###박
+ㅈ바아악	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] ****	REPLACE[ᄌ바ᄀ] ####
+ㅈㅂㅏㄱ	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] ***	REPLACE[ᄌ바ᄀ] ###
+§lㅈ§c박	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] §l****	REPLACE[ᄌ바ᄀ] §l####
+야 ㅈ박 뭐함	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] 야 ** 뭐함	REPLACE[ᄌ바ᄀ] 야 ## 뭐함
+xㅈ박y	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] x**y	REPLACE[ᄌ바ᄀ] x##y
+ㅈ박ㅋㅋ	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] **ㅋㅋ	REPLACE[ᄌ바ᄀ] ##ㅋㅋ
+다ㅈ 박로	PASS	PASS	PASS
+😀ㅈ박😀	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] 😀**😀	REPLACE[ᄌ바ᄀ] 😀##😀
+육변기	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] ***	REPLACE[유ᄀ벼ᄂ기] ###
+육 변 기	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] *****	REPLACE[유ᄀ벼ᄂ기] #####
+육.변.기	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] *****	REPLACE[유ᄀ벼ᄂ기] #####
+육육변변기기	PASS	PASS	PASS
+유유육벼여연기이이	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] *********	REPLACE[유ᄀ벼ᄂ기] #########
+0ㅠㄱㅂㅕㄴㄱl	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] *******	REPLACE[유ᄀ벼ᄂ기] #######
+ㅇㅠㄱㅂㅕㄴㄱㅣ	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] *****	REPLACE[유ᄀ벼ᄂ기] #####
+§l육§c변§c기	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] §l*******	REPLACE[유ᄀ벼ᄂ기] §l#######
+야 육변기 뭐함	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] 야 *** 뭐함	REPLACE[유ᄀ벼ᄂ기] 야 ### 뭐함
+x육변기y	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] x***y	REPLACE[유ᄀ벼ᄂ기] x###y
+육변기ㅋㅋ	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] ***ㅋㅋ	REPLACE[유ᄀ벼ᄂ기] ###ㅋㅋ
+다육 변 기로	PASS	PASS	PASS
+😀육변기😀	BLOCK[유ᄀ벼ᄂ기]	REPLACE[유ᄀ벼ᄂ기] 😀***😀	REPLACE[유ᄀ벼ᄂ기] 😀###😀
+dogbaby	BLOCK[dogbaby]	REPLACE[dogbaby] *******	REPLACE[dogbaby] #######
+d o g b a b y	BLOCK[dogbaby]	REPLACE[dogbaby] *************	REPLACE[dogbaby] #############
+d.o.g.b.a.b.y	BLOCK[dogbaby]	REPLACE[dogbaby] *************	REPLACE[dogbaby] #############
+ddooggbbaabbyy	BLOCK[dogbaby]	REPLACE[dogbaby] **************	REPLACE[dogbaby] ##############
+dooogbaaaby	BLOCK[dogbaby]	REPLACE[dogbaby] ***********	REPLACE[dogbaby] ###########
+d0gb4by	BLOCK[dogbaby]	REPLACE[dogbaby] *******	REPLACE[dogbaby] #######
+§ld§co§cg§cb§ca§cb§cy	BLOCK[dogbaby]	REPLACE[dogbaby] §l*******************	REPLACE[dogbaby] §l###################
+ｄｏｇｂａｂｙ	BLOCK[dogbaby]	REPLACE[dogbaby] *******	REPLACE[dogbaby] #######
+DOGBABY	BLOCK[dogbaby]	REPLACE[dogbaby] *******	REPLACE[dogbaby] #######
+야 dogbaby 뭐함	BLOCK[dogbaby]	REPLACE[dogbaby] 야 ******* 뭐함	REPLACE[dogbaby] 야 ####### 뭐함
+xdogbabyy	PASS	PASS	PASS
+dogbabyㅋㅋ	BLOCK[dogbaby]	REPLACE[dogbaby] *******ㅋㅋ	REPLACE[dogbaby] #######ㅋㅋ
+다d o g b a b y로	PASS	PASS	PASS
+😀dogbaby😀	BLOCK[dogbaby]	REPLACE[dogbaby] 😀*******😀	REPLACE[dogbaby] 😀#######😀
+장애인	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] ***	REPLACE[자ᄋ애이ᄂ] ###
+장 애 인	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] *****	REPLACE[자ᄋ애이ᄂ] #####
+장.애.인	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] *****	REPLACE[자ᄋ애이ᄂ] #####
+장장애애인인	BLOCK[자애이ᄂ]	REPLACE[자애이ᄂ] 장****인	REPLACE[자애이ᄂ] 장####인
+자아앙애애애이이인	BLOCK[자애이ᄂ]	REPLACE[자애이ᄂ] *********	REPLACE[자애이ᄂ] #########
+ㅈㅏ00ㅐ0lㄴ	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] *******	REPLACE[자ᄋ애이ᄂ] #######
+ㅈㅏㅇㅇㅐㅇㅣㄴ	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] *****	REPLACE[자ᄋ애이ᄂ] #####
+§l장§c애§c인	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] §l*******	REPLACE[자ᄋ애이ᄂ] §l#######
+야 장애인 뭐함	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] 야 *** 뭐함	REPLACE[자ᄋ애이ᄂ] 야 ### 뭐함
+x장애인y	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] x***y	REPLACE[자ᄋ애이ᄂ] x###y
+장애인ㅋㅋ	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] ***ㅋㅋ	REPLACE[자ᄋ애이ᄂ] ###ㅋㅋ
+다장 애 인로	PASS	PASS	PASS
+😀장애인😀	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] 😀***😀	REPLACE[자ᄋ애이ᄂ] 😀###😀
+자폐아	BLOCK[자폐아]	REPLACE[자폐아] ***	REPLACE[자폐아] ###
+자 폐 아	BLOCK[자폐아]	REPLACE[자폐아] *****	REPLACE[자폐아] #####
+자.폐.아	BLOCK[자폐아]	REPLACE[자폐아] *****	REPLACE[자폐아] #####
+자자폐폐아아	PASS	PASS	PASS
+자아아폐예예아아아	BLOCK[자폐아]	REPLACE[자폐아] *********	REPLACE[자폐아] #########
+ㅈㅏㅍㅖ0ㅏ	BLOCK[자폐아]	REPLACE[자폐아] ****	REPLACE[자폐아] ####
+ㅈㅏㅍㅖㅇㅏ	BLOCK[자폐아]	REPLACE[자폐아] ***	REPLACE[자폐아] ###
+§l자§c폐§c아	BLOCK[자폐아]	REPLACE[자폐아] §l*******	REPLACE[자폐아] §l#######
+야 자폐아 뭐함	BLOCK[자폐아]	REPLACE[자폐아] 야 *** 뭐함	REPLACE[자폐아] 야 ### 뭐함
+x자폐아y	BLOCK[자폐아]	REPLACE[자폐아] x***y	REPLACE[자폐아] x###y
+자폐아ㅋㅋ	BLOCK[자폐아]	REPLACE[자폐아] ***ㅋㅋ	REPLACE[자폐아] ###ㅋㅋ
+다자 폐 아로	PASS	PASS	PASS
+😀자폐아😀	BLOCK[자폐아]	REPLACE[자폐아] 😀***😀	REPLACE[자폐아] 😀###😀
+대가리	BLOCK[대가리]	REPLACE[대가리] ***	REPLACE[대가리] ###
+대 가 리	BLOCK[대가리]	REPLACE[대가리] *****	REPLACE[대가리] #####
+대.가.리	BLOCK[대가리]	REPLACE[대가리] *****	REPLACE[대가리] #####
+대대가가리리	PASS	PASS	PASS
+대애애가아아리이이	BLOCK[대가리]	REPLACE[대가리] *********	REPLACE[대가리] #########
+ㄷㅐㄱㅏㄹl	BLOCK[대가리]	REPLACE[대가리] ****	REPLACE[대가리] ####
+ㄷㅐㄱㅏㄹㅣ	BLOCK[대가리]	REPLACE[대가리] ***	REPLACE[대가리] ###
+§l대§c가§c리	BLOCK[대가리]	REPLACE[대가리] §l*******	REPLACE[대가리] §l#######
+야 대가리 뭐함	BLOCK[대가리]	REPLACE[대가리] 야 *** 뭐함	REPLACE[대가리] 야 ### 뭐함
+x대가리y	BLOCK[대가리]	REPLACE[대가리] x***y	REPLACE[대가리] x###y
+대가리ㅋㅋ	BLOCK[대가리]	REPLACE[대가리] ***ㅋㅋ	REPLACE[대가리] ###ㅋㅋ
+다대 가 리로	PASS	PASS	PASS
+😀대가리😀	BLOCK[대가리]	REPLACE[대가리] 😀***😀	REPLACE[대가리] 😀###😀
+아가리	BLOCK[아가리]	REPLACE[아가리] ***	REPLACE[아가리] ###
+아 가 리	BLOCK[아가리]	REPLACE[아가리] *****	REPLACE[아가리] #####
+아.가.리	BLOCK[아가리]	REPLACE[아가리] *****	REPLACE[아가리] #####
+아아가가리리	PASS	PASS	PASS
+아아아가아아리이이	BLOCK[아가리]	REPLACE[아가리] *********	REPLACE[아가리] #########
+0ㅏㄱㅏㄹl	BLOCK[아가리]	REPLACE[아가리] *****	REPLACE[아가리] #####
+ㅇㅏㄱㅏㄹㅣ	BLOCK[아가리]	REPLACE[아가리] ***	REPLACE[아가리] ###
+§l아§c가§c리	BLOCK[아가리]	REPLACE[아가리] §l*******	REPLACE[아가리] §l#######
+야 아가리 뭐함	BLOCK[아가리]	REPLACE[아가리] 야 *** 뭐함	REPLACE[아가리] 야 ### 뭐함
+x아가리y	BLOCK[아가리]	REPLACE[아가리] x***y	REPLACE[아가리] x###y
+아가리ㅋㅋ	BLOCK[아가리]	REPLACE[아가리] ***ㅋㅋ	REPLACE[아가리] ###ㅋㅋ
+다아 가 리로	PASS	PASS	PASS
+😀아가리😀	BLOCK[아가리]	REPLACE[아가리] 😀***😀	REPLACE[아가리] 😀###😀
+니엄마	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] ***	REPLACE[니어ᄆ마] ###
+니 엄 마	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] *****	REPLACE[니어ᄆ마] #####
+니.엄.마	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] *****	REPLACE[니어ᄆ마] #####
+니니엄엄마마	PASS	PASS	PASS
+니이이어어엄마아아	BLOCK[니어마]	REPLACE[니어마] *********	REPLACE[니어마] #########
+ㄴl0ㅓㅁㅁㅏ	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] ******	REPLACE[니어ᄆ마] ######
+ㄴㅣㅇㅓㅁㅁㅏ	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] ****	REPLACE[니어ᄆ마] ####
+§l니§c엄§c마	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] §l*******	REPLACE[니어ᄆ마] §l#######
+야 니엄마 뭐함	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] 야 *** 뭐함	REPLACE[니어ᄆ마] 야 ### 뭐함
+x니엄마y	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] x***y	REPLACE[니어ᄆ마] x###y
+니엄마ㅋㅋ	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] ***ㅋㅋ	REPLACE[니어ᄆ마] ###ㅋㅋ
+다니 엄 마로	PASS	PASS	PASS
+😀니엄마😀	BLOCK[니어ᄆ마]	REPLACE[니어ᄆ마] 😀***😀	REPLACE[니어ᄆ마] 😀###😀
+쌔끼	BLOCK[쌔끼]	REPLACE[쌔끼] **	REPLACE[쌔끼] ##
+쌔 끼	BLOCK[쌔끼]	REPLACE[쌔끼] ***	REPLACE[쌔끼] ###
+쌔.끼	BLOCK[쌔끼]	REPLACE[쌔끼] ***	REPLACE[쌔끼] ###
+쌔쌔끼끼	BLOCK[쌔끼]	REPLACE[쌔끼] ****	REPLACE[쌔끼] ####
+쌔애애끼이이	BLOCK[쌔끼]	REPLACE[쌔끼] ******	REPLACE[쌔끼] ######
+ㅆㅐㄲl	BLOCK[쌔끼]	REPLACE[쌔끼] ***	REPLACE[쌔끼] ###
+ㅆㅐㄲㅣ	BLOCK[쌔끼]	REPLACE[쌔끼] **	REPLACE[쌔끼] ##
+§l쌔§c끼	BLOCK[쌔끼]	REPLACE[쌔끼] §l****	REPLACE[쌔끼] §l####
+야 쌔끼 뭐함	BLOCK[쌔끼]	REPLACE[쌔끼] 야 ** 뭐함	REPLACE[쌔끼] 야 ## 뭐함
+x쌔끼y	BLOCK[쌔끼]	REPLACE[쌔끼] x**y	REPLACE[쌔끼] x##y
+쌔끼ㅋㅋ	BLOCK[쌔끼]	REPLACE[쌔끼] **ㅋㅋ	REPLACE[쌔끼] ##ㅋㅋ
+다쌔 끼로	PASS	PASS	PASS
+😀쌔끼😀	BLOCK[쌔끼]	REPLACE[쌔끼] 😀**😀	REPLACE[쌔끼] 😀##😀
+쎄끼	BLOCK[쎄끼]	REPLACE[쎄끼] **	REPLACE[쎄끼] ##
+쎄 끼	BLOCK[쎄끼]	REPLACE[쎄끼] ***	REPLACE[쎄끼] ###
+쎄.끼	BLOCK[쎄끼]	REPLACE[쎄끼] ***	REPLACE[쎄끼] ###
+쎄쎄끼끼	BLOCK[쎄끼]	REPLACE[쎄끼] ****	REPLACE[쎄끼] ####
+쎄에에끼이이	BLOCK[쎄끼]	REPLACE[쎄끼] ******	REPLACE[쎄끼] ######
+ㅆㅔㄲl	BLOCK[쎄끼]	REPLACE[쎄끼] ***	REPLACE[쎄끼] ###
+ㅆㅔㄲㅣ	BLOCK[쎄끼]	REPLACE[쎄끼] **	REPLACE[쎄끼] ##
+§l쎄§c끼	BLOCK[쎄끼]	REPLACE[쎄끼] §l****	REPLACE[쎄끼] §l####
+야 쎄끼 뭐함	BLOCK[쎄끼]	REPLACE[쎄끼] 야 ** 뭐함	REPLACE[쎄끼] 야 ## 뭐함
+x쎄끼y	BLOCK[쎄끼]	REPLACE[쎄끼] x**y	REPLACE[쎄끼] x##y
+쎄끼ㅋㅋ	BLOCK[쎄끼]	REPLACE[쎄끼] **ㅋㅋ	REPLACE[쎄끼] ##ㅋㅋ
+다쎄 끼로	PASS	PASS	PASS
+😀쎄끼😀	BLOCK[쎄끼]	REPLACE[쎄끼] 😀**😀	REPLACE[쎄끼] 😀##😀
+쉐끼	BLOCK[쉐끼]	REPLACE[쉐끼] **	REPLACE[쉐끼] ##
+쉐 끼	BLOCK[쉐끼]	REPLACE[쉐끼] ***	REPLACE[쉐끼] ###
+쉐.끼	BLOCK[쉐끼]	REPLACE[쉐끼] ***	REPLACE[쉐끼] ###
+쉐쉐끼끼	BLOCK[쉐끼]	REPLACE[쉐끼] ****	REPLACE[쉐끼] ####
+쉐웨웨끼이이	BLOCK[쉐끼]	REPLACE[쉐끼] ******	REPLACE[쉐끼] ######
+^ㅞㄲl	BLOCK[쉐끼]	REPLACE[쉐끼] ****	REPLACE[쉐끼] ####
+ㅅㅞㄲㅣ	BLOCK[쉐끼]	REPLACE[쉐끼] **	REPLACE[쉐끼] ##
+§l쉐§c끼	BLOCK[쉐끼]	REPLACE[쉐끼] §l****	REPLACE[쉐끼] §l####
+야 쉐끼 뭐함	BLOCK[쉐끼]	REPLACE[쉐끼] 야 ** 뭐함	REPLACE[쉐끼] 야 ## 뭐함
+x쉐끼y	BLOCK[쉐끼]	REPLACE[쉐끼] x**y	REPLACE[쉐끼] x##y
+쉐끼ㅋㅋ	BLOCK[쉐끼]	REPLACE[쉐끼] **ㅋㅋ	REPLACE[쉐끼] ##ㅋㅋ
+다쉐 끼로	PASS	PASS	PASS
+😀쉐끼😀	BLOCK[쉐끼]	REPLACE[쉐끼] 😀**😀	REPLACE[쉐끼] 😀##😀
+쇄끼	BLOCK[쇄끼]	REPLACE[쇄끼] **	REPLACE[쇄끼] ##
+쇄 끼	BLOCK[쇄끼]	REPLACE[쇄끼] ***	REPLACE[쇄끼] ###
+쇄.끼	BLOCK[쇄끼]	REPLACE[쇄끼] ***	REPLACE[쇄끼] ###
+쇄쇄끼끼	BLOCK[쇄끼]	REPLACE[쇄끼] ****	REPLACE[쇄끼] ####
+쇄왜왜끼이이	BLOCK[쇄끼]	REPLACE[쇄끼] ******	REPLACE[쇄끼] ######
+^ㅙㄲl	BLOCK[쇄끼]	REPLACE[쇄끼] ****	REPLACE[쇄끼] ####
+ㅅㅙㄲㅣ	BLOCK[쇄끼]	REPLACE[쇄끼] **	REPLACE[쇄끼] ##
+§l쇄§c끼	BLOCK[쇄끼]	REPLACE[쇄끼] §l****	REPLACE[쇄끼] §l####
+야 쇄끼 뭐함	BLOCK[쇄끼]	REPLACE[쇄끼] 야 ** 뭐함	REPLACE[쇄끼] 야 ## 뭐함
+x쇄끼y	BLOCK[쇄끼]	REPLACE[쇄끼] x**y	REPLACE[쇄끼] x##y
+쇄끼ㅋㅋ	BLOCK[쇄끼]	REPLACE[쇄끼] **ㅋㅋ	REPLACE[쇄끼] ##ㅋㅋ
+다쇄 끼로	PASS	PASS	PASS
+😀쇄끼😀	BLOCK[쇄끼]	REPLACE[쇄끼] 😀**😀	REPLACE[쇄끼] 😀##😀
+쎅스	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] **	REPLACE[쎄ᄀ스] ##
+쎅 스	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] ***	REPLACE[쎄ᄀ스] ###
+쎅.스	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] ***	REPLACE[쎄ᄀ스] ###
+쎅쎅스스	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] ****	REPLACE[쎄ᄀ스] ####
+쎄에엑스으으	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] ******	REPLACE[쎄ᄀ스] ######
+ㅆㅔㄱ^ㅡ	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] ****	REPLACE[쎄ᄀ스] ####
+ㅆㅔㄱㅅㅡ	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] ***	REPLACE[쎄ᄀ스] ###
+§l쎅§c스	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] §l****	REPLACE[쎄ᄀ스] §l####
+야 쎅스 뭐함	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] 야 ** 뭐함	REPLACE[쎄ᄀ스] 야 ## 뭐함
+x쎅스y	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] x**y	REPLACE[쎄ᄀ스] x##y
+쎅스ㅋㅋ	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] **ㅋㅋ	REPLACE[쎄ᄀ스] ##ㅋㅋ
+다쎅 스로	PASS	PASS	PASS
+😀쎅스😀	BLOCK[쎄ᄀ스]	REPLACE[쎄ᄀ스] 😀**😀	REPLACE[쎄ᄀ스] 😀##😀
+븅딱	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] **	REPLACE[뷰ᄋ따ᄀ] ##
+븅 딱	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] ***	REPLACE[뷰ᄋ따ᄀ] ###
+븅.딱	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] ***	REPLACE[뷰ᄋ따ᄀ] ###
+븅븅딱딱	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] ****	REPLACE[뷰ᄋ따ᄀ] ####
+뷰유융따아악	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] ******	REPLACE[뷰ᄋ따ᄀ] ######
+ㅂㅠ0ㄸㅏㄱ	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] ****	REPLACE[뷰ᄋ따ᄀ] ####
+ㅂㅠㅇㄸㅏㄱ	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] ****	REPLACE[뷰ᄋ따ᄀ] ####
+§l븅§c딱	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] §l****	REPLACE[뷰ᄋ따ᄀ] §l####
+야 븅딱 뭐함	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] 야 ** 뭐함	REPLACE[뷰ᄋ따ᄀ] 야 ## 뭐함
+x븅딱y	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] x**y	REPLACE[뷰ᄋ따ᄀ] x##y
+븅딱ㅋㅋ	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] **ㅋㅋ	REPLACE[뷰ᄋ따ᄀ] ##ㅋㅋ
+다븅 딱로	PASS	PASS	PASS
+😀븅딱😀	BLOCK[뷰ᄋ따ᄀ]	REPLACE[뷰ᄋ따ᄀ] 😀**😀	REPLACE[뷰ᄋ따ᄀ] 😀##😀
+개븅	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] **	REPLACE[개뷰ᄋ] ##
+개 븅	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] ***	REPLACE[개뷰ᄋ] ###
+개.븅	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] ***	REPLACE[개뷰ᄋ] ###
+개개븅븅	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] ****	REPLACE[개뷰ᄋ] ####
+개애애뷰유융	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] ******	REPLACE[개뷰ᄋ] ######
+ㄱㅐㅂㅠ0	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] ***	REPLACE[개뷰ᄋ] ###
+ㄱㅐㅂㅠㅇ	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] ***	REPLACE[개뷰ᄋ] ###
+§l개§c븅	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] §l****	REPLACE[개뷰ᄋ] §l####
+야 개븅 뭐함	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] 야 ** 뭐함	REPLACE[개뷰ᄋ] 야 ## 뭐함
+x개븅y	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] x**y	REPLACE[개뷰ᄋ] x##y
+개븅ㅋㅋ	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] **ㅋㅋ	REPLACE[개뷰ᄋ] ##ㅋㅋ
+다개 븅로	PASS	PASS	PASS
+😀개븅😀	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] 😀**😀	REPLACE[개뷰ᄋ] 😀##😀
+니어마이	BLOCK[니어마이]	REPLACE[니어마이] ****	REPLACE[니어마이] ####
+니 어 마 이	BLOCK[니어마이]	REPLACE[니어마이] *******	REPLACE[니어마이] #######
+니.어.마.이	BLOCK[니어마이]	REPLACE[니어마이] *******	REPLACE[니어마이] #######
+니니어어마마이이	BLOCK[니어마]	REPLACE[니어마] 니****마이이	REPLACE[니어마] 니####마이이
+니이이어어어마아아이이이	BLOCK[니어마]	REPLACE[니어마] ************	REPLACE[니어마] ############
+ㄴl0ㅓㅁㅏ0l	BLOCK[니어마이]	REPLACE[니어마이] *******	REPLACE[니어마이] #######
+ㄴㅣㅇㅓㅁㅏㅇㅣ	BLOCK[니어마이]	REPLACE[니어마이] ****	REPLACE[니어마이] ####
+§l니§c어§c마§c이	BLOCK[니어마이]	REPLACE[니어마이] §l**********	REPLACE[니어마이] §l##########
+야 니어마이 뭐함	BLOCK[니어마이]	REPLACE[니어마이] 야 **** 뭐함	REPLACE[니어마이] 야 #### 뭐함
+x니어마이y	BLOCK[니어마이]	REPLACE[니어마이] x****y	REPLACE[니어마이] x####y
+니어마이ㅋㅋ	BLOCK[니어마이]	REPLACE[니어마이] ****ㅋㅋ	REPLACE[니어마이] ####ㅋㅋ
+다니 어 마 이로	PASS	PASS	PASS
+😀니어마이😀	BLOCK[니어마이]	REPLACE[니어마이] 😀****😀	REPLACE[니어마이] 😀####😀
+느그어마이	BLOCK[느그어마이]	REPLACE[느그어마이] *****	REPLACE[느그어마이] #####
+느 그 어 마 이	BLOCK[느그어마이]	REPLACE[느그어마이] *********	REPLACE[느그어마이] #########
+느.그.어.마.이	BLOCK[느그어마이]	REPLACE[느그어마이] *********	REPLACE[느그어마이] #########
+느느그그어어마마이이	PASS	PASS	PASS
+느으으그으으어어어마아아이이이	BLOCK[느그어마]	REPLACE[느그어마] ***************	REPLACE[느그어마] ###############
+ㄴㅡㄱㅡ0ㅓㅁㅏ0l	BLOCK[느그어마이]	REPLACE[느그어마이] *******	REPLACE[느그어마이] #######
+ㄴㅡㄱㅡㅇㅓㅁㅏㅇㅣ	BLOCK[느그어마이]	REPLACE[느그어마이] *****	REPLACE[느그어마이] #####
+§l느§c그§c어§c마§c이	BLOCK[느그어마이]	REPLACE[느그어마이] §l*************	REPLACE[느그어마이] §l#############
+야 느그어마이 뭐함	BLOCK[느그어마이]	REPLACE[느그어마이] 야 ***** 뭐함	REPLACE[느그어마이] 야 ##### 뭐함
+x느그어마이y	BLOCK[느그어마이]	REPLACE[느그어마이] x*****y	REPLACE[느그어마이] x#####y
+느그어마이ㅋㅋ	BLOCK[느그어마이]	REPLACE[느그어마이] *****ㅋㅋ	REPLACE[느그어마이] #####ㅋㅋ
+다느 그 어 마 이로	PASS	PASS	PASS
+😀느그어마이😀	BLOCK[느그어마이]	REPLACE[느그어마이] 😀*****😀	REPLACE[느그어마이] 😀#####😀
+니네어마이	BLOCK[니네어마이]	REPLACE[니네어마이] *****	REPLACE[니네어마이] #####
+니 네 어 마 이	BLOCK[니네어마이]	REPLACE[니네어마이] *********	REPLACE[니네어마이] #########
+니.네.어.마.이	BLOCK[니네어마이]	REPLACE[니네어마이] *********	REPLACE[니네어마이] #########
+니니네네어어마마이이	PASS	PASS	PASS
+니이이네에에어어어마아아이이이	BLOCK[니네어마이]	REPLACE[니네어마이] ***************	REPLACE[니네어마이] ###############
+ㄴlㄴㅔ0ㅓㅁㅏ0l	BLOCK[니네어마이]	REPLACE[니네어마이] ********	REPLACE[니네어마이] ########
+ㄴㅣㄴㅔㅇㅓㅁㅏㅇㅣ	BLOCK[니네어마이]	REPLACE[니네어마이] *****	REPLACE[니네어마이] #####
+§l니§c네§c어§c마§c이	BLOCK[니네어마이]	REPLACE[니네어마이] §l*************	REPLACE[니네어마이] §l#############
+야 니네어마이 뭐함	BLOCK[니네어마이]	REPLACE[니네어마이] 야 ***** 뭐함	REPLACE[니네어마이] 야 ##### 뭐함
+x니네어마이y	BLOCK[니네어마이]	REPLACE[니네어마이] x*****y	REPLACE[니네어마이] x#####y
+니네어마이ㅋㅋ	BLOCK[니네어마이]	REPLACE[니네어마이] *****ㅋㅋ	REPLACE[니네어마이] #####ㅋㅋ
+다니 네 어 마 이로	PASS	PASS	PASS
+😀니네어마이😀	BLOCK[니네어마이]	REPLACE[니네어마이] 😀*****😀	REPLACE[니네어마이] 😀#####😀
+너희어마이	BLOCK[너희어마이]	REPLACE[너희어마이] *****	REPLACE[너희어마이] #####
+너 희 어 마 이	BLOCK[너희어마이]	REPLACE[너희어마이] *********	REPLACE[너희어마이] #########
+너.희.어.마.이	BLOCK[너희어마이]	REPLACE[너희어마이] *********	REPLACE[너희어마이] #########
+너너희희어어마마이이	PASS	PASS	PASS
+너어어희의의어어어마아아이이이	BLOCK[너희어마이]	REPLACE[너희어마이] ***************	REPLACE[너희어마이] ###############
+ㄴㅓㅎㅢ0ㅓㅁㅏ0l	BLOCK[너희어마이]	REPLACE[너희어마이] *******	REPLACE[너희어마이] #######
+ㄴㅓㅎㅢㅇㅓㅁㅏㅇㅣ	BLOCK[너희어마이]	REPLACE[너희어마이] *****	REPLACE[너희어마이] #####
+§l너§c희§c어§c마§c이	BLOCK[너희어마이]	REPLACE[너희어마이] §l*************	REPLACE[너희어마이] §l#############
+야 너희어마이 뭐함	BLOCK[너희어마이]	REPLACE[너희어마이] 야 ***** 뭐함	REPLACE[너희어마이] 야 ##### 뭐함
+x너희어마이y	BLOCK[너희어마이]	REPLACE[너희어마이] x*****y	REPLACE[너희어마이] x#####y
+너희어마이ㅋㅋ	BLOCK[너희어마이]	REPLACE[너희어마이] *****ㅋㅋ	REPLACE[너희어마이] #####ㅋㅋ
+다너 희 어 마 이로	PASS	PASS	PASS
+😀너희어마이😀	BLOCK[너희어마이]	REPLACE[너희어마이] 😀*****😀	REPLACE[너희어마이] 😀#####😀
 	PASS	PASS	PASS
  	PASS	PASS	PASS
 ****	PASS	PASS	PASS
@@ -3392,9 +3717,9 @@ GG EZ	BLOCK[ez]	REPLACE[ez] GG **	REPLACE[ez] GG ##
 I said hi	PASS	PASS	PASS
 안녕하세요	PASS	PASS	PASS
 맛있는 사과	PASS	PASS	PASS
-시발점에서 출발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] **점에서 출발	REPLACE[시바ᄅ] ##점에서 출발
-시바견 귀여워	BLOCK[시바]	REPLACE[시바] **견 귀여워	REPLACE[시바] ##견 귀여워
-미친 듯이	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] ** 듯이	REPLACE[미치ᄂ] ## 듯이
+시발점에서 출발	PASS	PASS	PASS
+시바견 귀여워	PASS	PASS	PASS
+미친 듯이	PASS	PASS	PASS
 봉하마을 여행	BLOCK[보ᄋ하마으ᄅ]	REPLACE[보ᄋ하마으ᄅ] **** 여행	REPLACE[보ᄋ하마으ᄅ] #### 여행
 김대중 대통령	BLOCK[기ᄆ대주ᄋ]	REPLACE[기ᄆ대주ᄋ] *** 대통령	REPLACE[기ᄆ대주ᄋ] ### 대통령
 운지법	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] **법	REPLACE[우ᄂ지] ##법
@@ -3444,3 +3769,33 @@ fuck§r	BLOCK[fuck]	REPLACE[fuck] ****§r	REPLACE[fuck] ####§r
 f§au§bc§ck	BLOCK[fuck]	REPLACE[fuck] **********	REPLACE[fuck] ##########
 fuckfuck	PASS	PASS	PASS
 시발시발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] ****	REPLACE[시바ᄅ] ####
+야라이병a신d쓰레fdf기	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] 야라이***d쓰레fdf기	REPLACE[벼ᄋ시ᄂ] 야라이###d쓰레fdf기
+새a끼	BLOCK[새끼]	REPLACE[새끼] ***	REPLACE[새끼] ###
+병 a 신	PASS	PASS	PASS
+욕이나 패드립보다	PASS	PASS	PASS
+병먹금	PASS	PASS	PASS
+장애인섀끼야	BLOCK[자ᄋ애이ᄂ]	REPLACE[자ᄋ애이ᄂ] *****야	REPLACE[자ᄋ애이ᄂ] #####야
+친구없는새기야	BLOCK[새기야]	REPLACE[새기야] 친구없는***	REPLACE[새기야] 친구없는###
+비응신능아	BLOCK[비으ᄋ시ᄂ]	REPLACE[비으ᄋ시ᄂ] ***능아	REPLACE[비으ᄋ시ᄂ] ###능아
+뭔 개븅이	BLOCK[개뷰ᄋ]	REPLACE[개뷰ᄋ] 뭔 **이	REPLACE[개뷰ᄋ] 뭔 ##이
+니 어마이 대가리	BLOCK[대가리]	REPLACE[대가리] ***** ***	REPLACE[대가리] ##### ###
+너 조같으라 하는거야	PASS	PASS	PASS
+일본에서 ㅈ박아서	BLOCK[ᄌ바ᄀ]	REPLACE[ᄌ바ᄀ] 일본에서 **아서	REPLACE[ᄌ바ᄀ] 일본에서 ##아서
+새 끼야	PASS	PASS	PASS
+병ab신	PASS	PASS	PASS
+물걸레에 시발	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] 물걸레에 **	REPLACE[시바ᄅ] 물걸레에 ##
+씌발	BLOCK[씨바ᄅ]	REPLACE[씨바ᄅ] **	REPLACE[씨바ᄅ] ##
+미췬	BLOCK[미치ᄂ]	REPLACE[미치ᄂ] **	REPLACE[미치ᄂ] ##
+병쉰	BLOCK[벼ᄋ시ᄂ]	REPLACE[벼ᄋ시ᄂ] **	REPLACE[벼ᄋ시ᄂ] ##
+뉘미	BLOCK[니미]	REPLACE[니미] **	REPLACE[니미] ##
+쌔끼야	BLOCK[쌔끼]	REPLACE[쌔끼] **야	REPLACE[쌔끼] ##야
+삼시세끼	PASS	PASS	PASS
+엄마의 요리	PASS	PASS	PASS
+의사 선생님	PASS	PASS	PASS
+시발점아 꺼져	BLOCK[꺼져]	REPLACE[꺼져] 시발점아 **	REPLACE[꺼져] 시발점아 ##
+시.발.점	BLOCK[시바ᄅ]	REPLACE[시바ᄅ] ***.점	REPLACE[시바ᄅ] ###.점
+어려운지 모르겠다	PASS	PASS	PASS
+운지했네	BLOCK[우ᄂ지]	REPLACE[우ᄂ지] **했네	REPLACE[우ᄂ지] ##했네
+마이애미	PASS	PASS	PASS
+물을 빨아들이는	PASS	PASS	PASS
+거래에 참여	PASS	PASS	PASS

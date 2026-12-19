@@ -2,6 +2,7 @@ package moe.irochi.plugins.guroyeoksibal;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
 
 import java.io.IOException;
 import java.util.List;
@@ -15,6 +16,96 @@ class MessageFilterTest {
     @BeforeAll
     static void loadDefaultWords() throws IOException {
         patterns = FilterGoldenTest.compile(FilterGoldenTest.defaultCsvLines());
+    }
+
+    @Test
+    void exceptionWordsOnlyCoverTheSwearInsideThem() {
+        MessageFilter.Patterns p = FilterGoldenTest.compile(List.of("시발,꺼져", "!시발점"));
+        assertNull(MessageFilter.filter("시발점에서 출발", p, false, '*'));
+        // 예외 단어 밖의 욕설과, 풀어 쓴 예외 단어는 그대로 막음
+        assertNotNull(MessageFilter.filter("시발점아 꺼져", p, false, '*'));
+        assertNotNull(MessageFilter.filter("시발", p, false, '*'));
+        assertNotNull(MessageFilter.filter("시.발.점", p, false, '*'));
+        assertEquals("시발점 **", MessageFilter.filter("시발점 꺼져", p, true, '*').replacement());
+    }
+
+    @Test
+    void ordinarySentencesPass() {
+        for (String message : List.of(
+            "다시 발로 차",
+            "10시 발 열차",
+            "야 설마",
+            "야 동네 가자",
+            "야 동네 사람들",
+            "야 동아리 가자",
+            "스폰 존 나가자",
+            "김 씨 발이 아프대",
+            "몇 개 년도",
+            "우리집 개 소리가 커",
+            "지금 몇 시 발이야",
+            "니 엄마가 전화했어",
+            "임시NPC발견",
+            "다시VIP발급",
+            "다시IP발급",
+            "10시KTX발 열차",
+            "응https://discord.gg/abc디코",
+            "물걸레에",
+            "대걸레에서",
+            "마이애미의",
+            "미니미이다",
+            "배운지이틀",
+            "욕조같아",
+            "전화 걸래",
+            "내기 걸래?",
+            "어 마이 갓",
+            "엄마위해",
+            "엄마의 요리",
+            "디져트",
+            "쉬바나",
+            "시발점에서 출발",
+            "욕이나 패드립보다",
+            "병먹금",
+            "삼시세끼",
+            "아이템 주운지"
+        )) {
+            assertNull(MessageFilter.filter(message, patterns, false, '*'), message);
+        }
+    }
+
+    @Test
+    void bypassSpellingsAreCaught() {
+        for (String message : List.of(
+            "병a신",
+            "씌발",
+            "미췬",
+            "병쉰",
+            "쌔끼야",
+            "장애인섀끼야",
+            "친구없는새기야",
+            "뭔 개븅이",
+            "육변기 븅딱아",
+            "니 어마이 대가리",
+            "꺼져가라",
+            "꺼져가세요",
+            "너는 뒤져야 돼",
+            "빨리 꺼져서 다신 오지마",
+            "내꺼 빨아야지",
+            "시발점아 꺼져"
+        )) {
+            assertNotNull(MessageFilter.filter(message, patterns, false, '*'), message);
+        }
+    }
+
+    @Test
+    void replaceMasksOnlyTheSwearAroundExceptionWords() {
+        assertEquals("물걸레에 **", MessageFilter.filter("물걸레에 시발", patterns, true, '*').replacement());
+        assertEquals("****", MessageFilter.filter("븅븅신신", patterns, true, '*').replacement());
+    }
+
+    @Test
+    void exceptionPrefixToleratesASpaceAndPlainWordsAreNotExceptions() {
+        assertEquals(MessageFilter.allowPattern("!시발점"), MessageFilter.allowPattern("! 시발점"));
+        assertNull(MessageFilter.allowPattern("시발점"));
     }
 
     @Test

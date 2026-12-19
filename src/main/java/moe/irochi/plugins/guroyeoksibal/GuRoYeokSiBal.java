@@ -46,7 +46,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
 
     private record WordData(MessageFilter.Patterns matcher, int wordCount, Map<String, PatternSource> patterns) {
         private static final WordData EMPTY = new WordData(
-            new MessageFilter.Patterns(AhoCorasick.build(Set.of()), Set.of()),
+            new MessageFilter.Patterns(AhoCorasick.build(Set.of()), Set.of(), AhoCorasick.build(Set.of())),
             0,
             Map.of()
         );
@@ -400,6 +400,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         Arrays.sort(csvFiles, Comparator.comparing(File::getName));
 
         Set<String> words = new HashSet<>();
+        Set<String> allow = new HashSet<>();
         Map<String, PatternSource> patterns = new HashMap<>();
         Map<String, PatternSource> deduped = new HashMap<>();
         boolean anyFailure = false;
@@ -414,6 +415,11 @@ public final class GuRoYeokSiBal extends JavaPlugin {
                 String line;
                 while ((line = reader.readLine()) != null) {
                     for (String word : MessageFilter.csvWords(line)) {
+                        String allowPattern = MessageFilter.allowPattern(word);
+                        if (allowPattern != null) {
+                            if (!allowPattern.isEmpty()) allow.add(allowPattern);
+                            continue;
+                        }
                         if (words.add(word)) {
                             fileCount++;
                         }
@@ -438,15 +444,28 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             return;
         }
 
+        // 예전에는 "!"로 시작하는 단어도 금칙어였음. 같은 단어가 양쪽에 있으면 예외가 이겨서 통째로 통과하므로 알림
+        for (String pattern : allow) {
+            PatternSource source = patterns.get(pattern);
+            if (source != null) {
+                logger.warning(
+                    "'" + source.word() + "'은(는) 금칙어이면서 예외 단어(!)라서 막지 않습니다. 한쪽을 지우세요."
+                );
+            }
+        }
+
         deduped.keySet().removeAll(patterns.keySet());
         patterns.putAll(deduped);
 
         MessageFilter.Patterns matcher = new MessageFilter.Patterns(
             AhoCorasick.build(patterns.keySet()),
-            Set.copyOf(deduped.keySet())
+            Set.copyOf(deduped.keySet()),
+            AhoCorasick.build(allow)
         );
         wordData = new WordData(matcher, words.size(), Map.copyOf(patterns));
-        logger.info((isReload ? "리로드 완료" : "준비 완료") + ", 단어 " + words.size() + "개");
+        logger.info(
+            (isReload ? "리로드 완료" : "준비 완료") + ", 단어 " + words.size() + "개, 예외 단어 " + allow.size() + "개"
+        );
     }
 
     public void reloadAll() {

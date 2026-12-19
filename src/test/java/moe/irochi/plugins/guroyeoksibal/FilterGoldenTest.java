@@ -44,7 +44,8 @@ class FilterGoldenTest {
             line = line.replace("\uFEFF", "").trim();
             if (line.isEmpty() || line.startsWith("#")) continue;
             for (String token : line.split(",")) {
-                if (!token.trim().isEmpty()) words.add(token.trim());
+                String word = token.trim();
+                if (!word.isEmpty() && MessageFilter.allowPattern(word) == null) words.add(word);
             }
         }
         return words;
@@ -54,15 +55,21 @@ class FilterGoldenTest {
     static MessageFilter.Patterns compile(List<String> lines) {
         Set<String> patterns = new HashSet<>();
         Set<String> deduped = new HashSet<>();
+        Set<String> allow = new HashSet<>();
         for (String line : lines) {
             for (String word : MessageFilter.csvWords(line)) {
+                String allowPattern = MessageFilter.allowPattern(word);
+                if (allowPattern != null) {
+                    allow.add(allowPattern);
+                    continue;
+                }
                 patterns.addAll(MessageFilter.patternVariants(word));
                 deduped.addAll(MessageFilter.dedupedVariants(word));
             }
         }
         deduped.removeAll(patterns);
         patterns.addAll(deduped);
-        return new MessageFilter.Patterns(AhoCorasick.build(patterns), Set.copyOf(deduped));
+        return new MessageFilter.Patterns(AhoCorasick.build(patterns), Set.copyOf(deduped), AhoCorasick.build(allow));
     }
 
     static String describe(MessageFilter.Result r) {
@@ -239,7 +246,38 @@ class FilterGoldenTest {
         "f§au§bc§ck",
         "f u c k i n g",
         "fuckfuck",
-        "시발시발"
+        "시발시발",
+        "야라이병a신d쓰레fdf기",
+        "새a끼",
+        "병 a 신",
+        "욕이나 패드립보다",
+        "병먹금",
+        "장애인섀끼야",
+        "친구없는새기야",
+        "비응신능아",
+        "뭔 개븅이",
+        "니 어마이 대가리",
+        "너 조같으라 하는거야",
+        "일본에서 ㅈ박아서",
+        "새 끼야",
+        "병ab신",
+        "븅븅신신",
+        "물걸레에 시발",
+        "씌발",
+        "미췬",
+        "병쉰",
+        "뉘미",
+        "쌔끼야",
+        "삼시세끼",
+        "엄마의 요리",
+        "의사 선생님",
+        "시발점아 꺼져",
+        "시.발.점",
+        "어려운지 모르겠다",
+        "운지했네",
+        "마이애미",
+        "물을 빨아들이는",
+        "거래에 참여"
     );
 
     @Test
