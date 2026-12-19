@@ -180,9 +180,10 @@ public final class GuRoYeokSiBal extends JavaPlugin {
         return cmiChatHook != null;
     }
 
-    // Azurite와 CMI는 이벤트 취소가 정상 전달 경로(취소 후 자체 발송)
+    // 원본 Azurite와 CMI는 이벤트 취소가 정상 전달 경로(취소 후 자체 발송). 취소를 따르는 Azurite 빌드는 아님
     public boolean resendsCancelledChat() {
-        return azuriteChatHook != null || cmiChatHook != null;
+        AzuriteChatHook azurite = azuriteChatHook;
+        return (azurite != null && azurite.resendsCancelledChat()) || cmiChatHook != null;
     }
 
     public void clearTownyDirectedChat(Player player) {
@@ -326,7 +327,7 @@ public final class GuRoYeokSiBal extends JavaPlugin {
             );
             logger.info("Azurite " + hookStatus(isReload, "azurite-filtered-chats", "azurite-cooldown-chats"));
             for (String key : List.of("azurite-filtered-chats", "azurite-cooldown-chats")) {
-                if (!getFilteredSet(key).stream().allMatch("public"::equals)) {
+                if (!hook.respectsCancel() && !getFilteredSet(key).stream().allMatch("public"::equals)) {
                     logger.warning(
                         key +
                             ": public 외 채팅 종류는 차단(BLOCK/쿨타임)이 적용되지 않습니다. REPLACE 검열만 동작합니다."

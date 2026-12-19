@@ -54,7 +54,7 @@ fuck,fucking,fucker
 | 플러그인 | 구분 | 참고 |
 | --- | --- | --- |
 | [TownyChat](https://github.com/TownyAdvanced/TownyChat) | `general`, `town`, `nation` 등 채널 | |
-| [Azurite](https://builtbybit.com/resources/azurite-hcf-core-fully-configurable.24593) | `public`, `team`, `ally` 등 | `public` 외 채팅은 막을 수 없어 욕설만 `*`로 가립니다. |
+| [Azurite](https://builtbybit.com/resources/azurite-hcf-core-fully-configurable.24593) | `public`, `team`, `ally` 등 | 원본 Azurite는 `public` 외 채팅을 막을 수 없어 욕설만 `*`로 가립니다. 채팅 취소를 따르는 빌드는 자동으로 감지해 모두 막습니다. |
 | [EssentialsX Chat](https://essentialsx.net/) | `global`, `local`, `shout`, `question` | Essentials의 `chat.radius`가 0이면 모두 `global`입니다. |
 | [CMI](https://www.zrips.net/cmi/) | `global`, `local`, `chatroom`, `staff` | CMI의 `Chat.ModifyChatFormat`이 켜져 있어야 합니다. |
 

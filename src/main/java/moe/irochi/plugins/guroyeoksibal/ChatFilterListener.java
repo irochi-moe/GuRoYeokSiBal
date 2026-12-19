@@ -47,7 +47,7 @@ public class ChatFilterListener implements Listener {
         }
     }
 
-    // Azurite/CMI 훅 경로는 취소 후 자체 발송이 정상 전달이므로 취소돼도 커밋
+    // 원본 Azurite와 CMI 훅 경로는 취소 후 자체 발송이 정상 전달이므로 취소돼도 커밋
     @EventHandler(priority = EventPriority.MONITOR)
     @SuppressWarnings("deprecation")
     public void onChatMonitor(AsyncPlayerChatEvent event) {

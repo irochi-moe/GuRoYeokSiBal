@@ -48,12 +48,12 @@ commands-with-target:
 - pm
 - dm
 - m
+- w
 
 # 인자 전체를 검사할 명령어 (여러 단어 명령어 가능)
 commands-full:
 - r
 - reply
-- w
 - team create
 - t create
 - faction create
@@ -83,8 +83,9 @@ towny-filtered-channels:
 - local
 
 # 필터링할 Azurite 채팅 종류 (public, team, ally, officer, co_leader, staff)
-# Azurite는 public 외 채팅의 이벤트 취소를 무시하므로, public 외 종류는
+# 원본 Azurite는 public 외 채팅의 이벤트 취소를 무시하므로, public 외 종류는
 # BLOCK/쿨타임 차단 없이 REPLACE 검열만 적용됩니다.
+# 채팅 취소를 따르도록 고친 Azurite 빌드는 자동으로 감지해 모든 종류를 차단합니다.
 azurite-filtered-chats:
 - public
 
