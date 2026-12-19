@@ -232,12 +232,25 @@ public final class MessageFilter {
         }
         // 띄어 쓴 매치("쒸 발")는 앞뒤에 단어 글자가 붙어 있으면 오탐("다시 발로", "10시 발 열차")으로 보고 버림
         if (spaced) {
-            if (letterBefore(normalized, toNorm[m[0]], MessageFilter::isWordChar)) return false;
-            if (letterAfter(normalized, end, MessageFilter::isWordChar)) return false;
+            // 초성 욕설("ㅈ ㄴ")은 옆에 붙은 홑자모도 단어 글자로 봄: "ㅇㅈ ㄴㄴ"(인정 노노).
+            // 웃음·울음 자모(ㅋㅎㅠㅜ)는 빼야 "ㅅ ㅂㅋㅋ"가 막힘
+            IntPredicate wordChar = isLoneJamo(v, m)
+                ? cp -> Character.isLetterOrDigit(cp) && "\u110F\u1112\u1172\u116E".indexOf(cp) < 0 // ㅋㅎㅠㅜ
+                : MessageFilter::isWordChar;
+            if (letterBefore(normalized, toNorm[m[0]], wordChar)) return false;
+            if (letterAfter(normalized, end, wordChar)) return false;
         }
         if (isAsciiLetters(v.text(), m[0], m[1])) {
             if (letterBefore(normalized, toNorm[m[0]], MessageFilter::isAsciiLetter)) return false;
             if (letterAfter(normalized, end, MessageFilter::isAsciiLetter)) return false;
+        }
+        return true;
+    }
+
+    private static boolean isLoneJamo(Variant v, int[] m) {
+        for (int k = m[0]; k < m[1]; k++) {
+            if (!isJamo(v.text().charAt(k)) || !v.head()[k]) return false;
+            if (k + 1 < v.text().length() && !v.head()[k + 1]) return false;
         }
         return true;
     }
@@ -388,36 +401,45 @@ public final class MessageFilter {
         );
     }
 
-    // 한글 사이에 공백 없이 끼운 글자 하나("병a신")를 뺌. 숫자·기호는 strip이 빼고, 영문자는 여기서만 뺌.
+    // 한글 사이에 공백 없이 끼운 글자 하나("병a신", "시ㅋ발")를 뺌. 숫자·기호는 strip이 빼고, 영문자와 홑자모는 여기서만 뺌.
     // 여러 글자를 빼면 "임시NPC발견", "10시KTX발 열차"와 URL이 걸림
     private static Variant stripInsideHangul(Variant v) {
         String text = v.text();
+        boolean[] drop = null;
+        for (int i = 1; i + 1 < text.length(); i++) {
+            if (!isWedged(v, i)) continue;
+            if (drop == null) drop = new boolean[text.length()];
+            drop[i] = true;
+        }
+        if (drop == null) return v;
+
         StringBuilder sb = new StringBuilder(text.length());
         int[] map = new int[text.length()];
         int[] end = new int[text.length()];
         boolean[] head = new boolean[text.length()];
         for (int i = 0; i < text.length(); i++) {
-            char c = text.charAt(i);
-            if (
-                i > 0 &&
-                i + 1 < text.length() &&
-                !isJamo(c) &&
-                !Character.isWhitespace(c) &&
-                isJamo(text.charAt(i - 1)) &&
-                isJamo(text.charAt(i + 1))
-            ) continue;
+            if (drop[i]) continue;
             head[sb.length()] = v.head()[i];
             map[sb.length()] = v.toNorm()[i];
             end[sb.length()] = v.toNormEnd()[i];
-            sb.append(c);
+            sb.append(text.charAt(i));
         }
-        if (sb.length() == text.length()) return v;
         return new Variant(
             sb.toString(),
             Arrays.copyOf(map, sb.length()),
             Arrays.copyOf(end, sb.length()),
             Arrays.copyOf(head, sb.length())
         );
+    }
+
+    private static boolean isWedged(Variant v, int i) {
+        String text = v.text();
+        char c = text.charAt(i);
+        if (!isJamo(text.charAt(i - 1)) || !isJamo(text.charAt(i + 1))) return false;
+        if (!isJamo(c)) return !Character.isWhitespace(c);
+        // 홑자모는 앞뒤가 모두 온전한 음절일 때만: 앞 글자는 음절의 끝, 뒤 글자는 두 자모 이상인 음절의 시작
+        boolean[] head = v.head();
+        return head[i] && head[i + 1] && !head[i - 1] && i + 2 < text.length() && !head[i + 2];
     }
 
     private static Variant dedupe(Variant v) {
